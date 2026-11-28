@@ -8,6 +8,9 @@ import SponsorButton from './SponsorButton.vue';
 import ProjectBadges from './ProjectBadges.vue';
 import SvgExample from '../../../src/components/SvgExample.vue';
 import '@dice-roller/vitepress-plugin-dice-roller/style.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/source-serif-4';
+import './parchment.css';
 import './custom.css';
 
 export default {
