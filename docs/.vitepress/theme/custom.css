@@ -27,7 +27,7 @@ html.dark .VPNavBarTitle .logo {
 .VPHomeHero {
   --hero-background-image: url('./home-background.png');
   --hero-background-position: center;
-  --hero-background-overlay: rgb(255 255 255 / 75%);
+  --hero-background-overlay: color-mix(in oklab, var(--vp-c-bg) 75%, transparent);
 
   background-image:
     linear-gradient(var(--hero-background-overlay), var(--hero-background-overlay)),
@@ -35,10 +35,6 @@ html.dark .VPNavBarTitle .logo {
   background-position: var(--hero-background-position);
   background-size: cover;
   background-repeat: no-repeat;
-}
-
-html.dark .VPHomeHero {
-  --hero-background-overlay: rgb(27 27 31 / 75%);
 }
 
 .VPHomeFeatures {

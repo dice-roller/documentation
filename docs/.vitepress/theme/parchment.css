@@ -1,0 +1,122 @@
+/* Parchment theme from the Dice Roller tools website.
+ * Source: https://github.com/dice-roller/tools-website/blob/main/app/assets/css/main.css
+ * Use VitePress's supported theme variables, without Tailwind or Nuxt UI.
+ */
+:root {
+  --color-clay-50: oklch(97.4% 0.009 48.308);
+  --color-clay-100: oklch(94.2% 0.019 52.207);
+  --color-clay-200: oklch(88.5% 0.036 51.142);
+  --color-clay-300: oklch(82.1% 0.058 50.392);
+  --color-clay-400: oklch(74.1% 0.094 47.255);
+  --color-clay-500: oklch(67.2% 0.131 38.798);
+  --color-clay-600: oklch(58.9% 0.138 37.63);
+  --color-clay-700: oklch(51.4% 0.123 37.45);
+  --color-clay-800: oklch(44.4% 0.103 36.916);
+  --color-clay-900: oklch(38.8% 0.086 36.46);
+  --color-clay-950: oklch(25.9% 0.054 38.197);
+  --color-parchment-50: oklch(98% 0.006 100);
+  --color-parchment-100: oklch(96.5% 0.011 99);
+  --color-parchment-200: oklch(93.6% 0.014 97.348);
+  --color-parchment-300: oklch(85.8% 0.018 100);
+  --color-parchment-400: oklch(72.1% 0.015 102.54);
+  --color-parchment-500: oklch(57.8% 0.008 88.877);
+  --color-parchment-600: oklch(43.2% 0.006 91.526);
+  --color-parchment-700: oklch(38.2% 0.003 84.572);
+  --color-parchment-800: oklch(29.3% 0.003 106.588);
+  --color-parchment-900: oklch(21.7% 0.002 106.561);
+  --color-parchment-950: oklch(14.6% 0 0);
+
+  --font-sans: "DM Sans Variable", sans-serif;
+  --font-serif: "Source Serif 4 Variable", serif;
+  --vp-font-family-base: var(--font-sans);
+
+  /* Match the tools site's accessible light-mode primary and neutral colours. */
+  --vp-c-brand-1: var(--color-clay-900);
+  --vp-c-brand-2: var(--color-clay-800);
+  --vp-c-brand-3: var(--color-clay-900);
+  --vp-c-brand-soft: color-mix(in oklab, var(--color-clay-900) 12%, transparent);
+
+  --vp-c-bg: var(--color-parchment-100);
+  --vp-c-bg-alt: var(--color-parchment-200);
+  --vp-c-bg-elv: var(--color-parchment-200);
+  --vp-c-bg-soft: var(--color-parchment-200);
+
+  --vp-c-border: var(--color-parchment-300);
+  --vp-c-divider: var(--color-parchment-300);
+  --vp-c-gutter: var(--color-parchment-300);
+
+  --vp-c-text-1: var(--color-parchment-700);
+  --vp-c-text-2: var(--color-parchment-600);
+  --vp-c-text-3: var(--color-parchment-600);
+  --docs-heading-color: var(--color-parchment-900);
+
+  --vp-c-gray-1: var(--color-parchment-400);
+  --vp-c-gray-2: var(--color-parchment-300);
+  --vp-c-gray-3: var(--color-parchment-200);
+  --vp-c-gray-soft: color-mix(in oklab, var(--color-parchment-600) 12%, transparent);
+
+  /* Match the tools site's Nuxt UI status colours (Tailwind palette). */
+  --vp-c-green-1: oklch(44.8% 0.119 151.328);
+  --vp-c-yellow-1: oklch(42.1% 0.095 57.708);
+  --vp-c-red-1: oklch(44.4% 0.177 26.899);
+  --vp-c-green-soft: color-mix(in oklab, var(--vp-c-green-1) 12%, transparent);
+  --vp-c-yellow-soft: color-mix(in oklab, var(--vp-c-yellow-1) 12%, transparent);
+  --vp-c-red-soft: color-mix(in oklab, var(--vp-c-red-1) 12%, transparent);
+
+  --vp-button-brand-active-bg: var(--color-clay-950);
+  --vp-button-brand-text: var(--vp-c-white);
+  --vp-button-brand-hover-text: var(--vp-c-white);
+  --vp-button-brand-active-text: var(--vp-c-white);
+}
+
+.dark {
+  --vp-c-brand-1: var(--color-clay-400);
+  --vp-c-brand-2: var(--color-clay-300);
+  --vp-c-brand-3: var(--color-clay-400);
+  --vp-c-brand-soft: color-mix(in oklab, var(--color-clay-400) 16%, transparent);
+
+  --vp-c-bg: var(--color-parchment-900);
+  --vp-c-bg-alt: var(--color-parchment-800);
+  --vp-c-bg-elv: var(--color-parchment-800);
+  --vp-c-bg-soft: var(--color-parchment-800);
+
+  --vp-c-border: var(--color-parchment-800);
+  --vp-c-divider: var(--color-parchment-700);
+  --vp-c-gutter: var(--color-parchment-700);
+
+  --vp-c-text-1: var(--color-parchment-200);
+  --vp-c-text-2: var(--color-parchment-400);
+  --vp-c-text-3: var(--color-parchment-400);
+  --docs-heading-color: var(--vp-c-white);
+
+  --vp-c-gray-1: var(--color-parchment-600);
+  --vp-c-gray-2: var(--color-parchment-700);
+  --vp-c-gray-3: var(--color-parchment-800);
+  --vp-c-gray-soft: color-mix(in oklab, var(--color-parchment-400) 16%, transparent);
+
+  --vp-c-green-1: oklch(79.2% 0.209 151.711);
+  --vp-c-yellow-1: oklch(85.2% 0.199 91.936);
+  --vp-c-red-1: oklch(70.4% 0.191 22.216);
+  --vp-c-green-soft: color-mix(in oklab, var(--vp-c-green-1) 16%, transparent);
+  --vp-c-yellow-soft: color-mix(in oklab, var(--vp-c-yellow-1) 16%, transparent);
+  --vp-c-red-soft: color-mix(in oklab, var(--vp-c-red-1) 16%, transparent);
+
+  /* Dark text on the light clay button, like Nuxt UI's inverted text. */
+  --vp-button-brand-active-bg: var(--color-clay-500);
+  --vp-button-brand-text: var(--color-parchment-900);
+  --vp-button-brand-hover-text: var(--color-parchment-900);
+  --vp-button-brand-active-text: var(--color-parchment-900);
+}
+
+/* Preserve the monospace stack for code and notation. */
+.vp-doc :is(h1, h2, h3, h4, h5, h6),
+.VPHomeHero .heading,
+.VPHomeFeatures .title {
+  font-family: var(--font-serif);
+}
+
+.vp-doc :is(h1, h2, h3, h4, h5, h6),
+.VPHomeHero .heading .text,
+.VPHomeFeatures .title {
+  color: var(--docs-heading-color);
+}
