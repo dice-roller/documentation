@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, develop, next, 'versions/*']
   pull_request:
-    branches: [main, develop, next]
+    branches: [main, develop, next, 'versions/*']
     types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
@@ -37,20 +37,21 @@ jobs:
       DOCS_BRANCH: ${{ github.head_ref || github.ref_name }}
       DOCS_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
+          node-version: '26'
 
       - name: Build documentation
         run: |
           npm ci
+          npm audit
           npm run docs:build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docs-site
           path: docs/.vuepress/dist
