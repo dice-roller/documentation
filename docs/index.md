@@ -1,11 +1,15 @@
 ---
-home: true
-heroImage: /hero.svg
-tagline: Easy advanced dice rolling
-actions:
-  - text: Get Started →
-    link: /guide/
-footer: MIT Licensed | Copyright © GreenImp Media ltd.
+layout: home
+hero:
+  name: RPG Dice Roller v5
+  text: Easy advanced dice rolling
+  image:
+    src: /hero.svg
+    alt: RPG Dice Roller
+  actions:
+    - theme: brand
+      text: Get Started →
+      link: /guide/
 features:
 - title: Highly advanced
   details: Can handle multiple types of dice, with a range of modifiers and mathematical functions
