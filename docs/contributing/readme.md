@@ -10,6 +10,8 @@ Thanks for helping out with the dice roller!
 The following is a set of guidelines for contributing to the library. They explain the process to get started, and
 ensure that it's as easy as possible for people to work with the project.
 
+This guide covers contributions to v5. For new features or work on the current major version, follow the [latest contribution guide](https://dice-roller.github.io/documentation/contributing/).
+
 ## Code of Conduct
 
 Check out our [Code of Conduct](./code-of-conduct.md).
@@ -52,8 +54,7 @@ problem.
 * **Describe the behaviour that you expected to see and why.**
 * **Include any screenshots** if relevant.
 * **If you receive any error messages**, `console` output, or similar, please include them.
-* **Provide the library version number** that you're using. If it's not the latest version, can you reproduce the
-  problem in the latest release?
+* **Provide the library version number** that you're using. If it's not the latest v5 release, can you reproduce the problem in the latest v5 release? If possible, also check the current major version.
 
 ### Suggesting improvements and new features
 
@@ -62,7 +63,7 @@ understand your suggestion better.
 
 #### Before submitting a feature suggestion
 
-* **Check you're using the latest version.** The feature may have been added in a newer version.
+* **Check the latest major version.** The feature may already be available there. New features should normally be proposed for the current major version.
 * [Search through existing tickets](https://github.com/dice-roller/rpg-dice-roller/issues?q=is%3Aissue+label%3Aenhancement,suggestion,question)
   to see if the feature has already been suggested. If it has, add a comment to the existing one, rather than creating a
   new one.
@@ -105,10 +106,9 @@ unknowingly working on the same thing.
 The code is stored in a Git repository. To get started
 either [clone or fork the repository](https://github.com/dice-roller/rpg-dice-roller).
 
-Create a branch from `main` for your changes using the format `feature/name`, for example
-`feature/fix-exploding-dice`.
+For changes specifically to v5, create a branch from [`releases/v5`](https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5) using the format `feature/name`, for example `feature/fix-exploding-dice`.
 
-For changes that are not ready for release, typically work on the next major version, branch from `next` instead.
+For changes to this documentation, branch from [`versions/v5`](https://github.com/dice-roller/documentation/tree/versions/v5) in the documentation repository.
 
 See the [Branching model](#branching-model) section for more information.
 
@@ -157,7 +157,7 @@ npm run watch
 
 #### Testing your code
 
-We utilise both a [JavaScript linter](#javaScript-style-guide) and a [testing framework](#testing) to ensure that all
+We utilise both a [JavaScript linter](#javascript-style-guide) and a [testing framework](#testing) to ensure that all
 code conforms to certain standards and any new code doesn't break existing code, or otherwise behave unexpectedly.
 
 You do **not** need to build / compile the code before linting or testing. Both the linter and tests run on the original
@@ -190,8 +190,7 @@ request explaining why you believe the failure is unrelated. A maintainer can re
 it's a false positive, or otherwise unrelated to your changes.
 :::
 
-Open your pull request against the branch you started from: `main` for normal contributions, or `next` for work that
-is not ready for release. If you're unsure which branch to use, ask in the related issue or discussion.
+Open your pull request against `releases/v5` for v5 library changes, or `versions/v5` for v5 documentation changes. If you're unsure whether a change is appropriate for v5, ask in the related issue or discussion.
 
 ## Styles and standards
 
@@ -199,9 +198,9 @@ is not ready for release. If you're unsure which branch to use, ask in the relat
 
 #### Branching model
 
-* `main` is the default branch. Create feature branches from `main` using the format `feature/name`.
-* `next` is for changes that are not ready for release, typically work on the next major version. If your contribution
-  is for this work, branch from `next` instead.
+* `releases/v5` is the v5 library release branch.
+* `versions/v5` is the v5 documentation branch in the documentation repository.
+* `main` and `next` are used for the current and upcoming major versions, respectively. Follow the latest contribution guide for work on those versions.
 
 Make your changes on a feature branch and open a pull request against the branch you started from.
 
@@ -240,8 +239,7 @@ You can check if the code passes all the tests by running the following in the c
 npm test
 ```
 
-This runs the [JavaScript Linter](#javaScript-style-guide) first, and then the tests, so if the linter fails, then the
-tests will not be run.
+This generates the parser and runs the [JavaScript linter](#javascript-style-guide) before executing the tests, so if either preparation step fails, the tests will not run.
 
 ### Use of AI
 
