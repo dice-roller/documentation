@@ -15,7 +15,7 @@ necessary.
 **Kind**: global class  
 **See**
 
-- [https://dice-roller.github.io/documentation/guide/notation/](https://dice-roller.github.io/documentation/guide/notation/)
+- [Dice notation](../../guide/notation/readme.md)
 - [https://en.m.wikipedia.org/wiki/Dice_notation](https://en.m.wikipedia.org/wiki/Dice_notation)
 
 <a name="Parser.parse"></a>

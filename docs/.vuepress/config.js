@@ -39,10 +39,14 @@ export default defineUserConfig({
   ],
   theme: defaultTheme({
     logo: '/hero.svg',
-    repo: 'dice-roller/rpg-dice-roller',
-    docsRepo: process.env.DOCS_REPO || 'dice-roller/documentation',
-    docsBranch: process.env.DOCS_BRANCH || 'main',
-    docsDir: 'docs',
+    socialLinks: [{
+      icon: 'github',
+      link: 'https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5',
+      ariaLabel: 'RPG Dice Roller v5 source on GitHub',
+    }],
+    editLink: {
+      pattern: `https://github.com/${docsRepo}/edit/${process.env.DOCS_BRANCH || 'versions/v5'}/docs/:path`,
+    },
     contributors: false,
     navbar: [
       { text: 'Home', link: '/' },

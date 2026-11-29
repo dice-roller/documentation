@@ -2,16 +2,18 @@
     <img src="https://dice-roller.github.io/documentation/dice-roller-logo.png" alt="RPG Dice Roller" style="max-width: 100%;" width="200"/>
 </p>
 
-# RPG Dice Roller Documentation
+# RPG Dice Roller v5 Documentation
 
-[![License](https://img.shields.io/npm/l/@dice-roller/rpg-dice-roller)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-The documentation for the [rpg-dice-roller](https://github.com/dice-roller/rpg-dice-roller).
+The documentation for the [RPG Dice Roller v5](https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5).
 
 
 ## View the docs
 
-Check out the documentation at https://dice-roller.github.io/documentation
+Check out the v5 documentation at https://dice-roller.github.io/documentation/versions/v5/.
+
+For the latest major version, visit https://dice-roller.github.io/documentation/.
 
 
 ## Deployment and previews
@@ -31,7 +33,7 @@ is closed or merged. PRs from forks are excluded.
 ## Contributing
 
 We're always happy for contributions to both the docs and the dice roller itself.
-You can find our contributing guide in the docs: https://dice-roller.github.io/documentation/contributing
+You can find our contributing guide in the docs: https://dice-roller.github.io/documentation/versions/v5/contributing/
 
 
 ## Licence
