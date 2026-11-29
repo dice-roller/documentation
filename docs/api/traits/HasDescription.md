@@ -55,4 +55,4 @@ Return the String representation of the object.
 This is called automatically when casting the object to a string.
 
 **Kind**: instance method of [<code>HasDescription</code>](#HasDescription)  
-**See**: [RollGroup#notation](RollGroup#notation)  
+**See**: [RollGroup#notation](../RollGroup.md#RollGroup+notation)  

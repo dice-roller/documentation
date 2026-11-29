@@ -1,5 +1,5 @@
 ---
-sidebarDepth: 1
+outline: [2, 2]
 next: /guide/notation/
 ---
 
@@ -52,21 +52,21 @@ We use [random-js](https://github.com/ckknight/random-js) behind the scenes, and
 
 You can access the number generator by importing the `NumberGenerator` namespace:
 
-::: code-tabs#module-type
+:::tabs key:module-type variant:code
 
-@tab ESM
+== ESM
 
 ```javascript
 import { DiceRoller, NumberGenerator } from '@dice-roller/rpg-dice-roller';
 ```
 
-@tab CommonJS
+== CommonJS
 
 ```javascript
 const { DiceRoller, NumberGenerator } = require('@dice-roller/rpg-dice-roller');
 ```
 
-@tab Browser
+== Browser
 
 ```javascript
 // `NumberGenerator` is available on the global `rpgDiceRoller` variable
@@ -203,7 +203,7 @@ When changing a modifier order, any modifiers with the same order value should b
 
 #### Example
 
-Using the [Open Legend example]((https://openlegendrpg.com/core-rules/actions-attributes#advantage--disadvantage-are-only-applied-before-explosions)), we would need the [keep modifier](./notation/modifiers.md#keep) to run before the [explode modifier](./notation/modifiers.md#exploding).
+Using the [Open Legend example](https://openlegendrpg.com/core-rules/actions-attributes#advantage--disadvantage-are-only-applied-before-explosions), we would need the [keep modifier](./notation/modifiers.md#keep) to run before the [explode modifier](./notation/modifiers.md#exploding).
 
 ```javascript
 // With the default order;
