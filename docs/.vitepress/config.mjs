@@ -114,6 +114,7 @@ export default defineConfig({
     ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
   ],
   themeConfig: {
+    playgroundUrl: toolsUrl('playground'),
     logo: '/hero.svg',
     docsBranch,
     docsVersion,
