@@ -19,8 +19,8 @@ yarn add @dice-roller/rpg-dice-roller
 @tab CDN
 
 ```html
-<!-- Replace {VERSION} with the version you want to use -->
-<script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller@{VERSION}/lib/umd/bundle.min.js"></script>
+<!-- Use a v5 release of the dice roller -->
+<script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller@5.5.4/lib/umd/bundle.min.js"></script>
 ```
 
 :::
@@ -76,7 +76,7 @@ First, you'll need to include some third party dependencies:
 * [Random.js](https://github.com/ckknight/random-js#browser-using-script-tag)
 
 ```html
-<script src="https://unpkg.com/mathjs@11.8.2/lib/browser/math.js"></script>
+<script src="https://unpkg.com/mathjs@15.3.0/lib/browser/math.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/random-js@2.1.0/dist/random-js.umd.min.js"></script>
 ```
 
@@ -89,8 +89,8 @@ You can either download the file locally, or use the [CDN](#install) (_Note `umd
 <!-- local file -->
 <script src="./path/to/lib/umd/bundle.min.js"></script>
 
-<!-- or CDN - Replace {VERSION} with the version you want to use -->
-<script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller@{VERSION}/lib/umd/bundle.min.js"></script>
+<!-- or CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller@5.5.4/lib/umd/bundle.min.js"></script>
 ```
 
 The UMD bundle provides the global variable, `rpgDiceRoller`, that is used to access the library.
