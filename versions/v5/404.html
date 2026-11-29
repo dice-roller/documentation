@@ -1,44 +1,15 @@
 <!doctype html>
-<html lang="en-GB" data-appearance="auto">
+<html lang="en-GB">
   <head>
-    <script>
-      ;(() => {
-        const root = document.documentElement
-        // appearance is injected into this template at build time, so the very
-        // first paint can follow the site config instead of only the browser
-        // preferences and the storage
-        const appearance = root.dataset.appearance || 'auto'
-        const prefersDark = window.matchMedia(
-          '(prefers-color-scheme: dark)',
-        ).matches
-        let isDark = false
-
-        if (appearance === 'force-dark') {
-          isDark = true
-        } else if (appearance === 'force-auto') {
-          isDark = prefersDark
-        } else if (appearance === 'light') {
-          isDark = false
-        } else {
-          const fallback = appearance === 'dark' ? 'dark' : 'auto'
-          const preference =
-            localStorage.getItem('vuepress-color-scheme') || fallback
-
-          isDark = preference === 'auto' ? prefersDark : preference === 'dark'
-        }
-
-        root.dataset.theme = isDark ? 'dark' : 'light'
-      })()
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="generator" content="VuePress 2.0.0-rc.33" />
+    <meta name="generator" content="VuePress 2.0.0-rc.26" />
     <style>
       :root {
         --vp-c-bg: #fff;
       }
 
-      html[data-theme='dark'] {
+      [data-theme='dark'] {
         --vp-c-bg: #1b1b1f;
       }
 
@@ -46,24 +17,27 @@
       body {
         background-color: var(--vp-c-bg);
       }
-
-      /* the theme css is loaded asynchronously, so the first paint has to use
-         the theme text color to avoid a flash of the browser default color */
-      body {
-        color: #3c3c43;
-      }
-
-      html[data-theme='dark'] body {
-        color: #dfdfd6;
-      }
     </style>
-    <meta name="docsearch:version" content="v5"><link rel="icon" href="/documentation/versions/v5/dice-roller-logo.png"><title>RPG Dice Roller v5</title><meta name="description" content="Version 5 documentation for RPG Dice Roller. A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.">
-    <link rel="preload" href="/documentation/versions/v5/assets/style-BWvAROig.css" as="style"><link rel="stylesheet" href="/documentation/versions/v5/assets/style-BWvAROig.css">
-    <link rel="modulepreload" href="/documentation/versions/v5/assets/app-Pe_bz6BN.js"><link rel="modulepreload" href="/documentation/versions/v5/assets/404.html-6ieBJrko.js">
-    
+    <script>
+      const useChoice = localStorage.getItem('vuepress-color-scheme')
+      const systemStatus =
+        'matchMedia' in window
+          ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          : false
+
+      if (useChoice === 'light') {
+        document.documentElement.dataset.theme = 'light'
+      } else if (useChoice === 'dark' || systemStatus) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <meta name="docsearch:version" content="v5"><link rel="icon" href="/documentation/versions/v5/dice-roller-logo.png"><title>RPG Dice Roller</title><meta name="description" content="A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.">
+    <link rel="preload" href="/documentation/versions/v5/assets/style-DgangsaD.css" as="style"><link rel="stylesheet" href="/documentation/versions/v5/assets/style-DgangsaD.css">
+    <link rel="modulepreload" href="/documentation/versions/v5/assets/app-CBTTW4Kg.js"><link rel="modulepreload" href="/documentation/versions/v5/assets/404.html-BNowKOOn.js">
+    <link rel="prefetch" href="/documentation/versions/v5/assets/index.html-DGud8ZIA.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ComparePoint.html-CMncb5K6.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/Description.html-BlgWdop7.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/DiceRoll.html-B5Tzx4Vz.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/DiceRoller.html-Tc2qYTJv.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/index.html-aEeAnodA.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/RollGroup.html-CicoQZyQ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/cli.html-Bdoler71.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/customisation.html-DjWR1Idb.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/getting-started.html-DsLUpRrF.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/index.html-BD8FWlxJ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/usage.html-M8dGhHGZ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/code-of-conduct.html-D4agOLfN.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/index.html-DRq91t3s.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/FudgeDice.html-Du-Gu6KX.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/PercentileDice.html-_-J22lXQ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/StandardDice.html-DyAiEB8z.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/CompareOperatorError.html-Cj4q3BsO.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/DataFormatError.html-CjLM65JT.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/DieActionValueError.html-vzIKeQHa.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/NotationError.html-MAgs6sxX.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/RequiredArgumentError.html-CLgiux3y.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ComparisonModifier.html-kxbx6x7M.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/CriticalFailureModifier.html-GgUtaP7R.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/CriticalSuccessModifier.html-BRiHsVfI.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/DropModifier.html-Dh1hjkVU.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ExplodeModifier.html-Np2pqo6s.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/KeepModifier.html-CQTK2ifL.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/MaxModifier.html-D2ZI4Jh1.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/MinModifier.html-_Mw_Ohal.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/Modifier.html-CWhDrDRe.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ReRollModifier.html-DxeyxOAc.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/SortingModifier.html-jpUtupBQ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/TargetModifier.html-DYi7iqus.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/UniqueModifier.html-C1g81LRh.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/modifier-flags.html-D4f4axp1.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/Parser.html-CiPFzJXx.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ResultGroup.html-BGtsdrfn.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/RollResult.html-C-tlSa08.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/RollResults.html-BNJS6-TJ.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/HasDescription.html-9Ro89gck.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/ExportFormats.html-bhZ34RZw.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/NumberGenerator.html-CBWsmPd9.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/math.html-BLZV8LOb.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/utils.html-C8R4TmTY.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/dice.html-sFdmprK6.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/group-rolls.html-uW5KTp8_.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/maths.html-C8ggvk-O.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/modifiers.html-DSA6ja2n.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/index.html-cfWjHs4R.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/roll-descriptions.html-ClaaNgbF.js" as="script"><link rel="prefetch" href="/documentation/versions/v5/assets/index-DsTF9jUL.js" as="script">
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container" data-v-433401d2><!--[--><aside class="version-banner" aria-label="Documentation version" data-v-d2527075><span data-v-d2527075>You&#39;re viewing an older version of the documentation (<strong data-v-d2527075>v5</strong>).</span><div class="version-banner-links" data-v-d2527075><a href="https://dice-roller.github.io/documentation/" data-v-d2527075>View latest documentation</a><a href="https://dice-roller.github.io/documentation/guide/migration.html" data-v-d2527075>Migrating from v5</a></div></aside><!--]--><!--[--><span tabindex="-1" data-v-46f487f3></span><a href="#vp-content" class="vp-skip-link visually-hidden" data-v-46f487f3>Skip to content</a><!--]--><!----><header class="vp-nav" data-v-433401d2 data-v-aada68e1><div class="vp-navbar top" data-v-aada68e1 data-v-5deedf4d><div class="wrapper" data-v-5deedf4d><div class="container" data-v-5deedf4d><div class="title" data-v-5deedf4d><div class="vp-navbar-title" data-v-5deedf4d data-v-d76ab35c><a class="route-link title" href="/documentation/versions/v5/" title="RPG Dice Roller v5" data-v-d76ab35c><!--[--><!--]--><!--[--><img class="vp-image logo" src="/documentation/versions/v5/hero.svg" alt data-v-71661d19><!--]--><span data-v-d76ab35c>RPG Dice Roller v5</span><!--[--><!--]--></a></div></div><div class="content" data-v-5deedf4d><div class="content-body" data-v-5deedf4d><!--[--><!--]--><div class="vp-navbar-search search" data-v-5deedf4d data-v-3dc7fb66><!--[--><div id="docsearch-container" style="display:none;"></div><div class="docsearch-placeholder"><button type="button" aria-label="Search" aria-keyshortcuts="Control+k" class="DocSearch DocSearch-Button"><span class="DocSearch-Button-Container"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="DocSearch-Search-Icon"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">Search</span></span><span class="DocSearch-Button-Keys"><kbd class="DocSearch-Button-Key DocSearch-Button-Key--ctrl">Ctrl</kbd><kbd class="DocSearch-Button-Key">K</kbd></span></button></div><!--]--></div><!----><!----><div class="vp-nav-appearance vp-navbar-appearance appearance" data-v-5deedf4d data-v-70d12294><!----><button class="vp-switch vp-switch-appearance" type="button" role="switch" title aria-label="Appearance" aria-checked="false" data-v-70d12294 data-v-b0e493d4 data-v-a3e796d0><span class="check" data-v-a3e796d0><span class="icon" data-v-a3e796d0><!--[--><span class="vpi-sun sun" aria-hidden="true" data-v-b0e493d4></span><span class="vpi-moon moon" aria-hidden="true" data-v-b0e493d4></span><!--]--></span></span></button></div><ul class="vp-social-links vp-nav-social-links vp-navbar-social-links social-links" data-v-5deedf4d data-v-92588d99 data-v-38ca6567><!--[--><li data-v-38ca6567><a class="vp-social-link no-icon" href="https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5" aria-label="RPG Dice Roller v5 source on GitHub" target="_blank" rel="me noopener" data-v-38ca6567 data-v-e024c3ec><iconify-icon class="vp-icon" icon="simple-icons:github" sizing="height" height="1em" data-v-e024c3ec></iconify-icon></a></li><!--]--></ul><!----><!--[--><!--]--><button type="button" class="vp-navbar-hamburger hamburger" aria-label="Menu" aria-expanded="false" data-v-5deedf4d data-v-0b4e1fe9><span class="container" aria-hidden="true" data-v-0b4e1fe9><span class="top" data-v-0b4e1fe9></span><span class="middle" data-v-0b4e1fe9></span><span class="bottom" data-v-0b4e1fe9></span></span></button></div></div></div></div><div class="divider" data-v-5deedf4d><div class="divider-line" data-v-5deedf4d></div></div></div><!----></header><div class="vp-local-nav empty fixed" data-v-433401d2 data-v-20397592><div class="container" data-v-20397592><!----><div class="vp-local-nav-outline-dropdown" style="--vp-vh:0px;" data-allow-mismatch="style" data-v-20397592 data-v-a05ca544><button type="button" data-v-a05ca544>Return to top</button><!----></div></div></div><!----><div class="vp-content" id="vp-content" vp-content data-v-433401d2 data-v-d5b7fbc1><!--[--><div class="vp-not-found" data-v-d5b7fbc1 data-v-3c444574><p class="code" data-v-3c444574>404</p><h1 class="title" data-v-3c444574><bdi data-v-3c444574>PAGE NOT FOUND</bdi></h1><div class="divider" data-v-3c444574></div><blockquote class="quote" data-v-3c444574><bdi data-v-3c444574>But if you don&#39;t change your direction, and if you keep looking, you may end up where you are heading.</bdi></blockquote><div class="action" data-v-3c444574><a class="link" href="/documentation/versions/v5/" aria-label="go to home" data-v-3c444574><bdi data-v-3c444574>Take me home</bdi></a></div></div><!--]--></div><!----><!--[--><!--]--></div><!--[--><!----><!--]--><!--]--></div>
-    <script type="module" src="/documentation/versions/v5/assets/app-Pe_bz6BN.js" defer></script>
+    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-33d3430e><main class="page" data-v-33d3430e><div vp-content data-v-33d3430e><h1 data-v-33d3430e>404</h1><blockquote data-v-33d3430e>There&#39;s nothing here.</blockquote><a class="route-link" href="/documentation/versions/v5/" data-v-33d3430e>Take me home</a></div></main></div><!--[--><!----><!--]--><!--]--></div>
+    <script type="module" src="/documentation/versions/v5/assets/app-CBTTW4Kg.js" defer></script>
   </body>
 </html>
