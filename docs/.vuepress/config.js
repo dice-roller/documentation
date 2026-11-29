@@ -10,7 +10,11 @@ const isDev = process.env.NODE_ENV === 'development';
 const preview = process.env.DOCS_PREVIEW || '';
 const base = `/${process.env.BASE_PATH || 'documentation'}/`;
 
-const docsVersion = base.match(/\/versions\/([^/]+)\/$/)?.[1] || 'main';
+const docsVersion = 'v5';
+const docsRepo = process.env.DOCS_REPO || 'dice-roller/documentation';
+const [docsOwner, docsRepoName] = docsRepo.split('/');
+const stableDocsUrl = (process.env.DOCS_SITE_URL || `https://${docsOwner}.github.io/${docsRepoName}/`).replace(/\/?$/, '/');
+const migrationGuideUrl = new URL('guide/migration.html', stableDocsUrl).href;
 
 export default defineUserConfig({
   bundler: viteBundler({
@@ -18,8 +22,12 @@ export default defineUserConfig({
     vuePluginOptions: {},
   }),
   lang: 'en-GB',
-  title: preview ? `RPG Dice Roller — ${preview}` : 'RPG Dice Roller',
-  description: 'A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.',
+  title: preview ? `RPG Dice Roller v5 — ${preview}` : 'RPG Dice Roller v5',
+  define: {
+    __STABLE_DOCS_URL__: stableDocsUrl,
+    __MIGRATION_GUIDE_URL__: migrationGuideUrl,
+  },
+  description: 'Version 5 documentation for RPG Dice Roller. A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.',
   base: base,
   head: [
     ['meta', { name: 'docsearch:version', content: docsVersion }],
