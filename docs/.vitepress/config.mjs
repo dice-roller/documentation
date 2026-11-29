@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress';
+import { fileURLToPath } from 'node:url';
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
 import { diceRollerPlugin } from '@dice-roller/vitepress-plugin-dice-roller';
 import apiConfig from '../api/config.js';
@@ -23,6 +24,17 @@ export default defineConfig({
   description: 'Version 5 documentation for RPG Dice Roller. A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.',
   base,
   lastUpdated: true,
+  vite: {
+    resolve: {
+      alias: [
+        {
+          // Wrap the layout's footer, leaving the original component available.
+          find: './components/VPFooter.vue',
+          replacement: fileURLToPath(new URL('./theme/Footer.vue', import.meta.url)),
+        },
+      ],
+    },
+  },
   markdown: {
     config(md) {
       md.use(diceRollerPlugin);

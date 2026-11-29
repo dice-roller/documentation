@@ -6,6 +6,7 @@ import { enhanceAppWithDiceRoller } from '@dice-roller/vitepress-plugin-dice-rol
 import '@dice-roller/vitepress-plugin-dice-roller/style.css';
 import AnnouncementBanner from './AnnouncementBanner.vue';
 import ProjectBadges from './ProjectBadges.vue';
+import SponsorButton from './SponsorButton.vue';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/source-serif-4';
 import './parchment.css';
@@ -17,6 +18,7 @@ export default {
     const { theme } = useData();
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => h(AnnouncementBanner, { version: theme.value.docsVersion }),
+      'doc-footer-before': () => h(SponsorButton),
       'home-features-after': () => h(ProjectBadges, { branch: `versions/${theme.value.docsVersion}` }),
     });
   },
