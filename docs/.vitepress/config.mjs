@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress';
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
+import { diceRollerPlugin } from '@dice-roller/vitepress-plugin-dice-roller';
 import apiConfig from '../api/config.js';
 
 const isDev = process.env.NODE_ENV === 'development';
@@ -24,6 +25,7 @@ export default defineConfig({
   lastUpdated: true,
   markdown: {
     config(md) {
+      md.use(diceRollerPlugin);
       md.use(tabsMarkdownPlugin);
       // Preserve JSDoc fragment identifiers without changing generated Markdown.
       md.core.ruler.after('inline', 'legacy-jsdoc-anchors', (state) => {
