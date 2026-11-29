@@ -83,7 +83,7 @@ We actively support the latest versions of Firefox, Chrome, Opera, Safari, Micro
 We only support the [current Node LTS release](https://github.com/nodejs/release#release-schedule) and newer.
 There's no guarantee that it will work on older versions.
 
-![Supported node version](https://img.shields.io/node/v/%40dice-roller/rpg-dice-roller)
+![Supported node version](https://img.shields.io/node/v/@dice-roller/rpg-dice-roller/release-5?label=node)
 :::
 
 ::: danger Internet Explorer
