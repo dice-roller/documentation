@@ -75,15 +75,14 @@ The following package releases are compatible with RPG Dice Roller v5:
 
 ## Environment support
 
-This library uses ES6+ and native JS modules, which work in all the latest browsers, and Node.js.
+Version 5 uses modern JavaScript and provides ES module and UMD builds. It is intended for modern browsers, including Firefox, Chrome, Opera, Safari and Microsoft Edge, and compatible Node.js environments.
 
-We also provide a bundled UMD version that can be used in environments that don't support ES modules.
-
-We actively support the latest versions of Firefox, Chrome, Opera, Safari, Microsoft Edge, and Node.js.
+The UMD build can be used in environments that do not support ES modules, provided they support the JavaScript features required by the library and its dependencies.
 
 ::: warning Node.js
-We only support the [current Node LTS release](https://github.com/nodejs/release#release-schedule) and newer.
-There's no guarantee that it will work on older versions.
+The supported Node.js versions depend on the v5 release you install. The badge below reads the declared Node.js engine requirement from the latest v5 release (`release-5` on npm).
+
+Check the `engines.node` field in the package metadata for the specific v5 release you use. Other Node.js versions may work, but are not guaranteed to.
 
 ![Supported node version](https://img.shields.io/node/v/@dice-roller/rpg-dice-roller/release-5?label=node)
 :::
