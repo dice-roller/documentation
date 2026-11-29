@@ -14,7 +14,7 @@ const docsVersion = base.match(/\/versions\/([^/]+)\/$/)?.[1] || 'main';
 
 export default defineUserConfig({
   bundler: viteBundler({
-    viteOptions: {},
+    viteOptions: { ssr: { noExternal: true } },
     vuePluginOptions: {},
   }),
   lang: 'en-GB',
@@ -96,10 +96,10 @@ export default defineUserConfig({
           disableUserPersonalization: true,
           apiKey: '01e04cdac0da20e46c358d3c975962bf',
           appId: 'KJX1KIQOVL',
-          indexName: 'rpg-dice-roller',
-          searchParameters: {
-            facetFilters: [`version:${docsVersion}`],
-          }
+          indices: [{
+            name: 'rpg-dice-roller',
+            searchParameters: { facetFilters: [`version:${docsVersion}`] },
+          }]
         }),
   ],
 })
