@@ -8,7 +8,8 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "test:playground-links": "node --test tests/playground-links.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -40,9 +41,10 @@
     "vitepress-plugin-tabs": "^0.9.1"
   },
   "dependencies": {
+    "@dice-roller/playground-share": "^1.0.0",
     "@dice-roller/rpg-dice-roller": "^6.0.0-beta.7",
     "@dice-roller/svg-presenter": "^1.0.0-beta.5",
-    "@dice-roller/vue": "^2.0.0-beta.1",
+    "@dice-roller/vue": "^2.0.0-beta.2",
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource-variable/source-serif-4": "^5.2.0"
   }

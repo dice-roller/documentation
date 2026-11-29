@@ -1,7 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 import { useData } from 'vitepress';
 import { h } from 'vue';
-import { enhanceAppWithDiceRoller } from '@dice-roller/vitepress-plugin-dice-roller/client';
+import DocsDiceRoller from './DocsDiceRoller.vue';
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client';
 import AnnouncementBanner from './AnnouncementBanner.vue';
 import SponsorButton from './SponsorButton.vue';
@@ -29,7 +29,7 @@ export default {
     });
   },
   enhanceApp({ app }) {
-    enhanceAppWithDiceRoller(app);
+    app.component('DiceRoller', DocsDiceRoller);
     enhanceAppWithTabs(app);
     app.component('SvgExample', SvgExample);
   },
