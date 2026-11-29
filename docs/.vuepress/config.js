@@ -90,6 +90,29 @@ export default defineUserConfig({
     },
   }),
   plugins: [
+    {
+      // JSDoc's historical named anchors must also be usable as HTML IDs.
+      // Keep the original fragment identifiers, including getter/setter aliases.
+      name: 'legacy-jsdoc-anchors',
+      extendsMarkdown: (md) => {
+        md.core.ruler.after('inline', 'legacy-jsdoc-anchors', (state) => {
+          const seen = new Set();
+          const visit = (tokens) => {
+            for (const token of tokens) {
+              if (token.type === 'html_block' || token.type === 'html_inline') {
+                token.content = token.content.replace(/<a name="([^"]+)">/g, (anchor, name) => {
+                  if (seen.has(name)) return anchor;
+                  seen.add(name);
+                  return `<a name="${name}" id="${name}">`;
+                });
+              }
+              if (token.children) visit(token.children);
+            }
+          };
+          visit(state.tokens);
+        });
+      },
+    },
     diceRollerPlugin(),
     (isDev || preview || base.endsWith('/versions/next/'))
         ? searchPlugin({

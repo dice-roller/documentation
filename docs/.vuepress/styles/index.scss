@@ -28,3 +28,8 @@ $hexagonClip: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   background: $rainbow;
   clip-path: $hexagonClip;
 }
+
+// Keep legacy API fragment targets below the fixed version banner and navigation.
+.vp-doc a[name][id] {
+  scroll-margin-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 1rem);
+}
