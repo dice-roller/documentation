@@ -1,4 +1,4 @@
-# CLI <Badge text="New" vertical="middle"/>
+# CLI
 
 To use this library directly in the command line, you need to install the [CLI library](https://github.com/dice-roller/cli).
 
