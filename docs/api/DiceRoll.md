@@ -10,7 +10,7 @@ title: DiceRoll
 A `DiceRoll` handles rolling of a single dice notation and storing the result.
 
 **Kind**: global class  
-**See**: [DiceRoller](DiceRoller) if you need to keep a history of rolls  
+**See**: [DiceRoller](DiceRoller.md) if you need to keep a history of rolls  
 
 * [DiceRoll](#DiceRoll)
     * [new DiceRoll(notation)](#new_DiceRoll_new)

@@ -12,7 +12,7 @@ others.
 
 **Kind**: global class  
 **Extends**: <code>Modifier</code>  
-**See**: [DropModifier](DropModifier) for the opposite of this modifier  
+**See**: [DropModifier](DropModifier.md) for the opposite of this modifier  
 
 * [KeepModifier](#KeepModifier) ⇐ <code>Modifier</code>
     * [new KeepModifier([end], [qty])](#new_KeepModifier_new)

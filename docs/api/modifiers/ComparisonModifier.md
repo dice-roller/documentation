@@ -18,11 +18,11 @@ A `ComparisonModifier` is the base modifier class for comparing values.
 **Extends**: <code>Modifier</code>  
 **See**
 
-- [CriticalFailureModifier](CriticalFailureModifier)
-- [CriticalSuccessModifier](CriticalSuccessModifier)
-- [ExplodeModifier](ExplodeModifier)
-- [ReRollModifier](ReRollModifier)
-- [TargetModifier](TargetModifier)
+- [CriticalFailureModifier](CriticalFailureModifier.md)
+- [CriticalSuccessModifier](CriticalSuccessModifier.md)
+- [ExplodeModifier](ExplodeModifier.md)
+- [ReRollModifier](ReRollModifier.md)
+- [TargetModifier](TargetModifier.md)
 
 
 * *[ComparisonModifier](#ComparisonModifier) ⇐ <code>Modifier</code>*

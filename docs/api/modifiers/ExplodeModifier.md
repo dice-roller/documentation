@@ -11,7 +11,7 @@ An `ExplodeModifier` re-rolls dice that match a given test, and adds them to the
 
 **Kind**: global class  
 **Extends**: <code>ComparisonModifier</code>  
-**See**: [ReRollModifier](ReRollModifier) if you want to replace the old value with the new, rather than adding  
+**See**: [ReRollModifier](ReRollModifier.md) if you want to replace the old value with the new, rather than adding  
 
 * [ExplodeModifier](#ExplodeModifier) ⇐ <code>ComparisonModifier</code>
     * [new ExplodeModifier([comparePoint], [compound], [penetrate])](#new_ExplodeModifier_new)

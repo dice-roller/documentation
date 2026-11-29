@@ -11,7 +11,7 @@ A `DiceRoller` handles dice rolling functionality, keeps a history of rolls and 
 etc.
 
 **Kind**: global class  
-**See**: [DiceRoll](DiceRoll) if you don't need to keep a log history of rolls  
+**See**: [DiceRoll](DiceRoll.md) if you don't need to keep a log history of rolls  
 
 * [DiceRoller](#DiceRoller)
     * [new DiceRoller([data])](#new_DiceRoller_new)

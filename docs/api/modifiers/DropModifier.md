@@ -11,7 +11,7 @@ A `DropModifier` will "drop" (Remove from total calculations) dice from a roll.
 
 **Kind**: global class  
 **Extends**: <code>KeepModifier</code>  
-**See**: [KeepModifier](KeepModifier) for the opposite of this modifier  
+**See**: [KeepModifier](KeepModifier.md) for the opposite of this modifier  
 
 * [DropModifier](#DropModifier) ⇐ <code>KeepModifier</code>
     * [new DropModifier([end], [qty])](#new_DropModifier_new)

@@ -13,7 +13,7 @@ Unlike most other modifiers, it doesn't affect the roll value, it simply "flags"
 
 **Kind**: global class  
 **Extends**: <code>ComparisonModifier</code>  
-**See**: [CriticalFailureModifier](CriticalFailureModifier) for the opposite of this modifier  
+**See**: [CriticalFailureModifier](CriticalFailureModifier.md) for the opposite of this modifier  
 
 * [CriticalSuccessModifier](#CriticalSuccessModifier) ⇐ <code>ComparisonModifier</code>
     * [new CriticalSuccessModifier(comparePoint)](#new_CriticalSuccessModifier_new)

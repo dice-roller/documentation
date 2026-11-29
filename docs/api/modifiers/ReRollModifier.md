@@ -12,7 +12,7 @@ one.
 
 **Kind**: global class  
 **Extends**: <code>ComparisonModifier</code>  
-**See**: [ExplodeModifier](ExplodeModifier) if you want to keep the old value as well  
+**See**: [ExplodeModifier](ExplodeModifier.md) if you want to keep the old value as well  
 
 * [ReRollModifier](#ReRollModifier) ⇐ <code>ComparisonModifier</code>
     * [new ReRollModifier([once], [comparePoint])](#new_ReRollModifier_new)

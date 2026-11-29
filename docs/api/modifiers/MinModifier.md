@@ -11,7 +11,7 @@ A `MinModifier` causes die rolls under a minimum value to be treated as the mini
 
 **Kind**: global class  
 **Extends**: <code>Modifier</code>  
-**See**: [MaxModifier](MaxModifier) for the opposite of this modifier  
+**See**: [MaxModifier](MaxModifier.md) for the opposite of this modifier  
 **Since**: 4.3.0  
 
 * [MinModifier](#MinModifier) ⇐ <code>Modifier</code>

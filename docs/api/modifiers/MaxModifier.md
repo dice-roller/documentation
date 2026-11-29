@@ -11,7 +11,7 @@ A `MaxModifier` causes die rolls over a maximum value to be treated as the maxim
 
 **Kind**: global class  
 **Extends**: <code>Modifier</code>  
-**See**: [MinModifier](MinModifier) for the opposite of this modifier  
+**See**: [MinModifier](MinModifier.md) for the opposite of this modifier  
 **Since**: 4.3.0  
 
 * [MaxModifier](#MaxModifier) ⇐ <code>Modifier</code>
