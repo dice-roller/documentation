@@ -66,9 +66,11 @@ It is more than sufficient for the vast majority of uses. However, if your needs
 
 ### Official
 
-* [Vue components](https://github.com/dice-roller/vue) - For Tailwind, Bootstrap, basic HTML, and renderless
-* [Vuepress plugin](https://github.com/dice-roller/vuepress-plugin) - Dice roller plugin used in this documentation
-* [CLI](https://github.com/dice-roller/cli) - Command Line Interface for rolling dice
+The following package releases are compatible with RPG Dice Roller v5:
+
+* [Vue components v1](https://www.npmjs.com/package/@dice-roller/vue/v/1.4.0) (`@dice-roller/vue@1`) - Vue components for displaying and rolling dice.
+* [VuePress plugin v1](https://github.com/dice-roller/vuepress-plugin/tree/v1.5.2) (`@dice-roller/vuepress-plugin-dice-roller@1`) - Dice roller plugin used in this documentation.
+* [CLI v1](https://github.com/dice-roller/cli/tree/v1.1.2) (`@dice-roller/cli@1`) - Command line interface for rolling dice. See the [CLI guide](cli.md).
 
 
 ## Environment support

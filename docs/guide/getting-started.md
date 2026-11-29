@@ -2,18 +2,20 @@
 
 ## Install
 
+These instructions install RPG Dice Roller v5. Specifying the major version keeps your installation on v5 rather than the latest major release.
+
 ::: code-tabs#install-method
 
 @tab NPM
 
 ```bash
-npm install @dice-roller/rpg-dice-roller
+npm install @dice-roller/rpg-dice-roller@5
 ```
 
 @tab Yarn
 
 ```bash
-yarn add @dice-roller/rpg-dice-roller
+yarn add @dice-roller/rpg-dice-roller@5
 ```
 
 @tab CDN

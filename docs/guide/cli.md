@@ -1,16 +1,18 @@
 # CLI
 
-To use this library directly in the command line, you need to install the [CLI library](https://github.com/dice-roller/cli).
+To use this library directly in the command line, you need to install the [CLI library v1](https://github.com/dice-roller/cli/tree/v1.1.2).
 
 ## Install
 
-Install the script globally:
+Install the v1 CLI globally. This major version uses RPG Dice Roller v5:
 
 ```bash
-npm install -g @dice-roller/cli
+npm install -g @dice-roller/cli@1
 ```
 
 ## Usage
+
+The help output below is from CLI v1. For v5 notation and examples, use this version of the documentation rather than the main documentation URL shown by the CLI.
 
 ### Roll some dice
 
