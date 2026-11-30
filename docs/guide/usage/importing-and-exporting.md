@@ -82,7 +82,7 @@ console.log(historyData.rolls.length); // 2
 
 The export preserves the original roll results, including nested dice, modifier effects and stored totals. It doesn't include the random engine, variable input data, custom dice or modifier implementations, or presenter settings. To format a restored roll, call `present()`; to roll it again, supply any [required options](#re-rolling-imported-rolls) when importing.
 
-Exporting may calculate previously uncached minimum, maximum and average totals so they can be saved alongside the results.
+Exporting may calculate previously uncached roll statistics so they can be saved alongside the results. Each statistic can be `null` when its calculation is unavailable. Full exports preserve these values, and importing a full snapshot restores its stored statistics rather than recalculating them. See [Calculated totals](working-with-results.md#calculated-totals).
 
 #### Using toJSON()
 
@@ -184,7 +184,7 @@ A full-format roll has these top-level properties:
 | `notation` | The original notation string. |
 | `result` | The evaluated result tree, including its AST in `result.node`. |
 | `total` | The final roll total. |
-| `minTotal`, `maxTotal`, `averageTotal` | The stored minimum, maximum and average totals. |
+| `minTotal`, `maxTotal`, `averageTotal` | The stored minimum, maximum and average results, each a number or `null`. |
 
 For example, this builds a complete result for a single d6 that rolled `5`:
 
