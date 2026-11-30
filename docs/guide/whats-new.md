@@ -16,6 +16,7 @@ Version 6 is not a drop-in replacement for v5. In particular, saved rolls and hi
 * Re-rolling with `Roll.reroll()` returns a new roll rather than changing the existing result.
 * Roll history is now managed through `Roller.history`, a `RollHistory` instance.
 * The old result classes have been replaced by an evaluated result tree, accessible through `roll.result`. Modifier flags are semantic names rather than formatted symbols.
+* Calculated roll statistics (`minTotal`, `maxTotal`, `averageTotal`) can now return `null` when unsupported.
 * Output formatting is handled by presenters. Use `present()` instead of the old `output` property.
 
 See [Rolling dice](usage/index.md), [Working with results](usage/working-with-results.md) and [Roll history](usage/roll-history.md).
@@ -158,11 +159,13 @@ For example, invalid quantities such as `0d6` now produce a more useful error. C
 
 See [Handling errors](usage/handling-errors.md).
 
-### Improved average calculations
+### Improved roll statistics
 
-Unmodified pools use the resolved die average rather than the midpoint of its minimum and maximum. This matters for dice with non-uniform face values: `3d{1,1,6}` has an average total of 8, not 10.5.
+Minimum and maximum totals now account for supported arithmetic and modifiers. For example, `10-d6` correctly reports bounds of 4 and 9.
 
-The library still uses the midpoint fallback for modified rolls and conditionals. This change does not make `averageTotal` a general probability calculation, and the result may not be the true statistical mean.
+Average calculations account for weighted die faces, target scoring and standalone Keep and Drop modifiers. For example, `2d20kh1` has an average of 13.825, rather than the midpoint of 10.5.
+
+Unsupported calculations return `null` instead of potentially misleading estimates. No additional dice are rolled to calculate these statistics.
 
 See [Calculated totals](usage/working-with-results.md#calculated-totals).
 

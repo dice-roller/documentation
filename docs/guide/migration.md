@@ -25,7 +25,7 @@ The main changes affecting existing applications are:
 
 * **Breaking changes:** renamed classes and namespaces, a new result tree and history API, separate presenters, new configuration and incompatible saved data.
 * **New features:** programmatic expressions, custom dice, weighted targets, nested dice calculations, variables, conditionals, repeating modifier enhancements and external dice sources.
-* **Fixes and behaviour changes:** improved validation and syntax errors, more accurate unmodified-die averages and configurable safety limits.
+* **Fixes and behaviour changes:** improved validation and syntax errors, more accurate roll statistics and configurable safety limits.
 
 See [What's new in v6](whats-new.md) for the full overview.
 
@@ -46,7 +46,7 @@ The following table maps common v5 API entry points to their v6 equivalents. Som
 | `diceRoll.rolls` | `roll.result` (a tree, not an array) |
 | `diceRoll.hasExpressions()` / `hasRolls()` | No direct equivalent; inspect the expression or result tree |
 | `diceRoll.output` / `diceRoller.output` | `roll.present()` / `roller.present()` |
-| `notation`, `total`, `minTotal`, `maxTotal`, `averageTotal` on a roll | Same property names, with some calculation changes |
+| `notation`, `total`, `minTotal`, `maxTotal`, `averageTotal` on a roll | Same property names; calculated statistics can now be `null` |
 | `DiceRoll.import(data)` | `Roll.import(data)` (v6 data only) |
 | `DiceRoller.import(data)` / `new DiceRoller(data)` | `new Roller()` followed by `roller.import(data)` |
 | `diceRoller.import(data)` | `roller.import(data)` (returns the newly imported rolls) |
@@ -591,12 +591,17 @@ Check any expressions relying on the previous rounding, power or modulo-by-zero 
 
 ### Totals and calculations
 
-The familiar `total`, `minTotal`, `maxTotal` and `averageTotal` properties remain, but check your assumptions:
+The familiar `total`, `minTotal`, `maxTotal` and `averageTotal` properties remain, but the calculated statistics now have the type `number | null`.
 
-* `minTotal` and `maxTotal` evaluate each die at its minimum or maximum face, respectively. They are not necessarily the mathematical bounds of the entire expression (for example, `10-d6`).
-* V5 calculates `averageTotal` as the midpoint of the minimum and maximum totals. V6 uses the resolved averages of unmodified dice where possible, with the midpoint fallback for modifiers and conditionals. It is not a general statistical expectation.
-* Some expressions can fail when calculating an extreme even if the original roll succeeded. These calculations are lazy, and exporting a roll can trigger them.
-* Modifier execution still follows the configured order rather than the written notation order. Review custom handlers and overlapping target conditions.
+* Minimum and maximum totals account for supported arithmetic and modifiers. For example, `10-d6` now has a minimum of 4 and a maximum of 9.
+* The average now accounts for the probabilities of possible results for supported expressions, including standalone Keep and Drop modifiers. V6 no longer falls back to the midpoint.
+* Unsupported statistics return `null`. Check for this before formatting, comparing or performing arithmetic on them. Full exports preserve these values.
+* Statistics are calculated lazily without rolling again. They model default built-in dice and modifier behaviour, even when these have been customised.
+* Modifier execution during an actual roll still follows the configured order rather than the written notation order.
+
+```javascript
+console.log(roll.averageTotal ?? 'Unavailable');
+```
 
 See [Calculated totals](usage/working-with-results.md#calculated-totals) for the precise behaviour and limitations.
 
@@ -617,6 +622,7 @@ You don't need to adopt every new feature just to upgrade. Once your application
 - [ ] Adapt result inspection and output formatting.
 - [ ] Back up and migrate or retain v5 saved data, and specify the desired export format.
 - [ ] Update RNG configuration, custom dice, modifiers and error handling.
+- [ ] Handle nullable roll statistics in application code and saved data.
 - [ ] Review notation and tests that rely on changed validation, scoring, output or deterministic random sequences.
 - [ ] Test the upgraded application, including restoring saved rolls and evaluating representative game mechanics.
 

@@ -159,7 +159,7 @@ The library validates every externally supplied value. It rejects:
 
 An invalid result raises an `EvaluationError`. A callback that throws or rejects also produces an `EvaluationError`, with the original error available as its `cause`. A synchronous callback must not return a promise; doing so raises an error rather than silently switching to asynchronous evaluation.
 
-Reading `minTotal`, `maxTotal` or `averageTotal` does not request extra faces from the external source: minimum and maximum evaluations use the die's known extremes instead.
+Reading `minTotal`, `maxTotal` or `averageTotal` does not request extra faces from the external source. These statistics describe the default built-in dice and modifier behaviour (or use declared custom die statistics where supported), not the distribution of values supplied by your external source. Unsupported calculations return `null`. See [Calculated totals](../usage/working-with-results.md#calculated-totals).
 
 ## Reusing and overriding a source
 
