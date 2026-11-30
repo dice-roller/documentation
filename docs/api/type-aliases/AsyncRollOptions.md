@@ -4,7 +4,7 @@
 
 > **AsyncRollOptions**\<`T`\> = `Omit`\<[`RollOptions`](../interfaces/RollOptions.md)\<`T`\>, `"drawDie"`\> & `object`
 
-Defined in: [src/Roll.ts:37](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/Roll.ts#L37)
+Defined in: [src/Roll.ts:38](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/Roll.ts#L38)
 
 ## Type Parameters
 

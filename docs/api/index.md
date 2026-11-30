@@ -70,7 +70,7 @@ The technical API is for people wanting to delve a bit deeper into the parts tha
 | [DrawDieOptions](type-aliases/DrawDieOptions.md) | Configuration for using an external source to draw die faces. |
 | [DrawDieSyncOptions](type-aliases/DrawDieSyncOptions.md) | - |
 | [DrawMode](type-aliases/DrawMode.md) | Synchronous or asynchronous external dice-source mode. |
-| [Encoded](type-aliases/Encoded.md) | The data with every number (except literal ones, like `version`) as an `EncodedNumber`. |
+| [Encoded](type-aliases/Encoded.md) | The data with every number encoded as an `EncodedNumber`; `null` values stay `null`. |
 | [EncodedExportData](type-aliases/EncodedExportData.md) | Anything that has been exported. |
 | [EncodedHistoryData](type-aliases/EncodedHistoryData.md) | An exported roll history: JSON-safe, with non-finite numbers tagged. |
 | [EncodedNumber](type-aliases/EncodedNumber.md) | A number in exported data: a finite number as it is, otherwise a tag, e.g. `{ "$number": "Infinity" }`, so it survives JSON (which would turn it into `null`). |

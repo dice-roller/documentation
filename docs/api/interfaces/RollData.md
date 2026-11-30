@@ -13,7 +13,7 @@ Numbers can be non-finite (`1/0` is `Infinity`); `EncodedRollData` is the JSON-s
 
 ### averageTotal
 
-> `readonly` **averageTotal**: `number`
+> `readonly` **averageTotal**: `number` \| `null`
 
 Defined in: [src/serialization/formats.ts:33](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/serialization/formats.ts#L33)
 
@@ -21,7 +21,7 @@ Defined in: [src/serialization/formats.ts:33](https://github.com/dice-roller/rpg
 
 ### maxTotal
 
-> `readonly` **maxTotal**: `number`
+> `readonly` **maxTotal**: `number` \| `null`
 
 Defined in: [src/serialization/formats.ts:32](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/serialization/formats.ts#L32)
 
@@ -29,7 +29,7 @@ Defined in: [src/serialization/formats.ts:32](https://github.com/dice-roller/rpg
 
 ### minTotal
 
-> `readonly` **minTotal**: `number`
+> `readonly` **minTotal**: `number` \| `null`
 
 Defined in: [src/serialization/formats.ts:31](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/serialization/formats.ts#L31)
 

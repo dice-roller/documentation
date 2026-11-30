@@ -6,7 +6,7 @@
 
 Defined in: [src/serialization/formats.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/serialization/formats.ts#L87)
 
-The data with every number (except literal ones, like `version`) as an `EncodedNumber`.
+The data with every number encoded as an `EncodedNumber`; `null` values stay `null`.
 
 ## Type Parameters
 
