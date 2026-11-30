@@ -20,7 +20,7 @@ console.log(roll.total);    // e.g. 11
 | `result` | The evaluated expression tree, including individual dice results. |
 | `expression` | The abstract syntax tree (AST) describing the expression that was evaluated. |
 | `description` | The first [description](../notation/roll-descriptions.md) in the expression, if there is one. |
-| `minTotal`, `maxTotal`, `averageTotal` | [Calculated totals](#calculated-totals) based on the expression and dice. |
+| `minTotal`, `maxTotal`, `averageTotal` | [Calculated totals](#calculated-totals), or `null` when unavailable. |
 
 For example, you can retrieve a description without extracting it from the notation or the formatted output:
 
@@ -278,7 +278,11 @@ Result objects are intended to be treated as readonly data. Changing the tree di
 
 ## Calculated totals
 
-In addition to the actual `total`, a roll has `minTotal`, `maxTotal` and `averageTotal`.
+In addition to the actual `total`, a roll has three calculated statistics:
+
+* `minTotal`: the lowest possible total, rounded to two decimal places.
+* `maxTotal`: the highest possible total, rounded to two decimal places.
+* `averageTotal`: the average result across all possible rolls, accounting for their probabilities, without rounding intermediate values.
 
 ```javascript
 const roll = new Roll('2d6+3');
@@ -289,58 +293,55 @@ console.log(roll.maxTotal);     // 15
 console.log(roll.averageTotal); // 10
 ```
 
-These properties are calculated on first access and cached for subsequent accesses. They don't change the original roll or its results.
+Each property is calculated on first access and cached, including when the value is `null`. Calculating statistics does not roll dice again, consume random numbers or call an external dice source.
 
-### Minimum and maximum totals
+### Supported calculations
 
-`minTotal` evaluates the expression with each die producing its minimum value. `maxTotal` does the same using each die's maximum value. Modifiers and arithmetic are still applied, and the resulting totals are rounded to two decimal places.
+The library accounts for arithmetic and supported modifiers rather than simply rolling every die at its minimum or maximum face. Averages take the probabilities of the possible outcomes into account, including repeated faces in a face die.
 
-::: warning These aren't guaranteed mathematical bounds
-For expressions such as `10-d6`, a minimum die value actually gives the larger expression total:
+| Notation | Minimum | Maximum | Average (approx.) |
+| --- | ---: | ---: | ---: |
+| `10-d6` | 4 | 9 | 6.5 |
+| `d6*d6` | 1 | 36 | 12.25 |
+| `3d{1,1,6}` | 3 | 18 | 8 |
+| `2d20kh1` | 1 | 20 | 13.825 |
+| `4d6dl1` | 3 | 18 | 12.2446 |
+| `4d6=3` | 0 | 4 | 0.6667 |
 
-```javascript
-const roll = new Roll('10-d6');
+Supported cases include:
 
-console.log(roll.minTotal); // 9 (10 - 1)
-console.log(roll.maxTotal); // 4 (10 - 6)
-```
+* Standard, percentile, Fudge, range and face dice with fixed or deterministically calculated quantities and faces.
+* Addition, subtraction, multiplication, unary negation and unmodified roll groups. Division supports bounds when the denominator's range excludes zero; its average requires a fixed, non-zero denominator.
+* Dice pools with Min, Max, target success/failure (including weighted targets), critical success/failure and Sort modifiers.
+* A single Keep or Drop modifier on a dice pool, including deterministically calculated counts.
 
-Modifiers, comparisons and conditionals can also make these values differ from the true lowest and highest possible outcomes.
-:::
+### Unavailable statistics
 
-Each of these evaluations uses the configured dice and modifiers, with fresh [roll limits](roll-options.md#roll-limits). Repeating modifiers can stop at those limits, just as they can during an ordinary roll. For large or complex expressions, calculating these totals may involve substantial additional evaluation. They use the dice's extrema rather than requesting random faces from an external dice source.
-
-### Average total
-
-For expressions without applicable modifier or conditional fallbacks, `averageTotal` evaluates the expression using the resolved average of each die multiplied by the pool's evaluated quantity.
-
-For example:
-
-```javascript
-const standard = new Roll('2d6+3');
-console.log(standard.averageTotal); // 10 (2 × 3.5 + 3)
-
-const weighted = new Roll('d{1,1,4}');
-console.log(weighted.averageTotal); // 2 ((1 + 1 + 4) / 3)
-```
-
-The calculation uses the stored die snapshots and evaluated quantities, without drawing dice again. Repeated faces are included in the average of a face die.
-
-When averaging the expression this way isn't supported, such as for a modified pool or group or a conditional expression, the library falls back to the midpoint of `minTotal` and `maxTotal`:
+Each statistic has the type `number | null`. If a calculation is not supported, its value is `null` rather than an estimate or the midpoint of the minimum and maximum.
 
 ```javascript
-const roll = new Roll('2d6kh1');
+const roll = new Roll('10/d6');
 
-console.log(roll.minTotal);     // 1
-console.log(roll.maxTotal);     // 6
-console.log(roll.averageTotal); // 3.5
+console.log(roll.minTotal);     // 1.67
+console.log(roll.maxTotal);     // 10
+console.log(roll.averageTotal); // null
 ```
 
-::: warning Not a probability calculation
-`averageTotal` isn't always the statistical expected value of the notation. Keeping the higher of two d6s, for example, favours larger values, but the midpoint calculation above still gives `3.5`.
+Repeating modifiers (such as Explode, Re-roll and Unique), modified roll groups, combinations of Keep or Drop with other modifiers, random dice parameters, comparisons, conditionals and many mathematical functions have limited or no statistical support. Calculations requiring large face distributions or expensive Keep/Drop analysis may also be unavailable.
 
-Non-linear maths, comparisons, random quantities or sides, and conditionals can also produce averages that differ from the true expected value.
-:::
+This does not prevent the notation from being rolled normally. Check for `null` before using a statistic, and remember that zero is a valid value.
+
+```javascript
+console.log(roll.averageTotal ?? 'Unavailable');
+```
+
+### Custom dice and modifiers
+
+Statistics for built-in dice and modifiers describe their default behaviour, even if you replace their factories or handlers, change modifier execution order or supply values using an external dice source. They may therefore differ from the actual behaviour of a customised roll.
+
+For separately registered custom dice, simple calculations can use the die's declared minimum, maximum and average. Calculations requiring its full probability distribution may be unavailable.
+
+Full [exports](importing-and-exporting.md) preserve stored statistics, including `null`, when imported again.
 
 ## Next steps
 
