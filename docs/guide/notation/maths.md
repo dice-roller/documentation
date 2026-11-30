@@ -37,6 +37,8 @@ d15%2    // Calculate the result modulo 2
 
 To subtract a dice roll, put a value or expression before the minus sign. `10-2d6` subtracts the total of two d6s from `10`. To get the negative of the roll on its own, use `0-2d6`. The forms `-2d6` and `-(2d6)` are invalid.
 
+Modulo uses floored division, so a non-zero result has the sign of the divisor. For example, `-5%3` is `1` and `5%-3` is `-1`. This differs from JavaScript's remainder operator. Modulo by zero or with a non-finite operand is invalid.
+
 ::: tip Modulo and percentile dice
 The `%` after `d` specifies percentile dice, while `%` between expressions is the modulo operator.
 
@@ -109,7 +111,7 @@ Functions perform calculations on numbers, dice totals or other expressions. Use
 
 | Function | Behaviour |
 | --- | --- |
-| `round(x)` | Round to the nearest integer; halfway values round away from zero. |
+| `round(x)` | Round to the nearest integer; halfway values round towards positive infinity. |
 | `floor(x)` | Round down to the nearest integer. |
 | `ceil(x)` | Round up to the nearest integer. |
 | `trunc(x)` | Remove the fractional part, rounding towards zero. |
@@ -132,7 +134,7 @@ floor(-3.7) // -4
 ceil(-3.7)  // -3
 trunc(-3.7) // -3
 
-round(-3.5) // -4
+round(-3.5) // -3
 floor(-3.5) // -4
 ceil(-3.5)  // -3
 trunc(-3.5) // -3
@@ -148,10 +150,8 @@ trunc(d6/2)  // Divide the die result by 2, then discard the fractional part
 
 ::: roller floor(4d6/3) :::
 
-::: warning Rounding halfway values
-Unlike JavaScript's `Math.round()`, `round()` rounds [halfway values _away_ from zero](https://en.wikipedia.org/wiki/Rounding#Rounding_half_away_from_zero).
-
-Both return `4` for `3.5`, but `round(-3.5)` returns `-4`, whereas JavaScript's `Math.round(-3.5)` returns `-3`.
+::: tip Floating-point rounding
+Rounding functions follow JavaScript's native behaviour, without snapping values to nearby integers. For example, `floor(2.9999999999999996)` returns `2`, and `ceil((0.1+0.2)*10)` returns `4` because of floating-point precision.
 :::
 
 ### Other functions
@@ -179,6 +179,8 @@ max(2d6, 5)  // Use the dice total or 5, whichever is larger
 pow(d6, 2)  // Square the die result
 sqrt(4d6)   // Calculate the square root of the dice total
 ```
+
+Mathematical functions use native JavaScript numbers. Operations with no real numeric result, such as `sqrt(-4)`, `pow(-8, 1/3)` or `0/0`, throw an evaluation error. Positive and negative infinity are valid results, for example `1/0`.
 
 Each dice expression is rolled separately. For example, `min(4d6, 2d10)` rolls both sets of dice and returns the smaller total.
 
