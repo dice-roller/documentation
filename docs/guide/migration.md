@@ -574,6 +574,21 @@ Review any code that generates or validates notation independently of the librar
 
 See [Dice notation](notation/dice.md) for the syntax and limits.
 
+### Mathematical operations
+
+V6 no longer depends on MathJS. Most mathematical operations now follow native JavaScript number semantics; floored modulo is retained. This can change results at floating-point boundaries and for some special cases:
+
+| Expression | v6 behaviour |
+| --- | --- |
+| `round(-2.5)` | `-2` (halfway values round towards positive infinity). |
+| `floor(2.9999999999999996)` | `2` (no tolerance-based snapping). |
+| `ceil((0.1+0.2)*10)` | `4` (native floating-point arithmetic). |
+| `min(1.0000000000001, 1)` | `1` (strict numerical comparison). |
+| `pow(-8, 1/3)` | Throws an `EvaluationError` (native powers do not support this real root). |
+| `5%0` | Throws an `EvaluationError`. |
+
+Check any expressions relying on the previous rounding, power or modulo-by-zero behaviour, especially calculated dice quantities and sides. See [Maths](notation/maths.md).
+
 ### Totals and calculations
 
 The familiar `total`, `minTotal`, `maxTotal` and `averageTotal` properties remain, but check your assumptions:
