@@ -62,7 +62,7 @@ Add a group modifier after the closing brace:
 {4d6, 2d10}k1 // Keep the sub-roll with the highest total
 ```
 
-Groups support [Keep](#keep), [Drop](#drop), [Target Success](#target-success-dice-pool), [Target Failure](#target-failure-dice-pool) and [Sort](#sort).
+Groups support [Map](#map), [Keep](#keep), [Drop](#drop), [Target Success](#target-success-dice-pool), [Target Failure](#target-failure-dice-pool) and [Sort](#sort).
 
 Their notation matches the corresponding [dice modifiers](modifiers.md), but their behaviour depends on whether they are applied to individual dice or a group.
 
@@ -77,9 +77,37 @@ Here, [Keep](modifiers.md#keep) first selects the highest three results from `4d
 ::: warning Modifier order
 Each sub-roll is evaluated, including its own modifiers, before the group modifiers are applied.
 
-Group modifiers follow the same [execution-order rules](../customisation/modifiers.md#modifier-execution-order) as dice modifiers. By default, [Keep](#keep) runs before [Drop](#drop), followed by [Target Success and Target Failure](#target-success-dice-pool), then [Sort](#sort).
+Group modifiers follow the same [execution-order rules](../customisation/modifiers.md#modifier-execution-order) as dice modifiers. By default, [Map](#map) runs before [Keep](#keep) and [Drop](#drop), followed by [Target Success and Target Failure](#target-success-dice-pool), then [Sort](#sort).
 
 Their position in the notation does not change this order.
+:::
+
+### Map <Badge text="New in v6" vertical="middle"/>
+
+**Notation:** `map(expression)`
+
+**Order:** :modifier-order map:
+
+Apply an expression to the total of each immediate sub-roll, even when the group contains only one member. Unlike the [dice-level Map modifier](modifiers.md#map), this does not transform the individual dice inside a sub-roll.
+
+```javascript
+4d6map($$value * $$value)   // Square each die individually
+{4d6}map($$value * $$value) // Square the entire pool total
+{2d6+3, 3d8*2}map($$value * 2) // Double each expression total
+```
+
+Here, `$$value` is the sub-roll total, `$$index` is its zero-based position and `$$count` is the number of immediate sub-rolls. A nested group is treated as a single member, not flattened into its individual dice.
+
+::: roller {2d6+3, 3d8*2}map($$value * 2) :::
+
+::: warning Map with Keep or Drop on single-member groups
+Map changes the total of the immediate sub-roll, but [Keep](#keep) and [Drop](#drop) on a single-member group still select individual dice inside that sub-roll. The mapped value remains the value calculated before Keep or Drop, even if some underlying dice are subsequently excluded.
+
+For example, if `{4d6}map($$value * 2)kh2` rolls `1`, `3`, `5` and `6`, the mapped total is `30`. Keep excludes `1` and `3`, but the mapped total remains `30`.
+
+To keep or drop individual dice before mapping the total, place the selection modifier inside the group: `{4d6kh2}map($$value * 2)`. To map individual dice before selecting them, use `4d6map($$value * 2)kh2` instead.
+
+For groups with multiple sub-rolls, Keep and Drop compare the mapped member totals as usual.
 :::
 
 ### Keep
@@ -92,7 +120,7 @@ Keep the specified number of highest or lowest results, excluding the rest from 
 
 As with the [dice-level Keep modifier](modifiers.md#keep), `kh` keeps the highest values, `kl` keeps the lowest, and `k` defaults to highest.
 
-The results being compared depend on the number of sub-rolls.
+The results being compared depend on the number of sub-rolls. See the [Map compatibility warning](#map) when combining these modifiers.
 
 #### Single sub-roll
 
@@ -167,7 +195,7 @@ Exclude the specified number of highest or lowest results from the total.
 
 As with the [dice-level Drop modifier](modifiers.md#drop), `dh` drops the highest values, `dl` drops the lowest, and `d` defaults to lowest.
 
-This is the opposite of [Keep](#keep).
+This is the opposite of [Keep](#keep). See the [Map compatibility warning](#map) when combining these modifiers.
 
 #### Single sub-roll
 

@@ -76,7 +76,29 @@ The comparison gives `1` on a roll of `4` or higher, so the first branch gives `
 An arithmetic condition can also be reused without rolling its dice again:
 
 ```javascript
-(d6 - 1) ? ($condition + 2) : (0)
+(d6 - 1) ? ($$condition + 2) : (0)
 ```
 
 If the die rolls `4`, the condition evaluates to `3` and the first branch gives `5`. If the die rolls `1`, the condition is `0` and the second branch gives `0`.
+
+### Map expressions
+
+Inside a [Map modifier](modifiers.md#map), the following built-in variables are available:
+
+| Variable | Value |
+| --- | --- |
+| `$$value` | The current die value or immediate group member total before mapping. |
+| `$$index` | The zero-based position of the item being mapped. |
+| `$$count` | The number of items being mapped, including generated dice in a pool. |
+
+```javascript
+4d6map(($$index = $$count - 1) ? ($$value * 2) : ($$value))
+```
+
+This doubles only the last result. The map variables remain available inside nested ternary branches, alongside `$$condition`. Nested maps shadow the outer map variables while evaluating their own expressions, then restore the outer scope.
+
+```javascript
+4d6map($$value + 2d8map($$value + $$index) + $$index)
+```
+
+The variables inside the inner map refer to the d8 results; the final `$$index` refers to the outer d6 result. Reading a map variable outside its scope gives an error, just as with `$$condition` outside its ternary scope.

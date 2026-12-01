@@ -24,6 +24,7 @@ Each modifier has a handler with an `order` property. Handlers run from the lowe
 | [Explode](../notation/modifiers.md#explode) | :modifier-order explode: |
 | [Re-roll](../notation/modifiers.md#re-roll) | :modifier-order re-roll: |
 | [Unique](../notation/modifiers.md#unique) | :modifier-order unique: |
+| [Map](../notation/modifiers.md#map) | :modifier-order map: |
 | [Keep](../notation/modifiers.md#keep) | :modifier-order keep: |
 | [Drop](../notation/modifiers.md#drop) | :modifier-order drop: |
 | [Target success / failure](../notation/modifiers.md#target-success-dice-pool) | :modifier-order target: |
