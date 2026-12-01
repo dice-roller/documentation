@@ -2,7 +2,7 @@
 
 # Interface: ConditionalResult
 
-Defined in: [src/results/types.ts:149](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L149)
+Defined in: [src/results/types.ts:151](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L151)
 
 A check and its one evaluated branch.
 
@@ -12,7 +12,7 @@ A check and its one evaluated branch.
 
 > `readonly` **condition**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:153](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L153)
+Defined in: [src/results/types.ts:155](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L155)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:153](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **node**: [`ConditionalNode`](../../ast/interfaces/ConditionalNode.md)
 
-Defined in: [src/results/types.ts:151](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L151)
+Defined in: [src/results/types.ts:153](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L153)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:151](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **selectedBranch**: `"true"` \| `"false"`
 
-Defined in: [src/results/types.ts:154](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L154)
+Defined in: [src/results/types.ts:156](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L156)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [src/results/types.ts:154](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **selectedResult**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:155](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L155)
+Defined in: [src/results/types.ts:157](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L157)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [src/results/types.ts:155](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"conditional"`
 
-Defined in: [src/results/types.ts:150](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L150)
+Defined in: [src/results/types.ts:152](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L152)
 
 ***
 
@@ -52,4 +52,4 @@ Defined in: [src/results/types.ts:150](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:152](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L152)
+Defined in: [src/results/types.ts:154](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L154)

@@ -2,7 +2,7 @@
 
 # Class: Evaluator
 
-Defined in: [src/evaluator/Evaluator.ts:114](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L114)
+Defined in: [src/evaluator/Evaluator.ts:115](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L115)
 
 Walks the AST and builds the result tree.
 
@@ -15,7 +15,7 @@ evaluated in `random` mode for a roll and in `min` / `max` mode for its correspo
 
 > **new Evaluator**(`registries`): `Evaluator`
 
-Defined in: [src/evaluator/Evaluator.ts:116](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L116)
+Defined in: [src/evaluator/Evaluator.ts:117](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L117)
 
 Creates an evaluator using the given die and modifier registries.
 
@@ -35,7 +35,7 @@ Creates an evaluator using the given die and modifier registries.
 
 > `readonly` **registries**: [`EvaluatorRegistries`](../interfaces/EvaluatorRegistries.md)
 
-Defined in: [src/evaluator/Evaluator.ts:116](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L116)
+Defined in: [src/evaluator/Evaluator.ts:117](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L117)
 
 ## Methods
 
@@ -43,7 +43,7 @@ Defined in: [src/evaluator/Evaluator.ts:116](https://github.com/dice-roller/rpg-
 
 > `protected` **applyModifiers**\<`T`\>(`items`, `modifiers`, `target`, `input`): `Generator`\<`EvaluationDrawRequest`, `ModifierApplication`\<`T`\>, `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:701](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L701)
+Defined in: [src/evaluator/Evaluator.ts:714](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L714)
 
 Applies the modifiers in execution order (`ModifierRegistry.inExecutionOrder()`).
 
@@ -85,7 +85,7 @@ a handler doesn't apply to the target (e.g. `explode` on a group)
 
 > `protected` **applyToFlattenedDice**(`result`, `handler`, `input`): `Generator`\<`EvaluationDrawRequest`, [`ExpressionResult`](../type-aliases/ExpressionResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:462](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L462)
+Defined in: [src/evaluator/Evaluator.ts:475](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L475)
 
 Applies `apply` to the flattened dice of every pool in the result, then writes the dice back
 into their own pools, in the order `apply` returned them, and recalculates the result.
@@ -120,7 +120,7 @@ the handler returned a die that didn't come from a pool
 
 > `protected` **createDie**(`node`, `args`): [`ResolvedDie`](../rpg-dice-roller/namespaces/dice/interfaces/ResolvedDie.md)
 
-Defined in: [src/evaluator/Evaluator.ts:306](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L306)
+Defined in: [src/evaluator/Evaluator.ts:314](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L314)
 
 Creates and resolves the die of a pool node, with already evaluated arguments.
 
@@ -144,7 +144,7 @@ readonly `number`[]
 
 > `protected` **drawPoolDie**(`node`, `die`): `Generator`\<`EvaluationDrawRequest`, `number`, `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:310](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L310)
+Defined in: [src/evaluator/Evaluator.ts:318](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L318)
 
 #### Parameters
 
@@ -166,7 +166,7 @@ Defined in: [src/evaluator/Evaluator.ts:310](https://github.com/dice-roller/rpg-
 
 > **evaluate**(`node`, `ctx`): [`ExpressionResult`](../type-aliases/ExpressionResult.md)
 
-Defined in: [src/evaluator/Evaluator.ts:123](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L123)
+Defined in: [src/evaluator/Evaluator.ts:124](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L124)
 
 Evaluates an expression tree into a result tree, rolling dice according to the context.
 
@@ -194,7 +194,7 @@ if a node, quantity, operation or modifier result is invalid
 
 > **evaluateAsync**(`node`, `ctx`): `Promise`\<[`ExpressionResult`](../type-aliases/ExpressionResult.md)\>
 
-Defined in: [src/evaluator/Evaluator.ts:131](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L131)
+Defined in: [src/evaluator/Evaluator.ts:132](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L132)
 
 Evaluates an expression tree while awaiting externally supplied die faces.
 
@@ -218,7 +218,7 @@ Evaluates an expression tree while awaiting externally supplied die faces.
 
 > `protected` **evaluateBinary**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`BinaryResult`](../rpg-dice-roller/namespaces/results/interfaces/BinaryResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:607](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L607)
+Defined in: [src/evaluator/Evaluator.ts:620](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L620)
 
 Uses `operators` from `math.ts`.
 
@@ -242,7 +242,7 @@ Uses `operators` from `math.ts`.
 
 > `protected` **evaluateComparison**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`ComparisonResult`](../interfaces/ComparisonResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:627](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L627)
+Defined in: [src/evaluator/Evaluator.ts:640](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L640)
 
 #### Parameters
 
@@ -264,7 +264,7 @@ Defined in: [src/evaluator/Evaluator.ts:627](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluateConditional**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`ConditionalResult`](../rpg-dice-roller/namespaces/results/interfaces/ConditionalResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:183](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L183)
+Defined in: [src/evaluator/Evaluator.ts:184](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L184)
 
 #### Parameters
 
@@ -286,7 +286,7 @@ Defined in: [src/evaluator/Evaluator.ts:183](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluateFunction**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`FunctionResult`](../rpg-dice-roller/namespaces/results/interfaces/FunctionResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:668](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L668)
+Defined in: [src/evaluator/Evaluator.ts:681](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L681)
 
 Uses `functions` from `math.ts`.
 
@@ -310,7 +310,7 @@ Uses `functions` from `math.ts`.
 
 > **evaluateGenerator**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`ExpressionResult`](../type-aliases/ExpressionResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:142](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L142)
+Defined in: [src/evaluator/Evaluator.ts:143](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L143)
 
 Creates a resumable evaluation of an expression tree.
 
@@ -334,7 +334,7 @@ Creates a resumable evaluation of an expression tree.
 
 > `protected` **evaluateGroup**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`GroupResult`](../rpg-dice-roller/namespaces/results/interfaces/GroupResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:369](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L369)
+Defined in: [src/evaluator/Evaluator.ts:377](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L377)
 
 Evaluates each expression, then applies the modifiers in execution order.
 
@@ -365,7 +365,7 @@ Each handler gets the members, unless its `groupHandling` says otherwise:
 
 > `protected` **evaluateNode**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`ExpressionResult`](../type-aliases/ExpressionResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:150](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L150)
+Defined in: [src/evaluator/Evaluator.ts:151](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L151)
 
 #### Parameters
 
@@ -387,7 +387,7 @@ Defined in: [src/evaluator/Evaluator.ts:150](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluateNumber**(`node`, `_ctx`): [`NumberResult`](../rpg-dice-roller/namespaces/results/interfaces/NumberResult.md)
 
-Defined in: [src/evaluator/Evaluator.ts:227](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L227)
+Defined in: [src/evaluator/Evaluator.ts:235](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L235)
 
 #### Parameters
 
@@ -409,7 +409,7 @@ Defined in: [src/evaluator/Evaluator.ts:227](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluateParen**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`ParenResult`](../rpg-dice-roller/namespaces/results/interfaces/ParenResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:658](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L658)
+Defined in: [src/evaluator/Evaluator.ts:671](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L671)
 
 #### Parameters
 
@@ -431,7 +431,7 @@ Defined in: [src/evaluator/Evaluator.ts:658](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluatePool**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`PoolResult`](../rpg-dice-roller/namespaces/results/interfaces/PoolResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:242](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L242)
+Defined in: [src/evaluator/Evaluator.ts:250](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L250)
 
 Evaluates `qty` and the die's `args`, validates qty against `ctx.limits.maxQty`, creates the
 die with `registries.dice.create(node.die.name, ...args)`, resolves it with `resolveDie()`,
@@ -457,7 +457,7 @@ rolls it `qty` times with `rollDie()`, then applies the modifiers.
 
 > `protected` **evaluateReference**(`node`, `ctx`): [`ReferenceResult`](../rpg-dice-roller/namespaces/results/interfaces/ReferenceResult.md)
 
-Defined in: [src/evaluator/Evaluator.ts:216](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L216)
+Defined in: [src/evaluator/Evaluator.ts:224](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L224)
 
 #### Parameters
 
@@ -479,7 +479,7 @@ Defined in: [src/evaluator/Evaluator.ts:216](https://github.com/dice-roller/rpg-
 
 > `protected` **evaluateUnary**(`node`, `ctx`): `Generator`\<`EvaluationDrawRequest`, [`UnaryResult`](../rpg-dice-roller/namespaces/results/interfaces/UnaryResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:649](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L649)
+Defined in: [src/evaluator/Evaluator.ts:662](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L662)
 
 Uses `negate` from `math.ts`.
 
@@ -503,7 +503,7 @@ Uses `negate` from `math.ts`.
 
 > `protected` **handlerFor**(`modifier`, `target`): [`ModifierHandler`](../rpg-dice-roller/namespaces/modifiers/interfaces/ModifierHandler.md)
 
-Defined in: [src/evaluator/Evaluator.ts:803](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L803)
+Defined in: [src/evaluator/Evaluator.ts:818](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L818)
 
 The handler of the modifier.
 
@@ -531,7 +531,7 @@ no handler is registered, or it doesn't apply to the target
 
 > `protected` **rebuildPools**(`result`, `replace`, `transformMembers?`): `Generator`\<`EvaluationDrawRequest`, [`ExpressionResult`](../type-aliases/ExpressionResult.md), `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:511](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L511)
+Defined in: [src/evaluator/Evaluator.ts:524](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L524)
 
 Walks the result tree, replacing each pool with `replace(pool, index)` and recalculating the
 values above it. Pools are visited in notation order.
@@ -563,7 +563,7 @@ are pools in nested groups unless `transformMembers` is supplied.
 
 > `protected` **resolveModifier**(`modifier`, `modifierIndex`, `ctx`): `Generator`\<`EvaluationDrawRequest`, \{ `argument?`: [`ModifierArgumentResult`](../rpg-dice-roller/namespaces/results/interfaces/ModifierArgumentResult.md); `modifier`: [`ModifierNode`](../rpg-dice-roller/namespaces/ast/type-aliases/ModifierNode.md); \}, `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:733](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L733)
+Defined in: [src/evaluator/Evaluator.ts:748](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L748)
 
 #### Parameters
 
@@ -589,7 +589,7 @@ Defined in: [src/evaluator/Evaluator.ts:733](https://github.com/dice-roller/rpg-
 
 > `protected` **runHandler**\<`T`\>(`handler`, `items`, `input`): `Generator`\<`EvaluationDrawRequest`, `T`[], `number`\>
 
-Defined in: [src/evaluator/Evaluator.ts:823](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L823)
+Defined in: [src/evaluator/Evaluator.ts:838](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/evaluator/Evaluator.ts#L838)
 
 #### Type Parameters
 

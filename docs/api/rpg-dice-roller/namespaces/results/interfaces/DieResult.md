@@ -2,7 +2,7 @@
 
 # Interface: DieResult
 
-Defined in: [src/results/types.ts:59](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L59)
+Defined in: [src/results/types.ts:61](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L61)
 
 A single die roll in a pool.
 
@@ -44,9 +44,23 @@ Semantic markers for presenters; setting a flag alone does not change the total.
 
 > `readonly` **initialValue**: `number`
 
-Defined in: [src/results/types.ts:62](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L62)
+Defined in: [src/results/types.ts:64](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L64)
 
 The value originally rolled, before any modifiers.
+
+***
+
+### mapResult?
+
+> `readonly` `optional` **mapResult?**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
+
+Defined in: [src/results/types.ts:34](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L34)
+
+The evaluated expression used to map this item, including any nested rolls.
+
+#### Inherited from
+
+[`ScoredItem`](ScoredItem.md).[`mapResult`](ScoredItem.md#mapresult)
 
 ***
 
@@ -54,7 +68,7 @@ The value originally rolled, before any modifiers.
 
 > `readonly` **type**: `"die"`
 
-Defined in: [src/results/types.ts:60](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L60)
+Defined in: [src/results/types.ts:62](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L62)
 
 ***
 

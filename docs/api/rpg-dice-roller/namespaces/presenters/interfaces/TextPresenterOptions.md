@@ -2,7 +2,7 @@
 
 # Interface: TextPresenterOptions
 
-Defined in: [src/presenters/TextPresenter.ts:81](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L81)
+Defined in: [src/presenters/TextPresenter.ts:85](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L85)
 
 Options for formatting flags and roll histories.
 
@@ -12,7 +12,7 @@ Options for formatting flags and roll histories.
 
 > `optional` **expandInlineRolls?**: `boolean`
 
-Defined in: [src/presenters/TextPresenter.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L87)
+Defined in: [src/presenters/TextPresenter.ts:91](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L91)
 
 Shows stored dice results used to calculate pool quantities or sides (default `false`).
 
@@ -22,7 +22,7 @@ Shows stored dice results used to calculate pool quantities or sides (default `f
 
 > `optional` **flagSymbols?**: `Partial`\<`Record`\<`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"drop"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"compound"` \| `"penetrate"` \| `"explode-matching-batch-failure"` \| `"re-roll-once"` \| `"target-success"` \| `"target-failure"` \| `"unique-once"`, `string`\>\>
 
-Defined in: [src/presenters/TextPresenter.ts:83](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L83)
+Defined in: [src/presenters/TextPresenter.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L87)
 
 Overrides individual default flag symbols; an empty string suppresses a symbol.
 
@@ -32,6 +32,6 @@ Overrides individual default flag symbols; an empty string suppresses a symbol.
 
 > `optional` **separator?**: `string`
 
-Defined in: [src/presenters/TextPresenter.ts:85](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L85)
+Defined in: [src/presenters/TextPresenter.ts:89](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L89)
 
 Joins the rolls of a history (default `"; "`; an empty string is allowed).

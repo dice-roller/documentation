@@ -4,7 +4,7 @@
 
 > **max**(`value`): [`MaxNode`](../interfaces/MaxNode.md)
 
-Defined in: [src/ast/builders.ts:450](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L450)
+Defined in: [src/ast/builders.ts:457](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L457)
 
 Cap die values at `value` with the built-in handler.
 

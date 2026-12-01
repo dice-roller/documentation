@@ -2,7 +2,7 @@
 
 # Abstract Class: TreePresenter\<T\>
 
-Defined in: [src/presenters/TreePresenter.ts:37](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L37)
+Defined in: [src/presenters/TreePresenter.ts:38](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L38)
 
 A presenter with a hook per result type.
 
@@ -14,7 +14,7 @@ For conditionals, visit `condition` and `selectedResult`; the unselected branch 
 Direct subclasses must implement `comparison()` and `conditional()` as well as the other hooks.
 References default to the presenter's numeric rendering; subclasses
 can override `reference()`. Subclasses of `TextPresenter` inherit implementations and can
-override them.
+override them. Use `mappedResult()` to visit an item's retained map expression, when present.
 
 ## Extended by
 
@@ -48,7 +48,7 @@ the output type
 
 > `abstract` `protected` **binary**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:84](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L84)
+Defined in: [src/presenters/TreePresenter.ts:90](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L90)
 
 #### Parameters
 
@@ -66,7 +66,7 @@ Defined in: [src/presenters/TreePresenter.ts:84](https://github.com/dice-roller/
 
 > `abstract` `protected` **comparison**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:86](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L86)
+Defined in: [src/presenters/TreePresenter.ts:92](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L92)
 
 Presents a comparison; visit its `left` and `right` operands as needed.
 
@@ -86,7 +86,7 @@ Presents a comparison; visit its `left` and `right` operands as needed.
 
 > `abstract` `protected` **conditional**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:90](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L90)
+Defined in: [src/presenters/TreePresenter.ts:96](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L96)
 
 #### Parameters
 
@@ -104,7 +104,7 @@ Defined in: [src/presenters/TreePresenter.ts:90](https://github.com/dice-roller/
 
 > `abstract` `protected` **die**(`result`, `pool`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:82](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L82)
+Defined in: [src/presenters/TreePresenter.ts:88](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L88)
 
 #### Parameters
 
@@ -126,7 +126,7 @@ Defined in: [src/presenters/TreePresenter.ts:82](https://github.com/dice-roller/
 
 > `abstract` `protected` **fn**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:89](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L89)
+Defined in: [src/presenters/TreePresenter.ts:95](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L95)
 
 #### Parameters
 
@@ -144,7 +144,7 @@ Defined in: [src/presenters/TreePresenter.ts:89](https://github.com/dice-roller/
 
 > `abstract` `protected` **group**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:83](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L83)
+Defined in: [src/presenters/TreePresenter.ts:89](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L89)
 
 #### Parameters
 
@@ -162,7 +162,7 @@ Defined in: [src/presenters/TreePresenter.ts:83](https://github.com/dice-roller/
 
 > `abstract` `protected` **history**(`history`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:77](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L77)
+Defined in: [src/presenters/TreePresenter.ts:83](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L83)
 
 #### Parameters
 
@@ -176,11 +176,31 @@ Defined in: [src/presenters/TreePresenter.ts:77](https://github.com/dice-roller/
 
 ***
 
+### mappedResult()
+
+> `protected` **mappedResult**(`item`): `T` \| `undefined`
+
+Defined in: [src/presenters/TreePresenter.ts:79](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L79)
+
+Visits the retained map expression for a die or group member, if present.
+
+#### Parameters
+
+##### item
+
+[`ScoredItem`](../../results/interfaces/ScoredItem.md)
+
+#### Returns
+
+`T` \| `undefined`
+
+***
+
 ### number()
 
 > `abstract` `protected` **number**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:80](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L80)
+Defined in: [src/presenters/TreePresenter.ts:86](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L86)
 
 #### Parameters
 
@@ -198,7 +218,7 @@ Defined in: [src/presenters/TreePresenter.ts:80](https://github.com/dice-roller/
 
 > `abstract` `protected` **paren**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:88](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L88)
+Defined in: [src/presenters/TreePresenter.ts:94](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L94)
 
 #### Parameters
 
@@ -216,7 +236,7 @@ Defined in: [src/presenters/TreePresenter.ts:88](https://github.com/dice-roller/
 
 > `abstract` `protected` **pool**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:81](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L81)
+Defined in: [src/presenters/TreePresenter.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L87)
 
 #### Parameters
 
@@ -234,7 +254,7 @@ Defined in: [src/presenters/TreePresenter.ts:81](https://github.com/dice-roller/
 
 > **present**(`target`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:39](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L39)
+Defined in: [src/presenters/TreePresenter.ts:40](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L40)
 
 Dispatches a history, roll, or expression result to the corresponding hook.
 
@@ -258,7 +278,7 @@ Dispatches a history, roll, or expression result to the corresponding hook.
 
 > `protected` **reference**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:93](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L93)
+Defined in: [src/presenters/TreePresenter.ts:99](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L99)
 
 Presents a resolved reference as its numeric value unless a presenter overrides it.
 
@@ -278,7 +298,7 @@ Presents a resolved reference as its numeric value unless a presenter overrides 
 
 > `abstract` `protected` **roll**(`roll`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:79](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L79)
+Defined in: [src/presenters/TreePresenter.ts:85](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L85)
 
 Usually wraps `this.visit(roll.result)`.
 
@@ -298,7 +318,7 @@ Usually wraps `this.visit(roll.result)`.
 
 > `abstract` `protected` **unary**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L87)
+Defined in: [src/presenters/TreePresenter.ts:93](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L93)
 
 #### Parameters
 
@@ -316,7 +336,7 @@ Defined in: [src/presenters/TreePresenter.ts:87](https://github.com/dice-roller/
 
 > `protected` **visit**(`result`): `T`
 
-Defined in: [src/presenters/TreePresenter.ts:52](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L52)
+Defined in: [src/presenters/TreePresenter.ts:53](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TreePresenter.ts#L53)
 
 Presents a result node with the hook for its type.
 

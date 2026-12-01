@@ -4,7 +4,7 @@
 
 > **comparison**(`op`, `left`, `right`): [`ComparisonNode`](../../../../interfaces/ComparisonNode.md)
 
-Defined in: [src/ast/builders.ts:178](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L178)
+Defined in: [src/ast/builders.ts:180](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L180)
 
 A numeric comparison, e.g. `comparison(">=", pool(2, 6), 8)`.
 

@@ -4,6 +4,6 @@
 
 > **PoolEnd** = `"h"` \| `"l"`
 
-Defined in: [src/ast/nodes.ts:237](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L237)
+Defined in: [src/ast/nodes.ts:238](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L238)
 
 Which end of the sorted rolls to keep / drop: `h`ighest or `l`owest.

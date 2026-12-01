@@ -2,7 +2,7 @@
 
 # Interface: GroupMemberResult
 
-Defined in: [src/results/types.ts:89](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L89)
+Defined in: [src/results/types.ts:91](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L91)
 
 One expression of a roll group, with scoring separate from its nested expression result.
 
@@ -40,11 +40,25 @@ Semantic markers for presenters; setting a flag alone does not change the total.
 
 ***
 
+### mapResult?
+
+> `readonly` `optional` **mapResult?**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
+
+Defined in: [src/results/types.ts:34](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L34)
+
+The evaluated expression used to map this item, including any nested rolls.
+
+#### Inherited from
+
+[`ScoredItem`](ScoredItem.md).[`mapResult`](ScoredItem.md#mapresult)
+
+***
+
 ### result
 
 > `readonly` **result**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:92](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L92)
+Defined in: [src/results/types.ts:94](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L94)
 
 The evaluated expression; scoring changes to the member need not change this result.
 
@@ -54,7 +68,7 @@ The evaluated expression; scoring changes to the member need not change this res
 
 > `readonly` **type**: `"group-member"`
 
-Defined in: [src/results/types.ts:90](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L90)
+Defined in: [src/results/types.ts:92](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L92)
 
 ***
 

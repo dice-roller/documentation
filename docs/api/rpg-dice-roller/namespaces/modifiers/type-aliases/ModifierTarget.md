@@ -4,6 +4,6 @@
 
 > **ModifierTarget** = `"pool"` \| `"group"`
 
-Defined in: [src/modifiers/types.ts:13](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L13)
+Defined in: [src/modifiers/types.ts:18](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L18)
 
 What a modifier can be attached to.

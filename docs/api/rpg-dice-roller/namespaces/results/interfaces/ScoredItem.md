@@ -33,6 +33,16 @@ Semantic markers for presenters; setting a flag alone does not change the total.
 
 ***
 
+### mapResult?
+
+> `readonly` `optional` **mapResult?**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
+
+Defined in: [src/results/types.ts:34](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L34)
+
+The evaluated expression used to map this item, including any nested rolls.
+
+***
+
 ### useInTotal
 
 > `readonly` **useInTotal**: `boolean`

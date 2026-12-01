@@ -90,6 +90,11 @@
                 "collapsible": true
               },
               {
+                "text": "MapNode",
+                "link": "/api/rpg-dice-roller/namespaces/ast/interfaces/MapNode.md",
+                "collapsible": true
+              },
+              {
                 "text": "MaxNode",
                 "link": "/api/rpg-dice-roller/namespaces/ast/interfaces/MaxNode.md",
                 "collapsible": true
@@ -328,6 +333,11 @@
               {
                 "text": "keep",
                 "link": "/api/rpg-dice-roller/namespaces/ast/functions/keep.md",
+                "collapsible": true
+              },
+              {
+                "text": "map",
+                "link": "/api/rpg-dice-roller/namespaces/ast/functions/map.md",
                 "collapsible": true
               },
               {
@@ -675,6 +685,11 @@
               {
                 "text": "keepHandler",
                 "link": "/api/rpg-dice-roller/namespaces/modifiers/variables/keepHandler.md",
+                "collapsible": true
+              },
+              {
+                "text": "mapHandler",
+                "link": "/api/rpg-dice-roller/namespaces/modifiers/variables/mapHandler.md",
                 "collapsible": true
               },
               {

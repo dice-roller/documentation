@@ -27,6 +27,7 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [FunctionNode](interfaces/FunctionNode.md) | A maths function call, e.g. `floor(2d6 / 2)`. |
 | [GroupNode](interfaces/GroupNode.md) | A roll group, e.g. `{4d6+2d8, 3d20}k1`. |
 | [KeepNode](interfaces/KeepNode.md) | `k`, `kh`, `kl`. |
+| [MapNode](interfaces/MapNode.md) | `map(expression)`. |
 | [MaxNode](interfaces/MaxNode.md) | `max5`. |
 | [MinNode](interfaces/MinNode.md) | `min2`. |
 | [ModifiableOptions](interfaces/ModifiableOptions.md) | Options shared by pools and groups. |
@@ -86,6 +87,7 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [fn](functions/fn.md) | A maths function call, e.g. `fn("floor", binary("/", pool(2, 6), 2))`. Arity is checked at evaluation. |
 | [group](functions/group.md) | A roll group, e.g. `group([pool(4, 6), pool(2, 8)])` for `{4d6, 2d8}`. |
 | [keep](functions/keep.md) | Keep `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1. |
+| [map](functions/map.md) | Map each die or group member through an expression. |
 | [max](functions/max.md) | Cap die values at `value` with the built-in handler. |
 | [min](functions/min.md) | Raise die values to at least `value` with the built-in handler. |
 | [negate](functions/negate.md) | A unary minus. |

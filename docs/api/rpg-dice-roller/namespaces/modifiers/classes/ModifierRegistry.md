@@ -64,7 +64,7 @@ Returns the handler for the name, or `undefined` if none is registered.
 
 ##### K
 
-`K` *extends* `"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"`
+`K` *extends* `"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"` \| `"map"`
 
 #### Parameters
 
@@ -88,7 +88,7 @@ Defined in: [src/modifiers/ModifierRegistry.ts:52](https://github.com/dice-rolle
 
 ##### K
 
-`K` *extends* `"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"`
+`K` *extends* `"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"` \| `"map"`
 
 #### Parameters
 
@@ -118,7 +118,7 @@ Whether a handler is registered under the name.
 
 ##### name
 
-`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"`
+`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"` \| `"map"`
 
 #### Returns
 
@@ -191,7 +191,7 @@ it's rolled.
 
 ##### name
 
-`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"`
+`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"target"` \| `"drop"` \| `"keep"` \| `"re-roll"` \| `"unique"` \| `"critical-success"` \| `"critical-failure"` \| `"sort"` \| `"map"`
 
 #### Returns
 
