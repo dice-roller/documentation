@@ -14,7 +14,11 @@ Add modifiers after the dice notation. You can combine different modifiers to ap
 
 This example combines [Explode](#explode) with [Keep](#keep).
 
-Some modifiers also work with [roll groups](roll-groups.md), where their behaviour can differ. This page describes how they work with individual sets of dice.
+::: info Modifiers and roll groups
+All modifiers on this page work with individual dice pools, but not all can be applied directly to [roll groups](roll-groups.md).
+
+Each modifier below indicates whether it supports groups. Supported modifiers link to their group-specific behaviour, which may differ from how they work with individual dice.
+:::
 
 Throughout this page, `{n}` represents a number and `{cp}` represents a [compare point](#compare-point). Replace the placeholders without including the braces. Where shown in repeating modifier syntax, `{limit}`, `:{amount}` and `{cp}` are optional. Omit the colon when leaving out the amount.
 
@@ -43,6 +47,8 @@ If your game uses a modifier that is not supported, [let us know](https://github
 
 **Order:** :modifier-order min:
 
+**Group support:** No
+
 Set a minimum value for each die result. Any result below the specified value is raised to that value; other results are unchanged.
 
 For example, `4d6min3` treats any rolls of `1` or `2` as `3`:
@@ -63,6 +69,12 @@ This is the opposite of the [Max modifier](#max).
 
 ::: roller 4d6min3 :::
 
+::: tip Setting a minimum for an expression
+The Min modifier applies to individual dice, not to the total of an expression or roll group. To set a minimum for an expression, use the [`max()` mathematical function](maths.md#other-functions), for example `max(d6-5,2)`.
+
+To set a minimum for each sub-roll total in a group, use the [Map modifier](roll-groups.md#map): `{d6,d8}map(max($value,3))`.
+:::
+
 ::: tip Result probabilities
 This changes the distribution of results rather than changing the die itself.
 
@@ -74,6 +86,8 @@ With `d6min3`, an original roll of `1`, `2` or `3` produces a result of `3`, giv
 **Notation:** `max{n}`
 
 **Order:** :modifier-order max:
+
+**Group support:** No
 
 Set a maximum value for each die result. Any result above the specified value is lowered to that value; other results are unchanged.
 
@@ -95,6 +109,12 @@ This is the opposite of the [Min modifier](#min).
 
 ::: roller 4d6max3 :::
 
+::: tip Capping an expression
+The Max modifier applies to individual dice, not to the total of an expression or roll group. To cap the total of an expression, use the [`min()` mathematical function](maths.md#other-functions), for example `min(d100+20,100)`.
+
+To cap each sub-roll total in a group, use the [Map modifier](roll-groups.md#map): `{4d6+10,2d4,d20*2}map(min($value,10))`.
+:::
+
 ::: tip Result probabilities
 With `d6max3`, an original roll of `3`, `4`, `5` or `6` produces a result of `3`, giving it a `4 in 6` chance. Results of `1` and `2` each retain a `1 in 6` chance.
 :::
@@ -104,6 +124,8 @@ With `d6max3`, an original roll of `3`, `4`, `5` or `6` produces a result of `3`
 **Notation:** `!m` / `!m{limit}{cp}f{failure-cp}`
 
 **Order:** :modifier-order explode-matching-batch:
+
+**Group support:** No
 
 Roll another batch of the same size when every die in the current batch has the same value. For example, `2d10!m` rolls another two `d10`s whenever a pair matches. A mixed batch ends the chain. Its dice are still included in the total.
 
@@ -177,6 +199,8 @@ With the same rolls, stopping on double ones and failing on double ones give dif
 **Notation:** `!` / `!{limit}:{amount}{cp}`
 
 **Order:** :modifier-order explode:
+
+**Group support:** No
 
 Exploding dice generate an extra roll whenever a result matches a condition. By default, a die explodes when it rolls its highest possible value.
 
@@ -273,6 +297,8 @@ Use the same amount syntax with `!!`, `!p` and `!!p`. Compounding combines the o
 
 **Order:** :modifier-order explode:
 
+**Group support:** No
+
 Compounding works like [Explode](#explode), but combines each original roll and its extra rolls into a single result.
 
 Use `!!` instead of `!`:
@@ -304,6 +330,8 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 **Notation:** `!p` / `!!p` / `!p{limit}:{amount}{cp}` / `!!p{limit}:{amount}{cp}`
 
 **Order:** :modifier-order explode:
+
+**Group support:** No
 
 Penetrating works like [Explode](#explode), but subtracts `1` from each extra roll. The original rolls are unchanged.
 
@@ -345,6 +373,8 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 **Notation:** `r` / `ro` / `r{limit}:{amount}{cp}` / `ro:{amount}{cp}`
 
 **Order:** :modifier-order re-roll:
+
+**Group support:** No
 
 Replace results that match a condition by rolling those dice again.
 
@@ -418,6 +448,8 @@ Each replacement inherits the remaining generation limit. All initial dice are r
 
 **Order:** :modifier-order unique:
 
+**Group support:** No
+
 Re-roll duplicate results within a set of dice.
 
 Results are checked in order. The first result is kept, and each later result is compared with those already kept. A duplicate is re-rolled until it has a different value:
@@ -471,6 +503,8 @@ Some expressions cannot produce entirely unique results. For example, `5d3u` req
 
 **Order:** :modifier-order map:
 
+**Group support:** [Yes](roll-groups.md#map)
+
 Transform each individual die result by evaluating an expression and replacing its effective value with the result. The original rolled value and existing modifier flags are preserved.
 
 ```javascript
@@ -511,6 +545,8 @@ Map also works on [roll groups](roll-groups.md#map), where it transforms immedia
 **Notation:** `k{n}` / `kh{n}` / `kl{n}` or `k(expression)` / `kh(expression)` / `kl(expression)`
 
 **Order:** :modifier-order keep:
+
+**Group support:** [Yes](roll-groups.md#keep)
 
 Keep only the specified number of highest or lowest results. All other results are excluded from the total.
 
@@ -577,6 +613,8 @@ The count is evaluated once, when the modifier runs. Dice rolled to work out the
 
 **Order:** :modifier-order drop:
 
+**Group support:** [Yes](roll-groups.md#drop)
+
 Exclude the specified number of highest or lowest results from the total.
 
 Use `dh` to drop the highest results or `dl` to drop the lowest. The shorthand `d` defaults to lowest:
@@ -632,6 +670,8 @@ If the d3 rolls `2`, the modifier drops the two lowest d6 results. The d3 only d
 **Notation:** `{cp}` / `{cp}:{amount}`
 
 **Order:** :modifier-order target:
+
+**Group support:** [Yes](roll-groups.md#target-success-dice-pool)
 
 Count results that meet a condition instead of adding their values together.
 
@@ -740,6 +780,8 @@ This changes how the notation is interpreted, not the execution order. Explode s
 
 **Order:** :modifier-order target:
 
+**Group support:** [Yes](roll-groups.md#target-failure-dice-pool)
+
 Subtract failures when counting successes.
 
 Start with a [target success condition](#target-success-dice-pool), then add `f` followed by a [compare point](#compare-point). Keep all target conditions together:
@@ -787,6 +829,8 @@ The `**` and `__` markers mean two target successes or failures. [Critical Succe
 
 **Order:** :modifier-order critical-success:
 
+**Group support:** No
+
 Mark results as critical successes. By default, this marks rolls equal to the die's highest possible value:
 
 ```javascript
@@ -814,6 +858,8 @@ Critical Success does not change result values or how they contribute to the tot
 
 **Order:** :modifier-order critical-failure:
 
+**Group support:** No
+
 Mark results as critical failures. By default, this marks rolls equal to the die's lowest possible value:
 
 ```javascript
@@ -840,6 +886,8 @@ Critical Failure does not change result values or how they contribute to the tot
 **Notation:** `s` / `sa` / `sd`
 
 **Order:** :modifier-order sort:
+
+**Group support:** [Yes](roll-groups.md#sort)
 
 Display results in numerical order.
 
