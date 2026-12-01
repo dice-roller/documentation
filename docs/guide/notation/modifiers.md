@@ -23,7 +23,7 @@ Modifiers run in a specific execution order, regardless of where you place them 
 
 Each modifier has an `order` value. Lower values run first, and the sections below follow the default execution order.
 
-For example, [Explode](#explode) has an order of `4`, while [Drop](#drop) has an order of `8`. Both expressions below therefore apply Explode to matching results first, then Drop to exclude the lowest result:
+For example, [Explode](#explode) has an order of :modifier-order explode:, while [Drop](#drop) has an order of :modifier-order drop:. Both expressions below therefore apply Explode to matching results first, then Drop to exclude the lowest result:
 
 ```javascript
 4d6!d1
@@ -41,7 +41,7 @@ If your game uses a modifier that is not supported, [let us know](https://github
 
 **Notation:** `min{n}`
 
-**Order:** 1
+**Order:** :modifier-order min:
 
 Set a minimum value for each die result. Any result below the specified value is raised to that value; other results are unchanged.
 
@@ -73,7 +73,7 @@ With `d6min3`, an original roll of `1`, `2` or `3` produces a result of `3`, giv
 
 **Notation:** `max{n}`
 
-**Order:** 2
+**Order:** :modifier-order max:
 
 Set a maximum value for each die result. Any result above the specified value is lowered to that value; other results are unchanged.
 
@@ -103,7 +103,7 @@ With `d6max3`, an original roll of `3`, `4`, `5` or `6` produces a result of `3`
 
 **Notation:** `!m` / `!m{limit}{cp}f{failure-cp}`
 
-**Order:** 3
+**Order:** :modifier-order explode-matching-batch:
 
 Roll another batch of the same size when every die in the current batch has the same value. For example, `2d10!m` rolls another two `d10`s whenever a pair matches. A mixed batch ends the chain. Its dice are still included in the total.
 
@@ -176,7 +176,7 @@ With the same rolls, stopping on double ones and failing on double ones give dif
 
 **Notation:** `!` / `!{limit}:{amount}{cp}`
 
-**Order:** 4
+**Order:** :modifier-order explode:
 
 Exploding dice generate an extra roll whenever a result matches a condition. By default, a die explodes when it rolls its highest possible value.
 
@@ -271,7 +271,7 @@ Use the same amount syntax with `!!`, `!p` and `!!p`. Compounding combines the o
 
 **Notation:** `!!` / `!!{limit}:{amount}{cp}`
 
-**Order:** 4
+**Order:** :modifier-order explode:
 
 Compounding works like [Explode](#explode), but combines each original roll and its extra rolls into a single result.
 
@@ -303,7 +303,7 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 
 **Notation:** `!p` / `!!p` / `!p{limit}:{amount}{cp}` / `!!p{limit}:{amount}{cp}`
 
-**Order:** 4
+**Order:** :modifier-order explode:
 
 Penetrating works like [Explode](#explode), but subtracts `1` from each extra roll. The original rolls are unchanged.
 
@@ -344,7 +344,7 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 
 **Notation:** `r` / `ro` / `r{limit}:{amount}{cp}` / `ro:{amount}{cp}`
 
-**Order:** 5
+**Order:** :modifier-order re-roll:
 
 Replace results that match a condition by rolling those dice again.
 
@@ -416,7 +416,7 @@ Each replacement inherits the remaining generation limit. All initial dice are r
 
 **Notation:** `u` / `uo` / `u{limit}{cp}` / `uo{cp}`
 
-**Order:** 6
+**Order:** :modifier-order unique:
 
 Re-roll duplicate results within a set of dice.
 
@@ -469,7 +469,7 @@ Some expressions cannot produce entirely unique results. For example, `5d3u` req
 
 **Notation:** `k{n}` / `kh{n}` / `kl{n}` or `k(expression)` / `kh(expression)` / `kl(expression)`
 
-**Order:** 7
+**Order:** :modifier-order keep:
 
 Keep only the specified number of highest or lowest results. All other results are excluded from the total.
 
@@ -534,7 +534,7 @@ The count is evaluated once, when the modifier runs. Dice rolled to work out the
 
 **Notation:** `d{n}` / `dh{n}` / `dl{n}` or `d(expression)` / `dh(expression)` / `dl(expression)`
 
-**Order:** 8
+**Order:** :modifier-order drop:
 
 Exclude the specified number of highest or lowest results from the total.
 
@@ -590,7 +590,7 @@ If the d3 rolls `2`, the modifier drops the two lowest d6 results. The d3 only d
 
 **Notation:** `{cp}` / `{cp}:{amount}`
 
-**Order:** 9
+**Order:** :modifier-order target:
 
 Count results that meet a condition instead of adding their values together.
 
@@ -697,7 +697,7 @@ This changes how the notation is interpreted, not the execution order. Explode s
 
 **Notation:** `f{cp}` / `f{cp}:{amount}`
 
-**Order:** 9
+**Order:** :modifier-order target:
 
 Subtract failures when counting successes.
 
@@ -744,7 +744,7 @@ The `**` and `__` markers mean two target successes or failures. [Critical Succe
 
 **Notation:** `cs` / `cs{cp}`
 
-**Order:** 10
+**Order:** :modifier-order critical-success:
 
 Mark results as critical successes. By default, this marks rolls equal to the die's highest possible value:
 
@@ -771,7 +771,7 @@ Critical Success does not change result values or how they contribute to the tot
 
 **Notation:** `cf` / `cf{cp}`
 
-**Order:** 11
+**Order:** :modifier-order critical-failure:
 
 Mark results as critical failures. By default, this marks rolls equal to the die's lowest possible value:
 
@@ -798,7 +798,7 @@ Critical Failure does not change result values or how they contribute to the tot
 
 **Notation:** `s` / `sa` / `sd`
 
-**Order:** 12
+**Order:** :modifier-order sort:
 
 Display results in numerical order.
 
