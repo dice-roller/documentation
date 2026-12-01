@@ -10,6 +10,12 @@ For example, This will both [Explode](#exploding) any maximum rolls, and [Keep](
 5d10!k2
 ```
 
+::: info Modifiers and roll groups
+All modifiers on this page work with individual dice pools, but not all can be applied directly to [roll groups](group-rolls.md).
+
+Each modifier below indicates whether it supports groups. Supported modifiers link to their group-specific behaviour, which may differ from how they work with individual dice.
+:::
+
 ::: tip Missing a modifier?
 We have tried to cover all the commonly used modifiers. [Let us know](https://github.com/dice-roller/rpg-dice-roller/issues) if we've missed one that you use!
 :::
@@ -33,6 +39,8 @@ You can [change the modifier execution order](../customisation.md#modifier-execu
 **Notation:** `min{n}`
 
 **Order:** 1
+
+**Group support:** No
 
 The min modifier causes any dice rolls below the minimum value to be treated as the minimum value. It's the opposite of the [Max modifier](#max)
 
@@ -63,6 +71,8 @@ e.g. `d6min3` 4, 5, and 6 only have a  _1 in 6 (16.66%)_ chance of being rolled,
 
 **Order:** 2
 
+**Group support:** No
+
 The max modifier causes any dice rolls above the maximum value to be treated as the maximum value. It's the opposite of the [Min modifier](#min)
 
 To specify a maximum value, use the word `max` followed by the maximum value: `4d6max3`
@@ -91,6 +101,8 @@ e.g. `d6max3` 1 and 2 only have a  _1 in 6 (16.66%)_ chance of being rolled, but
 **Notation:** `!` / `!{cp}`
 
 **Order:** 3
+
+**Group support:** No
 
 The exploding dice mechanic allows one or more dice to be re-rolled (Usually when it rolls the highest possible number on the die), with each successive roll being added to the total.
 
@@ -142,6 +154,8 @@ This also applies to [Compounding](#compounding), [Penetrating](#penetrating), [
 
 **Notation:** `!!` / `!!{cp}`
 
+**Group support:** No
+
 Sometimes, you may want the exploded dice rolls to be combined into a single roll. In this situation, you can compound the dice by using two exclamation marks: `4d10!!`
 
 For example:
@@ -168,6 +182,8 @@ You can also use [Compare Points](#compare-point) to change when a die will comp
 ### Penetrating
 
 **Notation:** `!p` / `!!p` / `!p{cp}` / `!!p{cp}`
+
+**Group support:** No
 
 Some exploding dice system use a penetrating rule.
 
@@ -217,6 +233,8 @@ You can also use [Compare Points](#compare-point) to change when a die will pene
 
 **Order:** 4
 
+**Group support:** No
+
 This will re-roll a die that rolls the lowest possible number on a die (Usually a 1). It will keep re-rolling until a number greater than the minimum is rolled, disregarding any of the previous rolls.
 
 This is similar to [Exploding](#exploding), but explode will keep the previous rolls and add them together.
@@ -262,6 +280,8 @@ This also applies to [Exploding](#exploding), [Compounding](#compounding), [Pene
 **Notation:** `u` / `uo` / `u{cp}` / `uo{cp}`
 
 **Order:** 5
+
+**Group support:** No
 
 The unique modifier wil re-roll any dice where the value is not unique. It will keep rolling until a unique value is rolled, disregarding any of the previous rolls.
 
@@ -311,6 +331,8 @@ This also applies to [Exploding](#exploding), [Compounding](#compounding), [Pene
 **Notation:** `k{n}` / `kh{n}` / `kl{n}`
 
 **Order:** 6
+
+**Group support:** [Yes](group-rolls.md#keep)
 
 The keep modifier allows you to roll a collection of dice but to disregard all except for the highest or lowest result(s).
 It is the opposite of the [Drop modifier](#drop).
@@ -365,6 +387,8 @@ The `k1` will drop the `6` and `1`, and the `d1` will also drop the `6`.
 
 **Order:** 7
 
+**Group support:** [Yes](group-rolls.md#drop)
+
 Sometimes you may want to roll a certain number of dice, but "drop" or remove high or low rolls from the results.
 It is the opposite of the [Keep modifier](#keep).
 
@@ -405,6 +429,8 @@ See the note in the [Keep modifier section](#keep) regarding using the two toget
 **Notation:** `{cp}`
 
 **Order:** 8
+
+**Group support:** [Yes](group-rolls.md#target-success-dice-pool)
 
 Some systems use dice pool, or success counts, whereby the total is equal to the quantity of dice rolled that meet a fixed condition, rather than the total value of the rolls.
 
@@ -465,6 +491,8 @@ You can work around this by specifying the Target compare point first:
 
 **Order:** 8
 
+**Group support:** [Yes](group-rolls.md#target-failure-dice-pool)
+
 Sometimes, when counting success, you also need to consider failures.
 
 A failure modifier _must_ directly follow a Success modifier, and works in much the same way.
@@ -486,6 +514,8 @@ The Failure modifier is a [Compare Point](#compare-point), preceded with the low
 **Notation:** `cs` / `cs{cp}`
 
 **Order:** 9
+
+**Group support:** No
 
 ::: tip
 This is purely aesthetic and makes no functional difference to the rolls or their values.
@@ -521,6 +551,8 @@ To specify what is considered as a critical success, use a [Compare Point](#comp
 
 **Order:** 10
 
+**Group support:** No
+
 ::: tip
 This is purely aesthetic and makes no functional difference to the rolls or their values.
 :::
@@ -554,6 +586,8 @@ To specify what is considered as a critical failure, use a [Compare Point](#comp
 **Notation:** `s` / `sa` / `sd`
 
 **Order:** 11
+
+**Group support:** [Yes](group-rolls.md#sorting)
 
 You can sort the dice rolls, so that they are displayed in numerical order by appending the `s` flag after the dice notation.
 
