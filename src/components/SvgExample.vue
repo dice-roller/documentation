@@ -35,6 +35,7 @@ const legendEntries = [
   { flag: 'unique', title: 'Unique', notation: '2d6u1', seed: 1, description: 'A duplicate was re-rolled for uniqueness.' },
   { flag: 'min', title: 'Minimum', notation: 'd6min5', description: 'Raised to the specified minimum.' },
   { flag: 'max', title: 'Maximum', notation: 'd6max3', description: 'Capped at the specified maximum.' },
+  { flag: 'map', title: 'Map', notation: 'd6map($$value * 2)', description: 'Transformed by a mapping expression.' },
   { flag: 'target-success', title: 'Success', notation: 'd6>=4', description: 'Matched a success target.' },
   { flag: 'target-failure', title: 'Failure', notation: 'd6>4f<=4', description: 'Matched a failure target.' },
   { flag: 'critical-success', title: 'Critical success', notation: 'd6cs=4', description: 'Matched the critical success condition.' },

@@ -233,7 +233,7 @@ Hiding visible information does not remove the underlying results, metadata or t
 
 ## Modifier icons
 
-Modifier icons show effects such as exploding, rerolling, min/max, target successes and failures, and critical successes and failures. They represent flags on the results, rather than every modifier in the notation. Keep and sort do not add icons of their own.
+Modifier icons show effects such as exploding, rerolling, min/max, mapping, target successes and failures, and critical successes and failures. They represent effects on the results, rather than every modifier in the notation. The map icon is derived from the stored mapping result rather than a flag. Keep and sort do not add icons of their own.
 
 <SvgExample legend />
 
@@ -274,7 +274,7 @@ You can change individual icon colours using CSS variables on your output contai
 }
 ```
 
-The icon families are `explode`, `explode-matching-batch`, `explode-matching-batch-failure`, `compound`, `penetrate`, `re-roll`, `unique`, `min`, `max`, `target-success`, `target-failure`, `critical-success` and `critical-failure`.
+The icon families are `explode`, `explode-matching-batch`, `explode-matching-batch-failure`, `compound`, `penetrate`, `re-roll`, `unique`, `min`, `max`, `map`, `target-success`, `target-failure`, `critical-success` and `critical-failure`.
 
 Each supports `--modifier-{name}-color`; compound's rear burst uses the explosion colour.
 
@@ -294,6 +294,27 @@ A roll group can use a dice roll for the count, as in `{2d6, 2d8, 2d10}dl(d2)`:
 <SvgExample name="calculated-drop" />
 
 Dropped dice or group members are still faded and crossed out. Set `showModifierLabels: false` to hide the caption. The pool or group tooltip still shows the calculation, such as `kh($keep+1) → 3`.
+
+### Mapped results
+
+The [map modifier](../../notation/modifiers.md#map) displays a DNA icon on each mapped die or immediate group member. By default, dice show their mapped values, while group members show their original expressions followed by their mapped values.
+
+```javascript
+const roll = new Roll('2d6map($$value + d8)');
+const svg = roll.present(new SvgPresenter());
+```
+
+<SvgExample name="map" />
+
+Set `expandInlineRolls: true` to display the evaluated mapping expressions, including any nested dice. The following example presents the same stored roll without rolling again:
+
+```javascript
+const svg = roll.present(new SvgPresenter({ expandInlineRolls: true }));
+```
+
+<SvgExample name="map-expanded" />
+
+Hover over an expanded mapped result to highlight the original roll and its mapping details. Nested maps, pools and conditional expressions retain their own more specific highlights.
 
 ## Roll histories
 
@@ -369,6 +390,7 @@ Each die's enclosing `<g>` includes metadata you can use in CSS or JavaScript:
 | `data-use-in-total` | The die's own inclusion state. |
 | `data-excluded` | Effective exclusion, including a dropped enclosing group member. |
 | `data-flags` | Space-separated modifier flags. |
+| `data-mapped-value` | Mapped value, when a mapping result is present. |
 
 For example, find the Fudge dice inside your container:
 
@@ -411,6 +433,7 @@ The package also exports `defaultArtwork`, `SvgPresenterOptions` for reusable Ty
 | `size` | `140` |
 | `width` | `1040` |
 | `noWrap` | `false` |
+| `expandInlineRolls` | `false` |
 | `stroke` | `'#7962b5'` |
 | `fill` | `'#eee7fb'` |
 | `filled` | `false` |
