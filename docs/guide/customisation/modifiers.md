@@ -18,18 +18,18 @@ Each modifier has a handler with an `order` property. Handlers run from the lowe
 
 | Modifier | Default order |
 | --- | ---: |
-| [Min](../notation/modifiers.md#min) | 1 |
-| [Max](../notation/modifiers.md#max) | 2 |
-| [Matching-batch explode](../notation/modifiers.md#matching-batch-explode) | 3 |
-| [Explode](../notation/modifiers.md#explode) | 4 |
-| [Re-roll](../notation/modifiers.md#re-roll) | 5 |
-| [Unique](../notation/modifiers.md#unique) | 6 |
-| [Keep](../notation/modifiers.md#keep) | 7 |
-| [Drop](../notation/modifiers.md#drop) | 8 |
-| [Target success / failure](../notation/modifiers.md#target-success-dice-pool) | 9 |
-| [Critical success](../notation/modifiers.md#critical-success) | 10 |
-| [Critical failure](../notation/modifiers.md#critical-failure) | 11 |
-| [Sort](../notation/modifiers.md#sort) | 12 |
+| [Min](../notation/modifiers.md#min) | :modifier-order min: |
+| [Max](../notation/modifiers.md#max) | :modifier-order max: |
+| [Matching-batch explode](../notation/modifiers.md#matching-batch-explode) | :modifier-order explode-matching-batch: |
+| [Explode](../notation/modifiers.md#explode) | :modifier-order explode: |
+| [Re-roll](../notation/modifiers.md#re-roll) | :modifier-order re-roll: |
+| [Unique](../notation/modifiers.md#unique) | :modifier-order unique: |
+| [Keep](../notation/modifiers.md#keep) | :modifier-order keep: |
+| [Drop](../notation/modifiers.md#drop) | :modifier-order drop: |
+| [Target success / failure](../notation/modifiers.md#target-success-dice-pool) | :modifier-order target: |
+| [Critical success](../notation/modifiers.md#critical-success) | :modifier-order critical-success: |
+| [Critical failure](../notation/modifiers.md#critical-failure) | :modifier-order critical-failure: |
+| [Sort](../notation/modifiers.md#sort) | :modifier-order sort: |
 
 For example, `4d6kh3!` and `4d6!kh3` use the same execution order: Explode runs before Keep.
 
@@ -76,7 +76,7 @@ const roll = new Roll('8d4kh4!', {
 });
 ```
 
-Keep normally has an order of `7`. Changing it to `2` puts it before Explode, which has an order of `4`.
+Keep normally has an order of :modifier-order keep:. Changing it to `2` puts it before Explode, which has an order of :modifier-order explode:.
 
 The spread (`...modifiers.keepHandler`) copies the existing handler's behaviour, so you only need to specify what you want to change.
 
