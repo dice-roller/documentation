@@ -29,6 +29,8 @@ const calculatedKeep = roll('5d6kh($keep + 1)', { keep: 2 });
 const calculatedDrop = roll('{2d6, 2d8, 2d10}dl(d2)');
 const ternary = roll('((d20) >= 10) ? (2d8 + $$condition) : (d4)');
 
+const mapped = roll('2d6map($$value + d8)');
+
 export const svgExamples = Object.fromEntries([
   ['shapes', shapes, { size: 90, noWrap: true, showNotation: false, showTotals: false }],
   ['hover', hover, { size: 65, width: 760 }],
@@ -42,5 +44,7 @@ export const svgExamples = Object.fromEntries([
   ['calculated-keep', calculatedKeep, { size: 80, width: 600 }],
   ['calculated-drop', calculatedDrop, { size: 65, width: 760 }],
   ['ternary', ternary, { size: 65, width: 760 }],
+  ['map', mapped, { size: 65, width: 760 }],
+  ['map-expanded', mapped, { size: 65, width: 760, expandInlineRolls: true }],
   ['history', history, { size: 80, width: 600 }],
 ].map(([name, target, options]) => [name, { target, options }]));
