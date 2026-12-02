@@ -161,7 +161,7 @@ This creates a new roll without changing the original roll's settings or results
 
 The external dice source is carried forward from the original roll and cannot be overridden through `reroll()`.
 
-## Roll limits
+## Roll limits <Badge text="New in v6" vertical="middle"/>
 
 Limits control how many dice can be rolled in a pool and how many additional dice repeating modifiers can generate. They help prevent expressions from generating excessive numbers of dice.
 

@@ -238,7 +238,7 @@ To build a full-format history manually, use `type: 'history'`, `version: 1`, a 
 Importing checks the structure and data version, but doesn't recalculate the stored results or totals, or run modifiers again. When building the data manually, make sure the AST, results and totals agree. If you only have finished dice outcomes, the [concise format](#importing-concise-results) is simpler.
 :::
 
-### Importing concise results
+### Importing concise results <Badge text="New in v6" vertical="middle"/>
 
 Use `Roll.import()` with your notation and the dice results you want to restore. Put each pool's results in its own array inside `rolls`. A pool is one set of dice from the notation, such as `3d6` or `d8`.
 

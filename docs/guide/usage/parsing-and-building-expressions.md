@@ -186,7 +186,7 @@ Calculated quantities can also be syntactically valid but evaluate to invalid va
 
 See [Handling errors](handling-errors.md) for catching failures during parsing and evaluation.
 
-## Building expressions
+## Building expressions <Badge text="New in v6" vertical="middle"/>
 
 The `ast` namespace provides builder functions for constructing the same kinds of nodes that the parser produces.
 

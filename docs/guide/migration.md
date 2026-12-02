@@ -24,7 +24,7 @@ See [Migrating saved data](#migrating-saved-data) below.
 The main changes affecting existing applications are:
 
 * **Breaking changes:** renamed classes and namespaces, a new result tree and history API, separate presenters, new configuration and incompatible saved data.
-* **New features:** programmatic expressions, custom dice, weighted targets, nested dice calculations, variables, conditionals, repeating modifier enhancements and external dice sources.
+* **New features:** programmatic expressions, custom dice, weighted targets, nested dice calculations, variables, conditionals, the Map modifier, repeating modifier enhancements and external dice sources.
 * **Fixes and behaviour changes:** improved validation and syntax errors, more accurate roll statistics and configurable safety limits.
 
 See [What's new in v6](whats-new.md) for the full overview.
@@ -485,7 +485,7 @@ const roller = new Roller({ modifiers: customModifiers });
 :::
 
 The v6 configuration only applies to rolls using that registry.
-Recheck custom order values: the new Matching-batch explode handler has been inserted before Explode, shifting the default numeric order of later handlers.
+Recheck custom order values: v6 introduces Matching-batch explode before Explode and Map before Keep and Drop, changing the default numeric order of later handlers. See the [modifier execution order](notation/modifiers.md) for the current defaults.
 
 To migrate a custom modifier implementation, write a handler rather than extending the v5 `Modifier` or `ComparisonModifier` classes. Built-in modifier AST nodes can be created with builders such as `ast.explode()`, `ast.keep()` and `ast.target()`.
 
