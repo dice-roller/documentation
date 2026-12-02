@@ -3,9 +3,6 @@ layout: home
 hero:
   name: RPG Dice Roller
   text: Your game, your rules, your roll
-  image:
-    src: /logo.svg
-    alt: RPG Dice Roller
   actions:
     - theme: brand
       text: Get Started →

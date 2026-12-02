@@ -23,6 +23,12 @@ const resolveToolsLink = (link) => link?.startsWith('tools:')
   ? toolsUrl(link.slice('tools:'.length))
   : link;
 
+const assetsSitUrl = "https://assets.dice-roller.dev";
+const assetsUrl = (path) => new URL(path, assetsSitUrl).href;
+const resolveAssetsLink = (link) => link?.startsWith('assets:')
+    ? assetsUrl(link.slice('assets:'.length))
+    : link;
+
 // Keep consuming the existing VuePress-shaped TypeDoc sidebar until its
 // generator is migrated in the library repository.
 const apiSidebarItems = (items) => items.map(({ text, link, children, collapsible }) => ({
@@ -46,7 +52,13 @@ export default defineConfig({
 
     // Frontmatter links bypass the Markdown renderer.
     for (const item of [...(frontmatter.hero?.actions || []), ...(frontmatter.features || [])]) {
-      if (item.link) item.link = resolveToolsLink(item.link);
+      if (item.link) {
+        item.link = resolveToolsLink(item.link);
+      }
+    }
+
+    if (frontmatter.hero?.image?.src) {
+      frontmatter.hero.image.src = resolveAssetsLink(frontmatter.hero.image.src);
     }
 
     // Inline local SVG feature icons so they inherit the theme's CSS colour.
@@ -96,14 +108,20 @@ export default defineConfig({
       md.use(tabsMarkdownPlugin);
       md.use(modifierOrderPlugin);
 
-      // Resolve tools: links before VitePress renders and checks Markdown links.
-      md.core.ruler.after('inline', 'tools-links', (state) => {
+      // Resolve *: links before VitePress renders and checks Markdown links.
+      md.core.ruler.after('inline', 'custom-links', (state) => {
         for (const token of state.tokens) {
           for (const child of token.children || []) {
-            if (child.type !== 'link_open') continue;
+            if (child.type !== 'link_open') {
+              continue;
+            }
+
             const href = child.attrGet('href');
+
             if (href?.startsWith('tools:')) {
               child.attrSet('href', resolveToolsLink(href));
+            } else if (href?.startsWith('assets:')) {
+              child.attrSet('href', resolveAssetsLink(href));
             }
           }
         }
@@ -112,12 +130,21 @@ export default defineConfig({
   },
   head: [
     ['meta', { name: 'docsearch:version', content: docsVersion }],
-    ['link', { rel: 'icon', href: `${base}logo.svg` }],
+    ['link', { rel: 'icon', href: assetsUrl('logos/logo.svg') }],
     ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
+    ['style', {}, `
+    :root {
+      --hero-background-image: url("${assetsUrl('backgrounds/background-04-light.png')}");
+    }
+    
+    :root.dark {
+      --hero-background-image: url("${assetsUrl('backgrounds/background-04-dark.webp')}");
+    }
+    `],
   ],
   themeConfig: {
     playgroundUrl: toolsUrl('playground'),
-    logo: '/logo.svg',
+    logo: assetsUrl('logos/logo.svg'),
     docsBranch,
     docsVersion,
     stableDocsUrl,
