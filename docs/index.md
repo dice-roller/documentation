@@ -2,14 +2,14 @@
 layout: home
 hero:
   name: RPG Dice Roller v5
-  text: Easy advanced dice rolling
-  image:
-    src: /logo.svg
-    alt: RPG Dice Roller
+  text: Your game, your rules, your roll
   actions:
     - theme: brand
       text: Get Started →
       link: /guide/
+    - theme: alt
+      text: Explore dice notation →
+      link: /guide/notation/
 features:
 - title: Highly advanced
   details: Can handle multiple types of dice, with a range of modifiers and mathematical functions
