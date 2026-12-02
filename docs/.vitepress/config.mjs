@@ -112,12 +112,12 @@ export default defineConfig({
   },
   head: [
     ['meta', { name: 'docsearch:version', content: docsVersion }],
-    ['link', { rel: 'icon', href: `${base}dice-roller-logo.png` }],
+    ['link', { rel: 'icon', href: `${base}logo.svg` }],
     ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
   ],
   themeConfig: {
     playgroundUrl: toolsUrl('playground'),
-    logo: '/hero.svg',
+    logo: '/logo.svg',
     docsBranch,
     docsVersion,
     stableDocsUrl,

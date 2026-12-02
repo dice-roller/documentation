@@ -4,7 +4,7 @@ hero:
   name: RPG Dice Roller
   text: Your game, your rules, your roll
   image:
-    src: /hero.svg
+    src: /logo.svg
     alt: RPG Dice Roller
   actions:
     - theme: brand
