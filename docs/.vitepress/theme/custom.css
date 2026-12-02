@@ -1,30 +1,3 @@
-.VPHomeHero {
-  --hero-background-position: center;
-  --hero-background-overlay: color-mix(in oklab, var(--vp-c-bg) 75%, transparent);
-  --hero-background-overlay-end: var(--hero-background-overlay);
-  --hero-background-gradient: none;
-
-  background-image:
-    var(--hero-background-gradient),
-    var(--hero-background-image);
-  background-position: var(--hero-background-position);
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-.VPHomeHero {
-  --hero-background-gradient: linear-gradient(to right, var(--hero-background-overlay) 40%, var(--hero-background-overlay-end) 60%),
-    linear-gradient(to top, var(--vp-c-bg), transparent 20%),
-    linear-gradient(to bottom, var(--hero-background-overlay) 10%, transparent 20%);
-}
-
-/* Reveal more artwork on wider screens while keeping the text readable. */
-@media (min-width: 960px) {
-  .VPHomeHero {
-    --hero-background-overlay-end: color-mix(in oklab, var(--vp-c-bg) 10%, transparent);
-  }
-}
-
 .VPHomeFeatures {
   margin: 24px auto;
 }

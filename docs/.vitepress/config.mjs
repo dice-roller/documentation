@@ -77,7 +77,6 @@ export default defineConfig({
     config(md) {
       md.use(diceRollerPlugin);
       md.use(tabsMarkdownPlugin);
-      md.use(modifierOrderPlugin);
 
       // Resolve *: links before VitePress renders and checks Markdown links.
       md.core.ruler.after('inline', 'custom-links', (state) => {
@@ -121,15 +120,6 @@ export default defineConfig({
     ['meta', { name: 'docsearch:version', content: docsVersion }],
     ['link', { rel: 'icon', href: assetsUrl('logos/logo.svg') }],
     ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
-    ['style', {}, `
-    :root {
-      --hero-background-image: url("${assetsUrl('backgrounds/background-04-light.png')}");
-    }
-    
-    :root.dark {
-      --hero-background-image: url("${assetsUrl('backgrounds/background-04-dark.webp')}");
-    }
-    `],
   ],
   themeConfig: {
     logo: assetsUrl('logos/logo.svg'),
