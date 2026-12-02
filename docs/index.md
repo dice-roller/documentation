@@ -4,7 +4,7 @@ hero:
   name: RPG Dice Roller v5
   text: Easy advanced dice rolling
   image:
-    src: /hero.svg
+    src: /logo.svg
     alt: RPG Dice Roller
   actions:
     - theme: brand

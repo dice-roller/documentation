@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="RPG Dice Roller Logo">
+    <style>
+        :root {
+            --line-colour: #1a1a19;
+            --gradient-start: #f7797d;
+            --gradient-middle: #fbd786;
+            --gradient-end: #c6ffdd;
+        }
+    </style>
+
+    <defs>
+        <linearGradient id="rainbow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+            <stop offset="0" stop-color="var(--gradient-start, #f7797d)"/>
+            <stop offset=".5" stop-color="var(--gradient-middle, #fbd786)"/>
+            <stop offset="1" stop-color="var(--gradient-end, #c6ffdd)"/>
+        </linearGradient>
+    </defs>
+
+    <path d="M128 4 235.4 66 235.4 190 128 252 20.6 190 20.6 66Z" fill="url(#rainbow)"/>
+
+    <g transform="translate(128 128) scale(.89) translate(-128 -128)">
+        <g fill="none" stroke="var(--line-colour, #1a1a19)" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M128 12L79 98"/>
+            <path d="M128 12L177 98"/>
+            <path d="M228 70L177 98"/>
+            <path d="M228 186L177 98"/>
+            <path d="M228 186L128 191"/>
+            <path d="M128 244L128 191"/>
+            <path d="M28 186L128 191"/>
+            <path d="M28 186L79 98"/>
+            <path d="M28 70L79 98"/>
+            <path d="M79 98L177 98"/>
+            <path d="M177 98L128 191"/>
+            <path d="M128 191L79 98"/>
+        </g>
+        <path
+                d="M128 12 228 70 228 186 128 244 28 186 28 70Z"
+                fill="none"
+                stroke="var(--line-colour, #1a1a19)"
+                stroke-width="12.5"
+                stroke-linejoin="round"
+        />
+    </g>
+</svg>

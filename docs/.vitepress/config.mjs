@@ -60,11 +60,11 @@ export default defineConfig({
   },
   head: [
     ['meta', { name: 'docsearch:version', content: docsVersion }],
-    ['link', { rel: 'icon', href: `${base}dice-roller-logo.png` }],
-    ...(preview ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
+    ['link', { rel: 'icon', href: `${base}logo.svg` }],
+    ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
   ],
   themeConfig: {
-    logo: '/hero.svg',
+    logo: '/logo.svg',
     docsBranch,
     docsVersion,
     stableDocsUrl,
