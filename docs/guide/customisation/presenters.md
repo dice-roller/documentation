@@ -2,7 +2,7 @@
 outline: 2
 ---
 
-# Presenters
+# Presenters <Badge text="New in v6" vertical="middle"/>
 
 A presenter formats your rolls for display. The library uses the text presenter automatically, so you can call `present()` without any extra setup:
 

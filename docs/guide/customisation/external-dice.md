@@ -2,7 +2,7 @@
 outline: 2
 ---
 
-# External dice sources
+# External dice sources <Badge text="New in v6" vertical="middle"/>
 
 By default, RPG Dice Roller generates each die result using its configured [random number generator](random-number-generator.md). You can instead supply the result of each die through a `drawDie` callback. This is useful for physical dice, a 3D dice roller, or an external random-number service.
 
