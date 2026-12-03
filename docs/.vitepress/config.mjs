@@ -131,7 +131,10 @@ export default defineConfig({
       message: `MIT Licensed · <a href="${base}credits.html">Credits</a>`,
       copyright: 'Copyright © GreenImp Media ltd.',
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5' }],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/dice-roller/rpg-dice-roller/tree/releases/v5' },
+      { icon: 'discord', link: 'https://discord.gg/2Fu7Bt63N' },
+    ],
     editLink: {
       pattern: `https://github.com/${docsRepo}/edit/${docsBranch}/docs/:path`,
     },
