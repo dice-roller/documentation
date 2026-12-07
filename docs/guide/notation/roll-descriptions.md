@@ -10,10 +10,10 @@ You can use either inline or block descriptions. Whitespace before a description
 
 Start an inline description with `//`:
 
-```text
-4d6// Fire damage
-
+```javascript
 4d6 // Fire damage
+
+4d6// Fire damage
 
 4d6dl2 // Drop the lowest two
 
@@ -24,7 +24,7 @@ Everything after the marker, up to the end of the line, becomes part of the desc
 
 For example, this rolls only `2d10`. The `2d10! / 3` inside the description is text, so it is not evaluated:
 
-```text
+```javascript
 2d10 // Ice damage 2d10! / 3
 ```
 
@@ -34,27 +34,27 @@ For example, this rolls only `2d10`. The `2d10! / 3` inside the description is t
 
 Enclose a block description in double quotes (`" ... "`) or `/* ... */`:
 
-```text
-4d6"Fire damage"
-
+```javascript
 4d6 "Fire damage"
 
-4d6/* Fire damage */
+4d6"Fire damage"
 
 4d6 /* Fire damage */
 
-{5d6 + 5}"Fire damage"
+4d6/* Fire damage */
+
+{5d6 + 5} "Fire damage"
 ```
 
 Unlike inline descriptions, block descriptions have a closing marker. You can continue the notation afterwards, making them useful for labelling different parts of an expression:
 
-```text
-2d6"Slashing damage" + 1d4 "Fire damage"
+```javascript
+2d6 "Slashing damage" + 1d4 "Fire damage"
 ```
 
 Both block formats can span multiple lines:
 
-```text
+```javascript
 {4d6, 2d10, d4} "Fire damage,
 frost damage and falling damage"
 
@@ -64,14 +64,14 @@ frost damage and falling damage */
 
 Inside quoted descriptions, escape double quotes with `\"` and backslashes with `\\`:
 
-```text
-2d6"The \"special\" attack"
-2d6"Path: C:\\loot"
+```javascript
+2d6 "The \"special\" attack"
+2d6 "Path: C:\\loot"
 ```
 
 Any notation inside the description is treated as text:
 
-```text
+```javascript
 4d6 /* Ice damage 5d10 + 7 */
 ```
 
