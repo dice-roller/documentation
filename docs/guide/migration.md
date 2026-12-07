@@ -524,6 +524,23 @@ See [Handling errors](usage/handling-errors.md) for syntax locations, validation
 
 Most existing notation continues to work, but review expressions that depend on the following behaviour.
 
+### Roll descriptions
+
+V6 no longer supports `#` for inline descriptions or square brackets (`[...]`) for block descriptions. Use `//` for inline descriptions and double quotes (`"..."`) or `/* ... */` for block descriptions instead.
+
+| v5 | v6 replacement |
+| --- | --- |
+| `2d6 # Fire damage` | `2d6 // Fire damage` |
+| `2d6 [Fire damage]` | `2d6 "Fire damage"` |
+| `2d6 /* Fire damage */` | Unchanged |
+| `2d6 // Fire damage` | Unchanged |
+
+Whitespace before a description remains optional in every supported format. Both block formats still support multiline descriptions. In quoted descriptions, escape embedded double quotes as `\"` and backslashes as `\\`.
+
+Update stored notation strings, templates, examples and any code that generates notation before passing them to the v6 parser. Do not blindly replace delimiters inside description text. For saved v5 roll exports, use the [data converter](packages/converter.md) as described in [Migrating saved data](#migrating-saved-data).
+
+See [Roll descriptions](notation/roll-descriptions.md) for the supported syntax.
+
 ### Dice quantities and validation
 
 V5 truncates fractional computed dice quantities. For example, `(3/2)d6` rolls one die. V6 rejects the fractional quantity.
@@ -623,6 +640,7 @@ You don't need to adopt every new feature just to upgrade. Once your application
 - [ ] Back up and migrate or retain v5 saved data, and specify the desired export format.
 - [ ] Update RNG configuration, custom dice, modifiers and error handling.
 - [ ] Handle nullable roll statistics in application code and saved data.
+- [ ] Migrate legacy roll description delimiters in stored notation and templates.
 - [ ] Review notation and tests that rely on changed validation, scoring, output or deterministic random sequences.
 - [ ] Test the upgraded application, including restoring saved rolls and evaluating representative game mechanics.
 
