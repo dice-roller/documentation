@@ -42,7 +42,7 @@ See [Configuring rolls](usage/roll-options.md), [Customisation](customisation/in
 
 * MathJS has been removed. Maths follows native JavaScript number semantics, except for floored modulo; rounding no longer snaps to nearby integers, halfway values round towards positive infinity, and modulo by zero and non-real powers are invalid. See [Maths](notation/maths.md) and the [migration guide](migration.md#mathematical-operations).
 
-* Roll descriptions use double quotes or `/* ... */` for block descriptions and `//` for inline descriptions. The old `#` and `[...]` forms are no longer supported. See [Roll descriptions](notation/roll-descriptions.md) and the [migration guide](migration.md#roll-descriptions).
+* Roll descriptions use double quotes (`"..."`) or `/* ... */` for block descriptions and `//` for inline descriptions. The old `#` and `[...]` forms are no longer supported. See [Roll descriptions](notation/roll-descriptions.md) and the [migration guide](migration.md#roll-descriptions).
 * Fractional computed dice quantities are rejected instead of truncated. For example, `(3/2)d6` is invalid; use an explicit rounding function if you intend to roll an integer quantity.
 * Target success and failure conditions must be written together, and the last matching condition determines the score.
 * Critical success and failure markers in the default text output have changed from `**` and `__` to `cs` and `cf`. Target success and failure markers can now repeat to indicate a weighted score.
