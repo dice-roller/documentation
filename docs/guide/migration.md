@@ -526,12 +526,12 @@ Most existing notation continues to work, but review expressions that depend on 
 
 ### Roll descriptions
 
-V6 no longer supports `#` for inline descriptions or square brackets (`[...]`) for block descriptions. Use `//` for inline descriptions and double quotes or `/* ... */` for block descriptions instead.
+V6 no longer supports `#` for inline descriptions or square brackets (`[...]`) for block descriptions. Use `//` for inline descriptions and double quotes (`"..."`) or `/* ... */` for block descriptions instead.
 
 | v5 | v6 replacement |
 | --- | --- |
 | `2d6 # Fire damage` | `2d6 // Fire damage` |
-| `2d6[Fire damage]` | `2d6"Fire damage"` |
+| `2d6 [Fire damage]` | `2d6 "Fire damage"` |
 | `2d6 /* Fire damage */` | Unchanged |
 | `2d6 // Fire damage` | Unchanged |
 
