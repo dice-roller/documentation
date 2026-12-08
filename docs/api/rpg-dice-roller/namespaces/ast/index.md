@@ -37,8 +37,8 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [ReferenceNode](interfaces/ReferenceNode.md) | A reference to a caller data path or an externally supplied system binding. |
 | [ReRollNode](interfaces/ReRollNode.md) | `r`, `ro` and numeric re-roll limits. |
 | [SortNode](interfaces/SortNode.md) | `s`, `sa`, `sd`. |
-| [TargetNode](interfaces/TargetNode.md) | Success / failure counting, e.g. `>=8:2f<=2`. The last matching rule in the block wins. |
-| [TargetRule](interfaces/TargetRule.md) | A target comparison; amount is a whole number from 1 to 10 and defaults to 1. |
+| [TargetNode](interfaces/TargetNode.md) | Counts successes and failures. Later rules claim available items before earlier rules. |
+| [TargetRule](interfaces/TargetRule.md) | A target rule that can apply to individual items or complete sets of equal-valued items. |
 | [UnaryNode](interfaces/UnaryNode.md) | A unary minus, e.g. `-2`. |
 | [UniqueNode](interfaces/UniqueNode.md) | `u`, `uo` and numeric uniqueness limits. |
 
@@ -98,7 +98,7 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [reference](functions/reference.md) | A caller-data or system reference, e.g. `reference("data", "character", "level")`. |
 | [reRoll](functions/reRoll.md) | Re-roll matching dice. `once` is the `ro` alias; numeric `limit: 1` has the same budget but retains `r1` notation. Limits count generations per die and cannot exceed the context cap; `amount` is the positive safe-integer number of replacement dice generated per match and defaults to 1. |
 | [sort](functions/sort.md) | Sort ascending (`a`, the default) or descending (`d`). |
-| [target](functions/target.md) | A target block starts with a success and can contain further success or failure rules. Amounts are 1–10 and default to 1; the last matching rule wins. |
+| [target](functions/target.md) | Builds a target block beginning with a success rule. Later rules claim items first. Amounts are 1–10 per claimed item and default to 1. For example, a rule with `amount: 2, matchSize: 2` scores two per item in a complete pair of included items. |
 | [unique](functions/unique.md) | Re-roll duplicate dice. `once` is the `uo` alias; numeric `limit: 1` has the same budget but retains `u1` notation. Limits count additional rolls per die and cannot exceed the context cap. |
 
 ## References

@@ -2,7 +2,7 @@
 
 # Interface: ModifierHandler\<N\>
 
-Defined in: [src/modifiers/types.ts:60](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L60)
+Defined in: [src/modifiers/types.ts:65](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L65)
 
 The behaviour of a modifier.
 
@@ -23,7 +23,7 @@ items may be reused.
 
 > `readonly` **appliesTo**: readonly [`ModifierTarget`](../type-aliases/ModifierTarget.md)[]
 
-Defined in: [src/modifiers/types.ts:66](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L66)
+Defined in: [src/modifiers/types.ts:71](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L71)
 
 Targets on which the evaluator permits this handler.
 
@@ -33,7 +33,7 @@ Targets on which the evaluator permits this handler.
 
 > `readonly` `optional` **groupHandling?**: `"flatten"` \| `"each-pool"`
 
-Defined in: [src/modifiers/types.ts:82](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L82)
+Defined in: [src/modifiers/types.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L87)
 
 How the handler treats the dice inside a roll group. By default it only gets the members.
 
@@ -55,7 +55,7 @@ modifiers can change its batch size.
 
 > `readonly` **name**: `N`\[`"name"`\]
 
-Defined in: [src/modifiers/types.ts:62](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L62)
+Defined in: [src/modifiers/types.ts:67](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L67)
 
 The existing AST modifier name this handler implements.
 
@@ -65,7 +65,7 @@ The existing AST modifier name this handler implements.
 
 > `readonly` **order**: `number`
 
-Defined in: [src/modifiers/types.ts:64](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L64)
+Defined in: [src/modifiers/types.ts:69](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L69)
 
 Execution order; lower runs first.
 
@@ -75,7 +75,7 @@ Execution order; lower runs first.
 
 > **apply**\<`T`\>(`items`, `input`): `T`[] \| `Generator`\<`EvaluationDrawRequest`, `T`[], `number`\>
 
-Defined in: [src/modifiers/types.ts:92](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L92)
+Defined in: [src/modifiers/types.ts:97](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L97)
 
 Applies the modifier.
 

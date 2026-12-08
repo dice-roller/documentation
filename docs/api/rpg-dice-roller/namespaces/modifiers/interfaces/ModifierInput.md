@@ -18,7 +18,7 @@ Context and modifier node supplied to a handler alongside its items.
 
 > `readonly` **ctx**: [`RollContext`](../../../../interfaces/RollContext.md)
 
-Defined in: [src/modifiers/types.ts:28](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L28)
+Defined in: [src/modifiers/types.ts:33](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L33)
 
 Roll mode, random generator, and safety limits for this evaluation.
 
@@ -28,7 +28,7 @@ Roll mode, random generator, and safety limits for this evaluation.
 
 > `readonly` `optional` **die?**: [`ResolvedDie`](../../dice/interfaces/ResolvedDie.md)
 
-Defined in: [src/modifiers/types.ts:35](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L35)
+Defined in: [src/modifiers/types.ts:40](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L40)
 
 The pool's die (pools only).
 
@@ -38,7 +38,7 @@ The pool's die (pools only).
 
 > `readonly` `optional` **evaluateExpression?**: (`node`, `bindings`) => `Generator`\<`EvaluationDrawRequest`, [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md), `number`\>
 
-Defined in: [src/modifiers/types.ts:30](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L30)
+Defined in: [src/modifiers/types.ts:35](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L35)
 
 Evaluates an expression in an immutable child scope of the current context.
 
@@ -69,11 +69,22 @@ a temporary numeric view while their original expressions remain on the source A
 
 ***
 
+### modifierIndex?
+
+> `readonly` `optional` **modifierIndex?**: `number`
+
+Defined in: [src/modifiers/types.ts:31](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L31)
+
+Zero-based index of the source modifier in its pool or group's deduplicated AST modifier array,
+independent of execution order. May be omitted when calling a handler directly.
+
+***
+
 ### rollBatch?
 
 > `readonly` `optional` **rollBatch?**: (`count`) => `Generator`\<`EvaluationDrawRequest`, readonly [`DieResult`](../../results/interfaces/DieResult.md)[] \| `undefined`, `number`\>
 
-Defined in: [src/modifiers/types.ts:43](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L43)
+Defined in: [src/modifiers/types.ts:48](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L48)
 
 Rolls a complete batch atomically, or returns `undefined` without drawing if the remaining per-pool budget is insufficient.
 
@@ -93,7 +104,7 @@ Rolls a complete batch atomically, or returns `undefined` without drawing if the
 
 > `readonly` `optional` **rollDie?**: () => `Generator`\<`EvaluationDrawRequest`, [`DieResult`](../../results/interfaces/DieResult.md) \| `undefined`, `number`\>
 
-Defined in: [src/modifiers/types.ts:37](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L37)
+Defined in: [src/modifiers/types.ts:42](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/types.ts#L42)
 
 Rolls one more die of the pool, or returns `undefined` when its per-pool budget is spent. Initial dice are excluded; repeating handlers must handle exhaustion and keep the results rolled so far.
 

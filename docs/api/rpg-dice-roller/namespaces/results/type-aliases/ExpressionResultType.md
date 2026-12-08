@@ -4,6 +4,6 @@
 
 > **ExpressionResultType** = [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)\[`"type"`\]
 
-Defined in: [src/results/types.ts:51](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L51)
+Defined in: [src/results/types.ts:68](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L68)
 
 The `type` of every expression result.

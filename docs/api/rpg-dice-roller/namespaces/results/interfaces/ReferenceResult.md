@@ -2,7 +2,7 @@
 
 # Interface: ReferenceResult
 
-Defined in: [src/results/types.ts:161](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L161)
+Defined in: [src/results/types.ts:178](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L178)
 
 A system or caller-data reference resolved to a numeric value.
 
@@ -12,7 +12,7 @@ A system or caller-data reference resolved to a numeric value.
 
 > `readonly` **node**: [`ReferenceNode`](../../ast/interfaces/ReferenceNode.md)
 
-Defined in: [src/results/types.ts:163](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L163)
+Defined in: [src/results/types.ts:180](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L180)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:163](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"reference"`
 
-Defined in: [src/results/types.ts:162](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L162)
+Defined in: [src/results/types.ts:179](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L179)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/results/types.ts:162](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:164](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L164)
+Defined in: [src/results/types.ts:181](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L181)

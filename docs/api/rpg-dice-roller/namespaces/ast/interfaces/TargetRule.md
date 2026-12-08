@@ -4,7 +4,7 @@
 
 Defined in: [src/ast/nodes.ts:267](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L267)
 
-A target comparison; amount is a whole number from 1 to 10 and defaults to 1.
+A target rule that can apply to individual items or complete sets of equal-valued items.
 
 ## Properties
 
@@ -12,7 +12,9 @@ A target comparison; amount is a whole number from 1 to 10 and defaults to 1.
 
 > `readonly` `optional` **amount?**: `number`
 
-Defined in: [src/ast/nodes.ts:270](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L270)
+Defined in: [src/ast/nodes.ts:273](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L273)
+
+The score magnitude per claimed item, a whole number from 1 to 10. Defaults to 1.
 
 ***
 
@@ -20,7 +22,9 @@ Defined in: [src/ast/nodes.ts:270](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **comparePoint**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:269](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L269)
+Defined in: [src/ast/nodes.ts:271](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L271)
+
+The comparison applied to each item's current value.
 
 ***
 
@@ -28,4 +32,17 @@ Defined in: [src/ast/nodes.ts:269](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **kind**: `"success"` \| `"failure"`
 
-Defined in: [src/ast/nodes.ts:268](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L268)
+Defined in: [src/ast/nodes.ts:269](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L269)
+
+Whether the rule contributes a positive or negative score.
+
+***
+
+### matchSize?
+
+> `readonly` `optional` **matchSize?**: `number`
+
+Defined in: [src/ast/nodes.ts:278](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L278)
+
+If supplied, claim only complete sets of equal-valued items with `useInTotal: true`.
+Must be a safe integer of at least 2. Incomplete sets remain available to earlier rules.

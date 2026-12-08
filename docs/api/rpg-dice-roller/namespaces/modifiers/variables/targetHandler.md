@@ -4,9 +4,13 @@
 
 > `const` **targetHandler**: [`ModifierHandler`](../interfaces/ModifierHandler.md)\<[`TargetNode`](../../ast/interfaces/TargetNode.md)\>
 
-Defined in: [src/modifiers/handlers/target.ts:13](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/target.ts#L13)
+Defined in: [src/modifiers/handlers/target.ts:25](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/target.ts#L25)
 
-`>=8`, `>=8:2f<=2`: counts weighted successes and failures.
+Counts weighted successes and failures, e.g. `>=8:2f<=2` or `>=6=10:2#2`.
 
-The last matching rule determines the signed contribution. Dropped items are still scored and
-flagged, but remain excluded from the total. Groups count members by their totals.
+Later rules claim items before earlier rules. A matching rule claims complete sets of
+included items with equal current values. Ordinary rules still score and flag excluded
+items. Groups score their immediate members.
+
+Direct calls without a modifier index score items and retain their existing memberships.
+Recording new memberships and clearing old ones requires the source modifier index.

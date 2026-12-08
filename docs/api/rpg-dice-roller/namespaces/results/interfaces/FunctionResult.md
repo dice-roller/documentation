@@ -2,7 +2,7 @@
 
 # Interface: FunctionResult
 
-Defined in: [src/results/types.ts:143](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L143)
+Defined in: [src/results/types.ts:160](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L160)
 
 A maths function and its evaluated arguments.
 
@@ -12,7 +12,7 @@ A maths function and its evaluated arguments.
 
 > `readonly` **args**: readonly [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)[]
 
-Defined in: [src/results/types.ts:147](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L147)
+Defined in: [src/results/types.ts:164](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L164)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:147](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **node**: [`FunctionNode`](../../ast/interfaces/FunctionNode.md)
 
-Defined in: [src/results/types.ts:145](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L145)
+Defined in: [src/results/types.ts:162](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L162)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:145](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"function"`
 
-Defined in: [src/results/types.ts:144](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L144)
+Defined in: [src/results/types.ts:161](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L161)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/results/types.ts:144](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:146](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L146)
+Defined in: [src/results/types.ts:163](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L163)

@@ -859,6 +859,11 @@
                 "collapsible": true
               },
               {
+                "text": "MatchingSetMembership",
+                "link": "/api/rpg-dice-roller/namespaces/results/interfaces/MatchingSetMembership.md",
+                "collapsible": true
+              },
+              {
                 "text": "ModifierArgumentResult",
                 "link": "/api/rpg-dice-roller/namespaces/results/interfaces/ModifierArgumentResult.md",
                 "collapsible": true
@@ -940,6 +945,11 @@
               {
                 "text": "withFlags",
                 "link": "/api/rpg-dice-roller/namespaces/results/functions/withFlags.md",
+                "collapsible": true
+              },
+              {
+                "text": "withMatchingSet",
+                "link": "/api/rpg-dice-roller/namespaces/results/functions/withMatchingSet.md",
                 "collapsible": true
               },
               {

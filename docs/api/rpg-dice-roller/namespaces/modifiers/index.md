@@ -44,7 +44,7 @@ Modifier definitions, handlers, and registries for extending roll behavior.
 | [minHandler](variables/minHandler.md) | `min2`: raises rolls below the value to the value (flag `min`). |
 | [reRollHandler](variables/reRollHandler.md) | `r`, `ro` and numeric limits: re-roll rolls that match the compare point (the die's min by default). `:amount` replaces each match with that many children, visited depth-first. A single replacement retains the original initial value; branching children retain their own. |
 | [sortHandler](variables/sortHandler.md) | `s`, `sa`, `sd`: sorts the items by value, ascending or descending. `s` defaults to ascending. |
-| [targetHandler](variables/targetHandler.md) | `>=8`, `>=8:2f<=2`: counts weighted successes and failures. |
+| [targetHandler](variables/targetHandler.md) | Counts weighted successes and failures, e.g. `>=8:2f<=2` or `>=6=10:2#2`. |
 | [uniqueHandler](variables/uniqueHandler.md) | `u`, `uo` and numeric limits: re-roll rolls whose value an earlier roll already has (optionally only those matching the compare point), replacing the value (the initial value is kept). The first roll is never re-rolled. |
 
 ## Functions

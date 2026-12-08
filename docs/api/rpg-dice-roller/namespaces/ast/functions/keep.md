@@ -6,7 +6,7 @@
 
 > **keep**(`end`, `qty?`): [`KeepNode`](../interfaces/KeepNode.md)
 
-Defined in: [src/ast/builders.ts:379](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L379)
+Defined in: [src/ast/builders.ts:384](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L384)
 
 Keep `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 
@@ -28,7 +28,7 @@ Keep `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 
 > **keep**(`end`, `qty`): [`ComputedKeepNode`](../interfaces/ComputedKeepNode.md)
 
-Defined in: [src/ast/builders.ts:380](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L380)
+Defined in: [src/ast/builders.ts:385](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L385)
 
 Keep `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 

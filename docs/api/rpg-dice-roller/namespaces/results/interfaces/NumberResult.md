@@ -2,7 +2,7 @@
 
 # Interface: NumberResult
 
-Defined in: [src/results/types.ts:54](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L54)
+Defined in: [src/results/types.ts:71](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L71)
 
 The result of a numeric literal.
 
@@ -12,7 +12,7 @@ The result of a numeric literal.
 
 > `readonly` **node**: [`NumberNode`](../../ast/interfaces/NumberNode.md)
 
-Defined in: [src/results/types.ts:56](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L56)
+Defined in: [src/results/types.ts:73](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L73)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:56](https://github.com/dice-roller/rpg-dice-ro
 
 > `readonly` **type**: `"number"`
 
-Defined in: [src/results/types.ts:55](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L55)
+Defined in: [src/results/types.ts:72](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L72)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/results/types.ts:55](https://github.com/dice-roller/rpg-dice-ro
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:57](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L57)
+Defined in: [src/results/types.ts:74](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L74)

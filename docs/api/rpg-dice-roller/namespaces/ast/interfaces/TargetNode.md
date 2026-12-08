@@ -2,9 +2,12 @@
 
 # Interface: TargetNode
 
-Defined in: [src/ast/nodes.ts:274](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L274)
+Defined in: [src/ast/nodes.ts:287](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L287)
 
-Success / failure counting, e.g. `>=8:2f<=2`. The last matching rule in the block wins.
+Counts successes and failures. Later rules claim available items before earlier rules.
+
+In `4d10>=6=10:2#2`, each complete pair of 10s contributes four successes.
+Any unpaired 10 still scores one success under `>=6`.
 
 ## Properties
 
@@ -12,7 +15,7 @@ Success / failure counting, e.g. `>=8:2f<=2`. The last matching rule in the bloc
 
 > `readonly` **name**: `"target"`
 
-Defined in: [src/ast/nodes.ts:276](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L276)
+Defined in: [src/ast/nodes.ts:289](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L289)
 
 ***
 
@@ -20,7 +23,7 @@ Defined in: [src/ast/nodes.ts:276](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **rules**: readonly [`TargetRule`](TargetRule.md)[]
 
-Defined in: [src/ast/nodes.ts:277](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L277)
+Defined in: [src/ast/nodes.ts:290](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L290)
 
 ***
 
@@ -28,4 +31,4 @@ Defined in: [src/ast/nodes.ts:277](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:275](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L275)
+Defined in: [src/ast/nodes.ts:288](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L288)

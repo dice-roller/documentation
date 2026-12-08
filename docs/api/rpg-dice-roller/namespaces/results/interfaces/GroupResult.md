@@ -2,7 +2,7 @@
 
 # Interface: GroupResult
 
-Defined in: [src/results/types.ts:98](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L98)
+Defined in: [src/results/types.ts:115](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L115)
 
 A group of evaluated members after its modifiers have been applied.
 
@@ -12,7 +12,7 @@ A group of evaluated members after its modifiers have been applied.
 
 > `readonly` **members**: readonly [`GroupMemberResult`](GroupMemberResult.md)[]
 
-Defined in: [src/results/types.ts:103](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L103)
+Defined in: [src/results/types.ts:120](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L120)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:103](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` `optional` **modifierArguments?**: readonly [`ModifierArgumentResult`](ModifierArgumentResult.md)[]
 
-Defined in: [src/results/types.ts:105](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L105)
+Defined in: [src/results/types.ts:122](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L122)
 
 Evaluated Keep/Drop expressions, in modifier execution order; omitted for numeric modifiers.
 
@@ -30,7 +30,7 @@ Evaluated Keep/Drop expressions, in modifier execution order; omitted for numeri
 
 > `readonly` **node**: [`GroupNode`](../../ast/interfaces/GroupNode.md)
 
-Defined in: [src/results/types.ts:100](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L100)
+Defined in: [src/results/types.ts:117](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L117)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [src/results/types.ts:100](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"group"`
 
-Defined in: [src/results/types.ts:99](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L99)
+Defined in: [src/results/types.ts:116](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L116)
 
 ***
 
@@ -46,6 +46,6 @@ Defined in: [src/results/types.ts:99](https://github.com/dice-roller/rpg-dice-ro
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:102](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L102)
+Defined in: [src/results/types.ts:119](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L119)
 
 The sum of `calculationValue` for members included in the total.

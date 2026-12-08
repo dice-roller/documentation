@@ -18,6 +18,7 @@ Result types and helpers for inspecting evaluated expressions.
 | [FunctionResult](interfaces/FunctionResult.md) | A maths function and its evaluated arguments. |
 | [GroupMemberResult](interfaces/GroupMemberResult.md) | One expression of a roll group, with scoring separate from its nested expression result. |
 | [GroupResult](interfaces/GroupResult.md) | A group of evaluated members after its modifiers have been applied. |
+| [MatchingSetMembership](interfaces/MatchingSetMembership.md) | A scored item's membership in a set formed by a modifier. The owning pool or group together with the modifier and set indexes identifies the set. |
 | [ModifierArgumentResult](interfaces/ModifierArgumentResult.md) | An evaluated expression used as a computed Keep/Drop quantity. |
 | [NumberResult](interfaces/NumberResult.md) | The result of a numeric literal. |
 | [ParenResult](interfaces/ParenResult.md) | A parenthesised expression and its evaluated inner result. |
@@ -42,6 +43,7 @@ Result types and helpers for inspecting evaluated expressions.
 | [excludeFromTotal](functions/excludeFromTotal.md) | Returns a copy excluded from the total (`useInTotal: false`); does not add a `drop` flag. |
 | [withCalculationValue](functions/withCalculationValue.md) | Returns a copy with a new `calculationValue`, keeping `value`. |
 | [withFlags](functions/withFlags.md) | Returns a copy with flags deduplicated in first-occurrence order; does not change scoring. |
+| [withMatchingSet](functions/withMatchingSet.md) | Returns an item of the same type with a membership appended immutably. If the item already has the same modifier and set indexes, retains the existing membership. |
 | [withValue](functions/withValue.md) | Returns a copy with a new `value` and `calculationValue`; preserves a die's `initialValue`. |
 
 ## References

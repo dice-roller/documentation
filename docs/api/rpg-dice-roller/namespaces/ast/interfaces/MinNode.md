@@ -2,7 +2,7 @@
 
 # Interface: MinNode
 
-Defined in: [src/ast/nodes.ts:363](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L363)
+Defined in: [src/ast/nodes.ts:376](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L376)
 
 `min2`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:363](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"min"`
 
-Defined in: [src/ast/nodes.ts:365](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L365)
+Defined in: [src/ast/nodes.ts:378](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L378)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:365](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:364](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L364)
+Defined in: [src/ast/nodes.ts:377](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L377)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/ast/nodes.ts:364](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **value**: `number`
 
-Defined in: [src/ast/nodes.ts:366](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L366)
+Defined in: [src/ast/nodes.ts:379](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L379)

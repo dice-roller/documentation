@@ -2,7 +2,7 @@
 
 # Interface: UnaryResult
 
-Defined in: [src/results/types.ts:127](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L127)
+Defined in: [src/results/types.ts:144](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L144)
 
 A unary operation and its evaluated operand.
 
@@ -12,7 +12,7 @@ A unary operation and its evaluated operand.
 
 > `readonly` **node**: [`UnaryNode`](../../ast/interfaces/UnaryNode.md)
 
-Defined in: [src/results/types.ts:129](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L129)
+Defined in: [src/results/types.ts:146](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L146)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:129](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **operand**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:131](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L131)
+Defined in: [src/results/types.ts:148](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L148)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:131](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"unary"`
 
-Defined in: [src/results/types.ts:128](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L128)
+Defined in: [src/results/types.ts:145](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L145)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/results/types.ts:128](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:130](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L130)
+Defined in: [src/results/types.ts:147](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L147)

@@ -4,7 +4,7 @@
 
 > **excludeFromTotal**\<`T`\>(`item`): `T`
 
-Defined in: [src/results/die-result.ts:44](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/die-result.ts#L44)
+Defined in: [src/results/die-result.ts:70](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/die-result.ts#L70)
 
 Returns a copy excluded from the total (`useInTotal: false`); does not add a `drop` flag.
 

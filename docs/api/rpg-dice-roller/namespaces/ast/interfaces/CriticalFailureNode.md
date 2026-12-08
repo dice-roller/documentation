@@ -2,7 +2,7 @@
 
 # Interface: CriticalFailureNode
 
-Defined in: [src/ast/nodes.ts:342](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L342)
+Defined in: [src/ast/nodes.ts:355](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L355)
 
 `cf`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:342](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:345](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L345)
+Defined in: [src/ast/nodes.ts:358](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L358)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:345](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"critical-failure"`
 
-Defined in: [src/ast/nodes.ts:344](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L344)
+Defined in: [src/ast/nodes.ts:357](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L357)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/ast/nodes.ts:344](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:343](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L343)
+Defined in: [src/ast/nodes.ts:356](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L356)

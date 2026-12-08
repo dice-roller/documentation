@@ -2,7 +2,7 @@
 
 # Interface: ComparisonResult
 
-Defined in: [src/results/types.ts:118](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L118)
+Defined in: [src/results/types.ts:135](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L135)
 
 A numeric comparison and its evaluated operands.
 
@@ -12,7 +12,7 @@ A numeric comparison and its evaluated operands.
 
 > `readonly` **left**: [`ExpressionResult`](../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:122](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L122)
+Defined in: [src/results/types.ts:139](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L139)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:122](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **node**: [`ComparisonNode`](ComparisonNode.md)
 
-Defined in: [src/results/types.ts:120](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L120)
+Defined in: [src/results/types.ts:137](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L137)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:120](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **right**: [`ExpressionResult`](../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:123](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L123)
+Defined in: [src/results/types.ts:140](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L140)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [src/results/types.ts:123](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"comparison"`
 
-Defined in: [src/results/types.ts:119](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L119)
+Defined in: [src/results/types.ts:136](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L136)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: [src/results/types.ts:119](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:121](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L121)
+Defined in: [src/results/types.ts:138](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L138)

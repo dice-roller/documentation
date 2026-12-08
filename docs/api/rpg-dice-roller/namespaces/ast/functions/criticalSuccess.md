@@ -4,7 +4,7 @@
 
 > **criticalSuccess**(`comparePoint?`): [`CriticalSuccessNode`](../interfaces/CriticalSuccessNode.md)
 
-Defined in: [src/ast/builders.ts:438](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L438)
+Defined in: [src/ast/builders.ts:443](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L443)
 
 Flag critical successes using the supplied compare point or the handler default.
 

@@ -2,7 +2,7 @@
 
 # Interface: ParenResult
 
-Defined in: [src/results/types.ts:135](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L135)
+Defined in: [src/results/types.ts:152](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L152)
 
 A parenthesised expression and its evaluated inner result.
 
@@ -12,7 +12,7 @@ A parenthesised expression and its evaluated inner result.
 
 > `readonly` **inner**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:139](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L139)
+Defined in: [src/results/types.ts:156](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L156)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:139](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **node**: [`ParenNode`](../../ast/interfaces/ParenNode.md)
 
-Defined in: [src/results/types.ts:137](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L137)
+Defined in: [src/results/types.ts:154](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L154)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:137](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"paren"`
 
-Defined in: [src/results/types.ts:136](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L136)
+Defined in: [src/results/types.ts:153](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L153)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/results/types.ts:136](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:138](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L138)
+Defined in: [src/results/types.ts:155](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L155)

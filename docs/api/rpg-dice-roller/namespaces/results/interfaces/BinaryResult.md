@@ -2,7 +2,7 @@
 
 # Interface: BinaryResult
 
-Defined in: [src/results/types.ts:109](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L109)
+Defined in: [src/results/types.ts:126](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L126)
 
 A binary operation and its evaluated operands.
 
@@ -12,7 +12,7 @@ A binary operation and its evaluated operands.
 
 > `readonly` **left**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:113](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L113)
+Defined in: [src/results/types.ts:130](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L130)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/results/types.ts:113](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **node**: [`BinaryNode`](../../ast/interfaces/BinaryNode.md)
 
-Defined in: [src/results/types.ts:111](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L111)
+Defined in: [src/results/types.ts:128](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L128)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/results/types.ts:111](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **right**: [`ExpressionResult`](../../../../type-aliases/ExpressionResult.md)
 
-Defined in: [src/results/types.ts:114](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L114)
+Defined in: [src/results/types.ts:131](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L131)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [src/results/types.ts:114](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **type**: `"binary"`
 
-Defined in: [src/results/types.ts:110](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L110)
+Defined in: [src/results/types.ts:127](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L127)
 
 ***
 
@@ -44,4 +44,4 @@ Defined in: [src/results/types.ts:110](https://github.com/dice-roller/rpg-dice-r
 
 > `readonly` **value**: `number`
 
-Defined in: [src/results/types.ts:112](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L112)
+Defined in: [src/results/types.ts:129](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/types.ts#L129)

@@ -2,7 +2,7 @@
 
 # Interface: ReRollNode
 
-Defined in: [src/ast/nodes.ts:313](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L313)
+Defined in: [src/ast/nodes.ts:326](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L326)
 
 `r`, `ro` and numeric re-roll limits.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:313](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **amount?**: `number`
 
-Defined in: [src/ast/nodes.ts:321](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L321)
+Defined in: [src/ast/nodes.ts:334](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L334)
 
 Number of replacement dice generated for each matching roll; omitted amounts use 1.
 
@@ -22,7 +22,7 @@ Number of replacement dice generated for each matching roll; omitted amounts use
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:317](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L317)
+Defined in: [src/ast/nodes.ts:330](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L330)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [src/ast/nodes.ts:317](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **limit?**: `number`
 
-Defined in: [src/ast/nodes.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L319)
+Defined in: [src/ast/nodes.ts:332](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L332)
 
 Maximum additional re-rolls per die; omitted limits use the context cap.
 
@@ -40,7 +40,7 @@ Maximum additional re-rolls per die; omitted limits use the context cap.
 
 > `readonly` **name**: `"re-roll"`
 
-Defined in: [src/ast/nodes.ts:315](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L315)
+Defined in: [src/ast/nodes.ts:328](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L328)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/ast/nodes.ts:315](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **once**: `boolean`
 
-Defined in: [src/ast/nodes.ts:316](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L316)
+Defined in: [src/ast/nodes.ts:329](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L329)
 
 ***
 
@@ -56,4 +56,4 @@ Defined in: [src/ast/nodes.ts:316](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:314](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L314)
+Defined in: [src/ast/nodes.ts:327](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L327)

@@ -2,7 +2,7 @@
 
 # Interface: ComputedKeepNode
 
-Defined in: [src/ast/nodes.ts:305](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L305)
+Defined in: [src/ast/nodes.ts:318](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L318)
 
 A keep quantity preserved as an unevaluated parenthesised expression.
 
@@ -12,7 +12,7 @@ A keep quantity preserved as an unevaluated parenthesised expression.
 
 > `readonly` **end**: [`PoolEnd`](../type-aliases/PoolEnd.md)
 
-Defined in: [src/ast/nodes.ts:308](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L308)
+Defined in: [src/ast/nodes.ts:321](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L321)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:308](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"keep"`
 
-Defined in: [src/ast/nodes.ts:307](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L307)
+Defined in: [src/ast/nodes.ts:320](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L320)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/ast/nodes.ts:307](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **qty**: [`ExpressionNode`](../../../../type-aliases/ExpressionNode.md)
 
-Defined in: [src/ast/nodes.ts:309](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L309)
+Defined in: [src/ast/nodes.ts:322](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L322)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/ast/nodes.ts:309](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:306](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L306)
+Defined in: [src/ast/nodes.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L319)

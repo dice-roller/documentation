@@ -4,7 +4,7 @@
 
 > **criticalFailure**(`comparePoint?`): [`CriticalFailureNode`](../interfaces/CriticalFailureNode.md)
 
-Defined in: [src/ast/builders.ts:445](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L445)
+Defined in: [src/ast/builders.ts:450](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L450)
 
 Flag critical failures using the supplied compare point or the handler default.
 

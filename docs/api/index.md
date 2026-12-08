@@ -63,7 +63,7 @@ The technical API is for people wanting to delve a bit deeper into the parts tha
 | ------ | ------ |
 | [AsyncRollOptions](type-aliases/AsyncRollOptions.md) | - |
 | [CompareOperator](type-aliases/CompareOperator.md) | An operator accepted by a compare point. |
-| [ConciseDieResult](type-aliases/ConciseDieResult.md) | A finished die result. A number sets all three values and includes the die in the total. |
+| [ConciseDieResult](type-aliases/ConciseDieResult.md) | A finished die result. A number sets all three values and includes the die in the total. Supply any recorded matching memberships alongside the other finished scoring fields. |
 | [DieLike](type-aliases/DieLike.md) | A range or faces definition with optional behaviour overrides. |
 | [DrawDieAsyncOptions](type-aliases/DrawDieAsyncOptions.md) | - |
 | [DrawDieCallback](type-aliases/DrawDieCallback.md) | Supplies a face value for a requested die. |
