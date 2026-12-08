@@ -730,6 +730,11 @@
             "collapsible": true,
             "children": [
               {
+                "text": "findMatchingSets",
+                "link": "/api/rpg-dice-roller/namespaces/modifiers/functions/findMatchingSets.md",
+                "collapsible": true
+              },
+              {
                 "text": "matchesComparePoint",
                 "link": "/api/rpg-dice-roller/namespaces/modifiers/functions/matchesComparePoint.md",
                 "collapsible": true

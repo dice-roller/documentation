@@ -51,4 +51,5 @@ Modifier definitions, handlers, and registries for extending roll behavior.
 
 | Function | Description |
 | ------ | ------ |
+| [findMatchingSets](functions/findMatchingSets.md) | Finds complete, non-overlapping sets of scored items with the same current `value`. Only items with `useInTotal` set to `true` are eligible, regardless of their flags. Items must meet the compare point when supplied and have strictly equal numeric values within each set. Positive and negative zero are equivalent, and `NaN` cannot form a set. The input array and its items are left intact. |
 | [matchesComparePoint](functions/matchesComparePoint.md) | Whether the value matches the compare point, e.g. `matchesComparePoint({ operator: ">=", value: 8 }, 9)`. |
