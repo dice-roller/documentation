@@ -30,8 +30,9 @@ roller '2d10' '7d%' '5dF'
 
 In Bash, put each notation argument in single quotes to pass spaces and shell characters such as `!` and `>` through to the CLI.
 
-```bash
-roller '4d6 # roll description'
+```javascript
+roller '4d6 // attack roll'
+roller '2d6 "fire damage" + 1d4 "cold damage"'
 roller '4d6d1!>=3'
 ```
 
