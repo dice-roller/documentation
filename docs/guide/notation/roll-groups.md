@@ -252,13 +252,15 @@ If the d2 rolls `2`, Drop excludes the two sub-rolls with the lowest totals. The
 
 ### Target success / Dice pool
 
-**Notation:** `{cp}` / `{cp}:{amount}`
+**Notation:** `{cp}[:amount][#size]`
 
 **Order:** :modifier-order target:
 
 Count sub-rolls whose totals meet a condition, rather than adding their totals together.
 
 Add a [compare point](modifiers.md#compare-point) after the group. Each matching sub-roll contributes `1` success; other sub-rolls contribute `0`.
+
+To score only complete sets of equal sub-roll totals, use a [matching target](#matching-targets).
 
 Unlike [Keep](#keep) and [Drop](#drop), Target Success always checks complete sub-roll totals, even when the group contains only one sub-roll.
 
@@ -297,7 +299,7 @@ Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) do not contribute to the su
 
 ### Target failure / Dice pool
 
-**Notation:** `f{cp}` / `f{cp}:{amount}`
+**Notation:** `f{cp}[:amount][#size]`
 
 **Order:** :modifier-order target:
 
@@ -316,6 +318,8 @@ Each sub-roll contributes:
 * `0` if its total matches neither condition.
 
 If a total matches both conditions, the last matching condition wins. The final count can be negative.
+
+To subtract points only for complete sets of equal sub-roll totals, use a [matching target](#matching-targets).
 
 #### Single sub-roll
 
@@ -375,6 +379,19 @@ The last matching condition in written order wins; scores from overlapping condi
 Write all target conditions together, without other modifiers between them. Sub-rolls excluded by Keep or Drop still do not contribute to the total.
 
 ::: roller {2d6, 2d6, 2d6}>=8>=10:2f<=3:3 :::
+
+### Matching targets <Badge text="New in v6" vertical="middle"/>
+
+Use `#size` on a group success or failure condition, with an optional `:amount` before it. Matching compares the current totals of the group's immediate sub-rolls. A group with one sub-roll has only one candidate, even when that sub-roll contains several dice. Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) cannot form sets.
+
+```javascript
+{2d6,d12,d10}>=6=10:2#2  // Sub-roll totals of 10, 10 and 7 score 5
+{2d6,d10,d6}>=6f=2:2#2   // Sub-roll totals of 2, 7 and 2 score -3
+```
+
+In the first example, the two sub-rolls totalling `10` contribute two successes each and the `7` contributes one. In the second, the two sub-rolls totalling `2` subtract two points each and the `7` contributes one success.
+
+The [dice-level matching rules](modifiers.md#matching-successes) also apply here. Later conditions claim complete sets first, and any unclaimed sub-roll can still score under an earlier condition.
 
 ### Sort
 

@@ -110,6 +110,7 @@ Each item in `pool.rolls` is a `DieResult`, with the following properties:
 | `calculationValue` | The numeric contribution used when calculating the pool total. |
 | `useInTotal` | Whether the contribution is included in the pool total. |
 | `flags` | Semantic markers describing modifier effects on the result. |
+| `matchingSets` | Optional [memberships in matching sets](#matching-set-memberships). |
 
 These values are normally the same for a die without modifiers, apart from `useInTotal` (which is `true`) and `flags` (which is an empty array).
 
@@ -190,6 +191,19 @@ if (roll.result.type === 'group') {
 Group modifiers may score or exclude an entire member, without changing its nested dice results. As with a pool, the group's `value` is the sum of the included members' `calculationValue` values.
 
 Some group modifiers operate on the dice within a member instead (see [Roll groups](../notation/roll-groups.md)). When examining nested dice, remember that an enclosing member can be excluded even when the individual dice have `useInTotal` set to `true`.
+
+### Matching set memberships
+
+[Matching targets](../notation/modifiers.md#matching-successes) record each set membership in `matchingSets` on the die or group member that matched. The property is omitted when the item has no memberships. Memberships stay with their items through sorting and are listed in evaluation order.
+
+| Property | Description |
+| --- | --- |
+| `modifierIndex` | Zero-based index of the modifier in the owning AST node's deduplicated modifier list. |
+| `setIndex` | Zero-based identifier within that modifier's application, unique across its rules. |
+| `ruleIndex` | Zero-based index of the target rule that formed the set. Optional for modifiers without rules. |
+| `value` | The value the items shared when the set formed. |
+
+Use the owning pool or group, `modifierIndex` and `setIndex` together to identify a set. For a matching target on a roll group, the memberships are on the immediate group members. Use `calculationValue` and `useInTotal` to read the final contribution and inclusion state.
 
 ### Calculated dice quantities, sides and modifiers
 
