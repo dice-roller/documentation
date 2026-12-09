@@ -90,6 +90,7 @@ See [Dice notation](notation/dice.md) and [Custom dice](customisation/dice.md).
 ### New modifier capabilities
 
 * **Weighted targets:** count some successes or failures more heavily than others. For example, `4d10>=8>=10:2f=1:2` counts a roll of 10 as two successes and a roll of 1 as two failures.
+* **[Matching targets](notation/modifiers.md#matching-successes)** use `#size` to score complete sets of identical results. In Hunter: The Reckoning (5th Edition), `4d10>=6=10:2#2` counts `6` or higher as one success and scores each complete pair of `10`s as four successes. Matching conditions work with successes and failures on [roll groups](notation/roll-groups.md#matching-targets) too.
 * **Repeating modifier limits:** limit explosions, re-rolls or unique retries, for example `d6!3`.
 * **Multiple dice per trigger:** generate several dice on an explosion or re-roll, for example `d6!2:3` or `d6ro:3`.
 * **Matching-batch explosions:** use `2d6!m` to roll another batch whenever all the dice in a batch match.
