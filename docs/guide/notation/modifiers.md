@@ -731,6 +731,26 @@ Results matching no condition contribute `0`. The same rules apply when combinin
 
 ::: roller 6d10>=8=10:2 :::
 
+### Matching successes <Badge text="New in v6" vertical="middle"/>
+
+Add `#size` after a compare point or after its `:amount` to score only complete sets of identical results. The size must be a safe integer of at least `2`. Each die in a complete set contributes the amount for that condition, which defaults to `1`.
+
+For Hunter: The Reckoning (5th Edition), `4d10>=6=10:2#2` counts each die of `6` or higher as one success and gives each `10` in a complete pair two successes. A pair contributes four successes in total. An unpaired `10` still counts as one success through `>=6`.
+
+```javascript
+4d10>=6=10:2#2: [2, 7*, 10**, 10**] = 5
+```
+
+::: roller 4d10>=6=10:2#2 :::
+
+The compare point filters which values can form sets. For example, `6d6>=4#3` counts three successes for each complete triple of `4`s, `5`s or `6`s. Each set contains a single value, and any remaining dice score zero in this example.
+
+Success and failure conditions claim results from last to first in written order. A result can be claimed once. Within a matching condition, sets are formed in the order results appear when Target runs. Results left over from an incomplete set are still available to earlier conditions.
+
+Matching uses each die's current value when Target runs. Dice excluded by [Keep](#keep) or [Drop](#drop) cannot form matching sets. Ordinary conditions can still score and mark excluded dice, and those contributions are omitted from the total.
+
+### Writing target conditions
+
 ::: tip Keep target conditions together
 Write all success and failure conditions together, without other modifiers between them:
 
@@ -773,24 +793,6 @@ Place the target condition first to avoid this ambiguity:
 
 This changes how the notation is interpreted, not the execution order. Explode still runs before Target Success.
 :::
-
-### Matching successes <Badge text="New in v6" vertical="middle"/>
-
-Add `#size` after a compare point or after its `:amount` to score only complete sets of identical results. The size must be a safe integer of at least `2`. Each die in a complete set contributes the amount for that condition, which defaults to `1`.
-
-For Hunter: The Reckoning (5th Edition), `4d10>=6=10:2#2` counts each die of `6` or higher as one success and gives each `10` in a complete pair two successes. A pair contributes four successes in total. An unpaired `10` still counts as one success through `>=6`.
-
-```javascript
-4d10>=6=10:2#2: [2, 7*, 10**, 10**] = 5
-```
-
-::: roller 4d10>=6=10:2#2 :::
-
-The compare point filters which values can form sets. For example, `6d6>=4#3` counts three successes for each complete triple of `4`s, `5`s or `6`s. Each set contains a single value, and any remaining dice score zero in this example.
-
-Success and failure conditions claim results from last to first in written order. A result can be claimed once. Within a matching condition, sets are formed in the order results appear when Target runs. Results left over from an incomplete set are still available to earlier conditions.
-
-Matching uses each die's current value when Target runs. Dice excluded by [Keep](#keep) or [Drop](#drop) cannot form matching sets. Ordinary conditions can still score and mark excluded dice, and those contributions are omitted from the total.
 
 ## Target failure / Dice pool
 
