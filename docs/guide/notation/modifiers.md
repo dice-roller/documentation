@@ -855,7 +855,7 @@ The two `1`s subtract two points each, and the `5` and `4` contribute one succes
 
 ## Critical success
 
-**Notation:** `cs` / `cs{cp}`
+**Notation:** `cs[{cp}][#size]`
 
 **Order:** :modifier-order critical-success:
 
@@ -882,9 +882,29 @@ Critical Success does not change result values or how they contribute to the tot
 
 ::: roller 5d20cs>=16 :::
 
+### Matching critical successes <Badge text="New in v6" vertical="middle"/>
+
+Add `#size` after `cs` or its compare point to flag only dice in complete matching sets. The size must be a safe integer of at least `2`. With no compare point, the die's highest possible value still applies.
+
+```javascript
+4d10cs#2: [10cs, 7, 10cs, 10] = 37
+```
+
+The first two `10`s form a pair. The last `10` is left over. An explicit compare point can allow more than one face value to form sets, as in `6d10cs>=8#3` for triples of `8`s, `9`s or `10`s. Each triple consists of a single face value.
+
+Both critical modifiers form sets from the dice's current values in result order. Only dice still included in the total are eligible, so [Keep](#keep) and [Drop](#drop) can leave too few dice to complete a set. Each modifier forms its own sets. A die can belong to a Target set and a critical set at the same time.
+
+When writing Target directly alongside a matching critical modifier, put Target first. In this example, the first two `10`s each score two successes and receive a critical flag. The last `10` scores one success.
+
+```javascript
+6d10>=6=10:2#2cs=10#2: [10**cs, 7*, 10**cs, 3, 10*, 2] = 6
+```
+
+::: roller 6d10>=6=10:2#2cs=10#2 :::
+
 ## Critical failure
 
-**Notation:** `cf` / `cf{cp}`
+**Notation:** `cf[{cp}][#size]`
 
 **Order:** :modifier-order critical-failure:
 
@@ -910,6 +930,18 @@ Critical Failure does not change result values or how they contribute to the tot
 :::
 
 ::: roller 5d20cf<=6 :::
+
+### Matching critical failures <Badge text="New in v6" vertical="middle"/>
+
+Add `#size` after `cf` or its compare point to flag only dice in complete sets, following the same [matching rules](#matching-critical-successes) as Critical Success. With no compare point, the die's lowest possible value still applies.
+
+```javascript
+4d10cf#2: [1cf, 7, 1cf, 1] = 10
+```
+
+Use an explicit compare point to allow other faces. For example, `6d10cf<=2#3` flags each complete triple of `1`s or `2`s as critical failures.
+
+::: roller 6d{1,7,10}cs#2cf#2 :::
 
 ## Sort
 
