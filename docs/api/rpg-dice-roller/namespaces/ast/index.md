@@ -17,8 +17,8 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [ComputedDropNode](interfaces/ComputedDropNode.md) | A drop quantity preserved as an unevaluated parenthesised expression. |
 | [ComputedKeepNode](interfaces/ComputedKeepNode.md) | A keep quantity preserved as an unevaluated parenthesised expression. |
 | [ConditionalNode](interfaces/ConditionalNode.md) | A conditional expression; `null` preserves the omitted true-branch shorthand. |
-| [CriticalFailureNode](interfaces/CriticalFailureNode.md) | `cf`. |
-| [CriticalSuccessNode](interfaces/CriticalSuccessNode.md) | `cs`. |
+| [CriticalFailureNode](interfaces/CriticalFailureNode.md) | `cf[comparePoint][#size]`, defaulting to the resolved die's minimum. Write an adjacent Target first, as in `6d10>=6cf=1#2`. |
+| [CriticalSuccessNode](interfaces/CriticalSuccessNode.md) | `cs[comparePoint][#size]`, defaulting to the resolved die's maximum. Write an adjacent Target first, as in `6d10>=6=10:2#2cs=10#2`. |
 | [DescriptionNode](interfaces/DescriptionNode.md) | A roll description. |
 | [DieNode](interfaces/DieNode.md) | The die of a pool: a reference to a die factory in the `DieRegistry`, and its arguments. |
 | [DropNode](interfaces/DropNode.md) | `d`, `dh`, `dl`. |
@@ -78,8 +78,8 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [comparison](functions/comparison.md) | A numeric comparison, e.g. `comparison(">=", pool(2, 6), 8)`. |
 | [conditional](functions/conditional.md) | A conditional expression, using `null` for the shorthand's omitted true branch. |
 | [conditionReference](functions/conditionReference.md) | A convenience builder for the system binding `condition`. |
-| [criticalFailure](functions/criticalFailure.md) | Flag critical failures using the supplied compare point or the handler default. |
-| [criticalSuccess](functions/criticalSuccess.md) | Flag critical successes using the supplied compare point or the handler default. |
+| [criticalFailure](functions/criticalFailure.md) | Builds a critical failure modifier with a compare point that defaults to the die's minimum. An optional `matchSize` restricts the flag to complete sets of included dice with equal values. |
+| [criticalSuccess](functions/criticalSuccess.md) | Builds a critical success modifier with a compare point that defaults to the die's maximum. An optional `matchSize` restricts the flag to complete sets of included dice with equal values. |
 | [die](functions/die.md) | A reference to a die factory, e.g. `die("percentile")` for `d%`, or `die("range", -2, 3)`. Register custom names in the die registry used by the evaluator before rolling. Registration is not checked here; valid literal `range` and `face` dice use brace notation, while custom names and unsupported arguments have display-only notation. |
 | [drop](functions/drop.md) | Drop `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1. |
 | [explode](functions/explode.md) | Explode matching rolls. An optional positive safe-integer `limit` bounds generations per initial die and is capped by the roll context's `maxIterations`; `amount` is the positive safe-integer number of child dice generated per match and defaults to 1. |

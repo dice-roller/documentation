@@ -4,7 +4,7 @@
 
 > **withCalculationValue**\<`T`\>(`item`, `calculationValue`): `T`
 
-Defined in: [src/results/die-result.ts:62](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/die-result.ts#L62)
+Defined in: [src/results/die-result.ts:87](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/results/die-result.ts#L87)
 
 Returns a copy with a new `calculationValue`, keeping `value`.
 

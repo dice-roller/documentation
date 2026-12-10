@@ -2,7 +2,7 @@
 
 # Interface: MaxNode
 
-Defined in: [src/ast/nodes.ts:369](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L369)
+Defined in: [src/ast/nodes.ts:379](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L379)
 
 `max5`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:369](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"max"`
 
-Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L371)
+Defined in: [src/ast/nodes.ts:381](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L381)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L370)
+Defined in: [src/ast/nodes.ts:380](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L380)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **value**: `number`
 
-Defined in: [src/ast/nodes.ts:372](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L372)
+Defined in: [src/ast/nodes.ts:382](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L382)

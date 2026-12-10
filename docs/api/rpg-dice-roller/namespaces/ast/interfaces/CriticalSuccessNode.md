@@ -2,9 +2,10 @@
 
 # Interface: CriticalSuccessNode
 
-Defined in: [src/ast/nodes.ts:348](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L348)
+Defined in: [src/ast/nodes.ts:351](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L351)
 
-`cs`.
+`cs[comparePoint][#size]`, defaulting to the resolved die's maximum.
+Write an adjacent Target first, as in `6d10>=6=10:2#2cs=10#2`.
 
 ## Properties
 
@@ -12,7 +13,17 @@ Defined in: [src/ast/nodes.ts:348](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:351](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L351)
+Defined in: [src/ast/nodes.ts:354](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L354)
+
+***
+
+### matchSize?
+
+> `readonly` `optional` **matchSize?**: `number`
+
+Defined in: [src/ast/nodes.ts:356](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L356)
+
+A safe integer of at least 2. Only complete sets of included, equal-valued dice qualify.
 
 ***
 
@@ -20,7 +31,7 @@ Defined in: [src/ast/nodes.ts:351](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"critical-success"`
 
-Defined in: [src/ast/nodes.ts:350](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L350)
+Defined in: [src/ast/nodes.ts:353](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L353)
 
 ***
 
@@ -28,4 +39,4 @@ Defined in: [src/ast/nodes.ts:350](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:349](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L349)
+Defined in: [src/ast/nodes.ts:352](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L352)

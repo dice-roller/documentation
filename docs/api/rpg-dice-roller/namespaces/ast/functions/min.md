@@ -4,7 +4,7 @@
 
 > **min**(`value`): [`MinNode`](../interfaces/MinNode.md)
 
-Defined in: [src/ast/builders.ts:467](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L467)
+Defined in: [src/ast/builders.ts:475](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L475)
 
 Raise die values to at least `value` with the built-in handler.
 

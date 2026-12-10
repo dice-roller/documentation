@@ -4,7 +4,7 @@
 
 > **findMatchingSets**(`items`, `size`, `comparePoint?`): `number`[][]
 
-Defined in: [src/modifiers/matching-sets.ts:31](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/matching-sets.ts#L31)
+Defined in: [src/modifiers/matching-sets.ts:30](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/matching-sets.ts#L30)
 
 Finds complete, non-overlapping sets of scored items with the same current `value`.
 Only items with `useInTotal` set to `true` are eligible, regardless of their flags.
