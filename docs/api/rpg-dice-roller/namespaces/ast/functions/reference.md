@@ -4,7 +4,7 @@
 
 > **reference**(`namespace`, ...`path`): [`ReferenceNode`](../interfaces/ReferenceNode.md)
 
-Defined in: [src/ast/builders.ts:232](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L232)
+Defined in: [src/ast/builders.ts:233](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L233)
 
 A caller-data or system reference, e.g. `reference("data", "character", "level")`.
 

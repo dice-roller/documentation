@@ -4,7 +4,7 @@
 
 > **compare**(`operator`, `value`): [`ComparePoint`](../interfaces/ComparePoint.md)
 
-Defined in: [src/ast/builders.ts:259](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L259)
+Defined in: [src/ast/builders.ts:260](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L260)
 
 A compare point, e.g. `compare(">=", 8)`.
 

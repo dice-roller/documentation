@@ -4,7 +4,7 @@
 
 > **nodeToNotation**(`node`): `string`
 
-Defined in: [src/ast/notation.ts:35](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/notation.ts#L35)
+Defined in: [src/ast/notation.ts:36](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/notation.ts#L36)
 
 Converts an expression to canonical notation, e.g. a pool to `4d6kh3`.
 

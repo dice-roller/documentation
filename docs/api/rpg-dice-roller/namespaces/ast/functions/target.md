@@ -6,11 +6,13 @@
 
 > **target**(`rules`): [`TargetNode`](../interfaces/TargetNode.md)
 
-Defined in: [src/ast/builders.ts:316](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L316)
+Defined in: [src/ast/builders.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L319)
 
 Builds a target block beginning with a success rule. Later rules claim items first.
 Amounts are 1–10 per claimed item and default to 1. For example, a rule with
 `amount: 2, matchSize: 2` scores two per item in a complete pair of included items.
+In `5d10>=6=10:2#=10:3#3`, the last rule claims complete triples first.
+If all five dice roll 10, the two remaining dice form one set under the bare `#` rule.
 
 ### Parameters
 
@@ -26,7 +28,7 @@ readonly [`TargetRule`](../interfaces/TargetRule.md)[]
 
 > **target**(`success`, `failure?`): [`TargetNode`](../interfaces/TargetNode.md)
 
-Defined in: [src/ast/builders.ts:318](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L318)
+Defined in: [src/ast/builders.ts:321](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L321)
 
 Count successes and optional failures using unweighted compare points.
 

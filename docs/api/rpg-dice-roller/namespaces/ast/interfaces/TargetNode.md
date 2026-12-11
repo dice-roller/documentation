@@ -2,7 +2,7 @@
 
 # Interface: TargetNode
 
-Defined in: [src/ast/nodes.ts:287](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L287)
+Defined in: [src/ast/nodes.ts:294](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L294)
 
 Counts successes and failures. Later rules claim available items before earlier rules.
 
@@ -15,7 +15,7 @@ Any unpaired 10 still scores one success under `>=6`.
 
 > `readonly` **name**: `"target"`
 
-Defined in: [src/ast/nodes.ts:289](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L289)
+Defined in: [src/ast/nodes.ts:296](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L296)
 
 ***
 
@@ -23,7 +23,7 @@ Defined in: [src/ast/nodes.ts:289](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **rules**: readonly [`TargetRule`](TargetRule.md)[]
 
-Defined in: [src/ast/nodes.ts:290](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L290)
+Defined in: [src/ast/nodes.ts:297](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L297)
 
 ***
 
@@ -31,4 +31,4 @@ Defined in: [src/ast/nodes.ts:290](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:288](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L288)
+Defined in: [src/ast/nodes.ts:295](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L295)

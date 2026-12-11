@@ -4,7 +4,7 @@
 
 > **conditionReference**(): [`ReferenceNode`](../interfaces/ReferenceNode.md)
 
-Defined in: [src/ast/builders.ts:227](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L227)
+Defined in: [src/ast/builders.ts:228](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L228)
 
 A convenience builder for the system binding `condition`.
 

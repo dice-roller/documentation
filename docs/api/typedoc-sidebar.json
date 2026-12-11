@@ -197,6 +197,11 @@
                 "collapsible": true
               },
               {
+                "text": "MatchSize",
+                "link": "/api/rpg-dice-roller/namespaces/ast/type-aliases/MatchSize.md",
+                "collapsible": true
+              },
+              {
                 "text": "MathFunctionName",
                 "link": "/api/rpg-dice-roller/namespaces/ast/type-aliases/MathFunctionName.md",
                 "collapsible": true

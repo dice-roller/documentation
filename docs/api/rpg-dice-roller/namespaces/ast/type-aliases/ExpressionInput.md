@@ -4,6 +4,6 @@
 
 > **ExpressionInput** = `number` \| [`ExpressionNode`](../../../../type-aliases/ExpressionNode.md)
 
-Defined in: [src/ast/builders.ts:93](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L93)
+Defined in: [src/ast/builders.ts:94](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L94)
 
 A number or an expression node.

@@ -4,10 +4,11 @@
 
 > `const` **criticalSuccessHandler**: [`ModifierHandler`](../interfaces/ModifierHandler.md)\<[`CriticalSuccessNode`](../../ast/interfaces/CriticalSuccessNode.md)\>
 
-Defined in: [src/modifiers/handlers/critical-success.ts:12](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/critical-success.ts#L12)
+Defined in: [src/modifiers/handlers/critical-success.ts:13](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/critical-success.ts#L13)
 
-`cs`, `cs>18`, `cs#2`: flags rolls that meet the compare point (the die's max by default)
-as `critical-success`. With `#size`, only complete sets of included dice with equal current
-values qualify. Set memberships are recorded when the source modifier index is available.
+Flags rolls that meet the compare point (the die's max by default) as `critical-success`.
+`cs#2` matches complete pairs, while `cs#` matches all occurrences of a repeated
+value. Only included dice qualify for sets, based on their current values.
+Set memberships are recorded when the source modifier index is available.
 
 Flags and memberships are presentational and leave values and totals intact.

@@ -17,8 +17,8 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [ComputedDropNode](interfaces/ComputedDropNode.md) | A drop quantity preserved as an unevaluated parenthesised expression. |
 | [ComputedKeepNode](interfaces/ComputedKeepNode.md) | A keep quantity preserved as an unevaluated parenthesised expression. |
 | [ConditionalNode](interfaces/ConditionalNode.md) | A conditional expression; `null` preserves the omitted true-branch shorthand. |
-| [CriticalFailureNode](interfaces/CriticalFailureNode.md) | `cf[comparePoint][#size]`, defaulting to the resolved die's minimum. Write an adjacent Target first, as in `6d10>=6cf=1#2`. |
-| [CriticalSuccessNode](interfaces/CriticalSuccessNode.md) | `cs[comparePoint][#size]`, defaulting to the resolved die's maximum. Write an adjacent Target first, as in `6d10>=6=10:2#2cs=10#2`. |
+| [CriticalFailureNode](interfaces/CriticalFailureNode.md) | `cf[comparePoint][#size]` or `cf[comparePoint]#`, defaulting to the resolved die's minimum. |
+| [CriticalSuccessNode](interfaces/CriticalSuccessNode.md) | `cs[comparePoint][#size]` or `cs[comparePoint]#`, defaulting to the resolved die's maximum. |
 | [DescriptionNode](interfaces/DescriptionNode.md) | A roll description. |
 | [DieNode](interfaces/DieNode.md) | The die of a pool: a reference to a die factory in the `DieRegistry`, and its arguments. |
 | [DropNode](interfaces/DropNode.md) | `d`, `dh`, `dl`. |
@@ -52,6 +52,7 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [DieInput](type-aliases/DieInput.md) | The die of a pool: a number of sides or an expression (a `standard` die, e.g. `6` or `paren(binary("+", 2, 3))`), or a `DieNode` from `die()`. |
 | [ExpressionInput](type-aliases/ExpressionInput.md) | A number or an expression node. |
 | [ExpressionNodeType](type-aliases/ExpressionNodeType.md) | The `type` of every expression node. |
+| [MatchSize](type-aliases/MatchSize.md) | A safe integer of at least 2 creates complete sets of that size (`#2`, `#3`, etc.). `"any"` (bare `#`) groups all eligible occurrences of each value into one set when at least two occur. Omitting the size applies the modifier to individual items. |
 | [MathFunctionName](type-aliases/MathFunctionName.md) | A supported maths function name. |
 | [ModifierName](type-aliases/ModifierName.md) | The `name` of every modifier node. |
 | [ModifierNode](type-aliases/ModifierNode.md) | A modifier selected by `name`; an omitted compare point uses the registered handler's default. |
@@ -78,8 +79,8 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [comparison](functions/comparison.md) | A numeric comparison, e.g. `comparison(">=", pool(2, 6), 8)`. |
 | [conditional](functions/conditional.md) | A conditional expression, using `null` for the shorthand's omitted true branch. |
 | [conditionReference](functions/conditionReference.md) | A convenience builder for the system binding `condition`. |
-| [criticalFailure](functions/criticalFailure.md) | Builds a critical failure modifier with a compare point that defaults to the die's minimum. An optional `matchSize` restricts the flag to complete sets of included dice with equal values. |
-| [criticalSuccess](functions/criticalSuccess.md) | Builds a critical success modifier with a compare point that defaults to the die's maximum. An optional `matchSize` restricts the flag to complete sets of included dice with equal values. |
+| [criticalFailure](functions/criticalFailure.md) | Builds a critical failure modifier with a compare point that defaults to the die's minimum. An optional `matchSize` restricts the flag to equal-valued included dice in complete sets, with `"any"` (bare `#`) grouping all occurrences when at least two match. |
+| [criticalSuccess](functions/criticalSuccess.md) | Builds a critical success modifier with a compare point that defaults to the die's maximum. An optional `matchSize` restricts the flag to equal-valued included dice in complete sets, with `"any"` (bare `#`) grouping all occurrences when at least two match. |
 | [die](functions/die.md) | A reference to a die factory, e.g. `die("percentile")` for `d%`, or `die("range", -2, 3)`. Register custom names in the die registry used by the evaluator before rolling. Registration is not checked here; valid literal `range` and `face` dice use brace notation, while custom names and unsupported arguments have display-only notation. |
 | [drop](functions/drop.md) | Drop `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1. |
 | [explode](functions/explode.md) | Explode matching rolls. An optional positive safe-integer `limit` bounds generations per initial die and is capped by the roll context's `maxIterations`; `amount` is the positive safe-integer number of child dice generated per match and defaults to 1. |
@@ -98,7 +99,7 @@ Expression tree nodes and notation helpers for inspecting or constructing rolls.
 | [reference](functions/reference.md) | A caller-data or system reference, e.g. `reference("data", "character", "level")`. |
 | [reRoll](functions/reRoll.md) | Re-roll matching dice. `once` is the `ro` alias; numeric `limit: 1` has the same budget but retains `r1` notation. Limits count generations per die and cannot exceed the context cap; `amount` is the positive safe-integer number of replacement dice generated per match and defaults to 1. |
 | [sort](functions/sort.md) | Sort ascending (`a`, the default) or descending (`d`). |
-| [target](functions/target.md) | Builds a target block beginning with a success rule. Later rules claim items first. Amounts are 1–10 per claimed item and default to 1. For example, a rule with `amount: 2, matchSize: 2` scores two per item in a complete pair of included items. |
+| [target](functions/target.md) | Builds a target block beginning with a success rule. Later rules claim items first. Amounts are 1–10 per claimed item and default to 1. For example, a rule with `amount: 2, matchSize: 2` scores two per item in a complete pair of included items. In `5d10>=6=10:2#=10:3#3`, the last rule claims complete triples first. If all five dice roll 10, the two remaining dice form one set under the bare `#` rule. |
 | [unique](functions/unique.md) | Re-roll duplicate dice. `once` is the `uo` alias; numeric `limit: 1` has the same budget but retains `u1` notation. Limits count additional rolls per die and cannot exceed the context cap. |
 
 ## References

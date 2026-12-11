@@ -2,10 +2,9 @@
 
 # Interface: CriticalFailureNode
 
-Defined in: [src/ast/nodes.ts:363](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L363)
+Defined in: [src/ast/nodes.ts:368](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L368)
 
-`cf[comparePoint][#size]`, defaulting to the resolved die's minimum.
-Write an adjacent Target first, as in `6d10>=6cf=1#2`.
+`cf[comparePoint][#size]` or `cf[comparePoint]#`, defaulting to the resolved die's minimum.
 
 ## Properties
 
@@ -13,17 +12,17 @@ Write an adjacent Target first, as in `6d10>=6cf=1#2`.
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:366](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L366)
+Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L371)
 
 ***
 
 ### matchSize?
 
-> `readonly` `optional` **matchSize?**: `number`
+> `readonly` `optional` **matchSize?**: [`MatchSize`](../type-aliases/MatchSize.md)
 
-Defined in: [src/ast/nodes.ts:368](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L368)
+Defined in: [src/ast/nodes.ts:373](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L373)
 
-A safe integer of at least 2. Only complete sets of included, equal-valued dice qualify.
+Only complete sets of included, equal-valued dice qualify when supplied.
 
 ***
 
@@ -31,7 +30,7 @@ A safe integer of at least 2. Only complete sets of included, equal-valued dice 
 
 > `readonly` **name**: `"critical-failure"`
 
-Defined in: [src/ast/nodes.ts:365](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L365)
+Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L370)
 
 ***
 
@@ -39,4 +38,4 @@ Defined in: [src/ast/nodes.ts:365](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:364](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L364)
+Defined in: [src/ast/nodes.ts:369](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L369)

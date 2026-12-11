@@ -4,7 +4,7 @@
 
 > **paren**(`expressionInput`): [`ParenNode`](../interfaces/ParenNode.md)
 
-Defined in: [src/ast/builders.ts:198](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L198)
+Defined in: [src/ast/builders.ts:199](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L199)
 
 A parenthesised expression.
 
