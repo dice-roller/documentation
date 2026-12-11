@@ -667,7 +667,7 @@ If the d3 rolls `2`, the modifier drops the two lowest d6 results. The d3 only d
 
 ## Target success / Dice pool
 
-**Notation:** `{cp}[:amount][#size]`
+**Notation:** `{cp}[:amount][#[size]]`
 
 **Order:** :modifier-order target:
 
@@ -745,7 +745,17 @@ For Hunter: The Reckoning (5th Edition), `4d10>=6=10:2#2` counts each die of `6`
 
 The compare point filters which values can form sets. For example, `6d6>=4#3` counts three successes for each complete triple of `4`s, `5`s or `6`s. Each set contains a single value, and any remaining dice score zero in this example.
 
-Success and failure conditions claim results from last to first in written order. A result can be claimed once. Within a matching condition, sets are formed in the order results appear when Target runs. Results left over from an incomplete set are still available to earlier conditions.
+Use bare `#` for variable-sized sets. Each eligible value that occurs at least twice forms one set containing all its available occurrences. For example, `6d6>=4#` groups the two `4`s and the three `5`s separately. The single `6` scores zero.
+
+```javascript
+6d6>=4#: [4*, 5*, 4*, 6, 5*, 5*] = 5
+```
+
+::: roller 6d6>=4# :::
+
+Success and failure conditions claim results from last to first in written order. A result can be claimed once. Within a matching condition, sets are formed in the order results appear when Target runs. Unclaimed results are still available to earlier conditions.
+
+Fixed and variable sizes can appear in the same target block. In `5d10>=6=10:2#=10:3#3`, five `10`s score `13`. The last condition claims a triple worth three successes per die, and the preceding condition claims the remaining pair for two successes per die. Reversing the matching conditions makes the bare `#` condition claim all five dice and score `10`.
 
 Matching uses each die's current value when Target runs. Dice excluded by [Keep](#keep) or [Drop](#drop) cannot form matching sets. Ordinary conditions can still score and mark excluded dice, and those contributions are omitted from the total.
 
@@ -796,7 +806,7 @@ This changes how the notation is interpreted, not the execution order. Explode s
 
 ## Target failure / Dice pool
 
-**Notation:** `f{cp}[:amount][#size]`
+**Notation:** `f{cp}[:amount][#[size]]`
 
 **Order:** :modifier-order target:
 
@@ -845,7 +855,7 @@ The `**` and `__` markers mean two target successes or failures. [Critical Succe
 
 ### Matching failures <Badge text="New in v6" vertical="middle"/>
 
-Add `#size` to a failure condition to subtract points only for results in complete sets. The same [matching and precedence rules](#matching-successes) apply to successes and failures. Each member subtracts one point by default, or the specified `:amount` when it appears before `#size`.
+Add `#size` or bare `#` to a failure condition to subtract points for results in matching sets. The same [matching and precedence rules](#matching-successes) apply to successes and failures. Each member subtracts one point by default, or the specified `:amount` before the matching suffix.
 
 ```javascript
 4d6>=4f=1:2#2: [1__, 5*, 1__, 4*] = -2
@@ -853,9 +863,15 @@ Add `#size` to a failure condition to subtract points only for results in comple
 
 The two `1`s subtract two points each, and the `5` and `4` contribute one success each. With a single `1`, the failure condition would leave it unscored.
 
+```javascript
+5d6>=4f=1:2#: [1__, 5*, 1__, 4*, 1__] = -4
+```
+
+With bare `#`, the three `1`s form one set and subtract two points each.
+
 ## Critical success
 
-**Notation:** `cs[{cp}][#size]`
+**Notation:** `cs[{cp}][#[size]]`
 
 **Order:** :modifier-order critical-success:
 
@@ -892,9 +908,13 @@ Add `#size` after `cs` or its compare point to flag only dice in complete matchi
 
 The first two `10`s form a pair. The last `10` is left over. An explicit compare point can allow more than one face value to form sets, as in `6d10cs>=8#3` for triples of `8`s, `9`s or `10`s. Each triple consists of a single face value.
 
+Use bare `#` to flag every occurrence of each eligible value that appears at least twice. With the same rolls, `4d10cs#` flags all three `10`s and leaves the total at `37`.
+
 Both critical modifiers form sets from the dice's current values in result order. Only dice still included in the total are eligible, so [Keep](#keep) and [Drop](#drop) can leave too few dice to complete a set. Each modifier forms its own sets. A die can belong to a Target set and a critical set at the same time.
 
-When writing Target directly alongside a matching critical modifier, put Target first. In this example, the first two `10`s each score two successes and receive a critical flag. The last `10` scores one success.
+A matching suffix ends the critical modifier. In `6d10cs#>=8`, `cs#` flags repeated `10`s and `>=8` scores each die of `8` or higher as a success. A compare point before the suffix belongs to the critical modifier, as in `6d10cs>=8#`.
+
+The first two `10`s in this example each score two successes and receive a critical flag. The last `10` scores one success.
 
 ```javascript
 6d10>=6=10:2#2cs=10#2: [10**cs, 7*, 10**cs, 3, 10*, 2] = 6
@@ -904,7 +924,7 @@ When writing Target directly alongside a matching critical modifier, put Target 
 
 ## Critical failure
 
-**Notation:** `cf[{cp}][#size]`
+**Notation:** `cf[{cp}][#[size]]`
 
 **Order:** :modifier-order critical-failure:
 
@@ -933,10 +953,11 @@ Critical Failure does not change result values or how they contribute to the tot
 
 ### Matching critical failures <Badge text="New in v6" vertical="middle"/>
 
-Add `#size` after `cf` or its compare point to flag only dice in complete sets, following the same [matching rules](#matching-critical-successes) as Critical Success. With no compare point, the die's lowest possible value still applies.
+Add `#size` or bare `#` after `cf` or its compare point, following the same [matching rules](#matching-critical-successes) as Critical Success. With no compare point, the die's lowest possible value still applies.
 
 ```javascript
 4d10cf#2: [1cf, 7, 1cf, 1] = 10
+4d10cf#:  [1cf, 7, 1cf, 1cf] = 10
 ```
 
 Use an explicit compare point to allow other faces. For example, `6d10cf<=2#3` flags each complete triple of `1`s or `2`s as critical failures.
