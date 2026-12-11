@@ -2,7 +2,7 @@
 
 # Interface: SortNode
 
-Defined in: [src/ast/nodes.ts:377](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L377)
+Defined in: [src/ast/nodes.ts:379](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L379)
 
 `s`, `sa`, `sd`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:377](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **direction**: [`SortDirection`](../type-aliases/SortDirection.md)
 
-Defined in: [src/ast/nodes.ts:380](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L380)
+Defined in: [src/ast/nodes.ts:382](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L382)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:380](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"sort"`
 
-Defined in: [src/ast/nodes.ts:379](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L379)
+Defined in: [src/ast/nodes.ts:381](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L381)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/ast/nodes.ts:379](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:378](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L378)
+Defined in: [src/ast/nodes.ts:380](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L380)

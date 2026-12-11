@@ -4,7 +4,7 @@
 
 Defined in: [src/ast/nodes.ts:244](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L244)
 
-`!`, `!!` (compound), `!p` (penetrate), `!!p`.
+`!`, `!!` (compound), `!p` (penetrate), `!!p`, each with an optional matching suffix.
 
 ## Properties
 
@@ -40,7 +40,17 @@ Defined in: [src/ast/nodes.ts:247](https://github.com/dice-roller/rpg-dice-rolle
 
 Defined in: [src/ast/nodes.ts:251](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L251)
 
-Maximum additional explosions per initial die; omitted limits use the context cap.
+Maximum additional generations per initial die, or across the pool with matching.
+
+***
+
+### matchSize?
+
+> `readonly` `optional` **matchSize?**: [`MatchSize`](../type-aliases/MatchSize.md)
+
+Defined in: [src/ast/nodes.ts:255](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L255)
+
+Restricts explosions to complete equal-valued sets in each generation.
 
 ***
 

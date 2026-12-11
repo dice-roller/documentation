@@ -2,7 +2,7 @@
 
 # Interface: CriticalSuccessNode
 
-Defined in: [src/ast/nodes.ts:357](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L357)
+Defined in: [src/ast/nodes.ts:359](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L359)
 
 `cs[comparePoint][#size]` or `cs[comparePoint]#`, defaulting to the resolved die's maximum.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:357](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:360](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L360)
+Defined in: [src/ast/nodes.ts:362](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L362)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:360](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **matchSize?**: [`MatchSize`](../type-aliases/MatchSize.md)
 
-Defined in: [src/ast/nodes.ts:362](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L362)
+Defined in: [src/ast/nodes.ts:364](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L364)
 
 Only complete sets of included, equal-valued dice qualify when supplied.
 
@@ -30,7 +30,7 @@ Only complete sets of included, equal-valued dice qualify when supplied.
 
 > `readonly` **name**: `"critical-success"`
 
-Defined in: [src/ast/nodes.ts:359](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L359)
+Defined in: [src/ast/nodes.ts:361](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L361)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [src/ast/nodes.ts:359](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:358](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L358)
+Defined in: [src/ast/nodes.ts:360](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L360)

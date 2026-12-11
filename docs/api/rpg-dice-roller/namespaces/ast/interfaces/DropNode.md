@@ -2,7 +2,7 @@
 
 # Interface: DropNode
 
-Defined in: [src/ast/nodes.ts:301](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L301)
+Defined in: [src/ast/nodes.ts:303](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L303)
 
 `d`, `dh`, `dl`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:301](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **end**: [`PoolEnd`](../type-aliases/PoolEnd.md)
 
-Defined in: [src/ast/nodes.ts:304](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L304)
+Defined in: [src/ast/nodes.ts:306](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L306)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:304](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"drop"`
 
-Defined in: [src/ast/nodes.ts:303](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L303)
+Defined in: [src/ast/nodes.ts:305](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L305)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/ast/nodes.ts:303](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **qty**: `number`
 
-Defined in: [src/ast/nodes.ts:305](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L305)
+Defined in: [src/ast/nodes.ts:307](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L307)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/ast/nodes.ts:305](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:302](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L302)
+Defined in: [src/ast/nodes.ts:304](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L304)

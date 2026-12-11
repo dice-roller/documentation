@@ -6,7 +6,7 @@
 
 > **drop**(`end`, `qty?`): [`DropNode`](../interfaces/DropNode.md)
 
-Defined in: [src/ast/builders.ts:373](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L373)
+Defined in: [src/ast/builders.ts:377](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L377)
 
 Drop `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 
@@ -28,7 +28,7 @@ Drop `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 
 > **drop**(`end`, `qty`): [`ComputedDropNode`](../interfaces/ComputedDropNode.md)
 
-Defined in: [src/ast/builders.ts:374](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L374)
+Defined in: [src/ast/builders.ts:378](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L378)
 
 Drop `qty` highest (`h`) or lowest (`l`) items; quantity defaults to 1.
 

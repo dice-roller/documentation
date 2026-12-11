@@ -2,7 +2,7 @@
 
 # Interface: ComputedDropNode
 
-Defined in: [src/ast/nodes.ts:309](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L309)
+Defined in: [src/ast/nodes.ts:311](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L311)
 
 A drop quantity preserved as an unevaluated parenthesised expression.
 
@@ -12,7 +12,7 @@ A drop quantity preserved as an unevaluated parenthesised expression.
 
 > `readonly` **end**: [`PoolEnd`](../type-aliases/PoolEnd.md)
 
-Defined in: [src/ast/nodes.ts:312](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L312)
+Defined in: [src/ast/nodes.ts:314](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L314)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:312](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"drop"`
 
-Defined in: [src/ast/nodes.ts:311](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L311)
+Defined in: [src/ast/nodes.ts:313](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L313)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/ast/nodes.ts:311](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **qty**: [`ExpressionNode`](../../../../type-aliases/ExpressionNode.md)
 
-Defined in: [src/ast/nodes.ts:313](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L313)
+Defined in: [src/ast/nodes.ts:315](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L315)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/ast/nodes.ts:313](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:310](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L310)
+Defined in: [src/ast/nodes.ts:312](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L312)

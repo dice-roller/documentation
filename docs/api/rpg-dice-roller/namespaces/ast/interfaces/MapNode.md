@@ -2,7 +2,7 @@
 
 # Interface: MapNode
 
-Defined in: [src/ast/nodes.ts:398](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L398)
+Defined in: [src/ast/nodes.ts:400](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L400)
 
 `map(expression)`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:398](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **expression**: [`ExpressionNode`](../../../../type-aliases/ExpressionNode.md)
 
-Defined in: [src/ast/nodes.ts:401](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L401)
+Defined in: [src/ast/nodes.ts:403](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L403)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:401](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"map"`
 
-Defined in: [src/ast/nodes.ts:400](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L400)
+Defined in: [src/ast/nodes.ts:402](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L402)
 
 ***
 
@@ -28,4 +28,4 @@ Defined in: [src/ast/nodes.ts:400](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:399](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L399)
+Defined in: [src/ast/nodes.ts:401](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L401)

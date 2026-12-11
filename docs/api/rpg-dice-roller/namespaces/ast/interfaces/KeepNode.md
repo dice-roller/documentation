@@ -2,7 +2,7 @@
 
 # Interface: KeepNode
 
-Defined in: [src/ast/nodes.ts:317](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L317)
+Defined in: [src/ast/nodes.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L319)
 
 `k`, `kh`, `kl`.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:317](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **end**: [`PoolEnd`](../type-aliases/PoolEnd.md)
 
-Defined in: [src/ast/nodes.ts:320](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L320)
+Defined in: [src/ast/nodes.ts:322](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L322)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:320](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **name**: `"keep"`
 
-Defined in: [src/ast/nodes.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L319)
+Defined in: [src/ast/nodes.ts:321](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L321)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [src/ast/nodes.ts:319](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **qty**: `number`
 
-Defined in: [src/ast/nodes.ts:321](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L321)
+Defined in: [src/ast/nodes.ts:323](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L323)
 
 ***
 
@@ -36,4 +36,4 @@ Defined in: [src/ast/nodes.ts:321](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:318](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L318)
+Defined in: [src/ast/nodes.ts:320](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L320)

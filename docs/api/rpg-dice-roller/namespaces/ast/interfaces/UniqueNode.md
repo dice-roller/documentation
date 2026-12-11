@@ -2,7 +2,7 @@
 
 # Interface: UniqueNode
 
-Defined in: [src/ast/nodes.ts:345](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L345)
+Defined in: [src/ast/nodes.ts:347](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L347)
 
 `u`, `uo` and numeric uniqueness limits.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:345](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:349](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L349)
+Defined in: [src/ast/nodes.ts:351](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L351)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:349](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **limit?**: `number`
 
-Defined in: [src/ast/nodes.ts:351](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L351)
+Defined in: [src/ast/nodes.ts:353](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L353)
 
 Maximum additional re-rolls per duplicate die; omitted limits use the context cap.
 
@@ -30,7 +30,7 @@ Maximum additional re-rolls per duplicate die; omitted limits use the context ca
 
 > `readonly` **name**: `"unique"`
 
-Defined in: [src/ast/nodes.ts:347](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L347)
+Defined in: [src/ast/nodes.ts:349](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L349)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [src/ast/nodes.ts:347](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **once**: `boolean`
 
-Defined in: [src/ast/nodes.ts:348](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L348)
+Defined in: [src/ast/nodes.ts:350](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L350)
 
 ***
 
@@ -46,4 +46,4 @@ Defined in: [src/ast/nodes.ts:348](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:346](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L346)
+Defined in: [src/ast/nodes.ts:348](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L348)

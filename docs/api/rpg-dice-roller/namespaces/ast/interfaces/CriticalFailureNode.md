@@ -2,7 +2,7 @@
 
 # Interface: CriticalFailureNode
 
-Defined in: [src/ast/nodes.ts:368](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L368)
+Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L370)
 
 `cf[comparePoint][#size]` or `cf[comparePoint]#`, defaulting to the resolved die's minimum.
 
@@ -12,7 +12,7 @@ Defined in: [src/ast/nodes.ts:368](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **comparePoint?**: [`ComparePoint`](ComparePoint.md)
 
-Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L371)
+Defined in: [src/ast/nodes.ts:373](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L373)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` `optional` **matchSize?**: [`MatchSize`](../type-aliases/MatchSize.md)
 
-Defined in: [src/ast/nodes.ts:373](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L373)
+Defined in: [src/ast/nodes.ts:375](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L375)
 
 Only complete sets of included, equal-valued dice qualify when supplied.
 
@@ -30,7 +30,7 @@ Only complete sets of included, equal-valued dice qualify when supplied.
 
 > `readonly` **name**: `"critical-failure"`
 
-Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L370)
+Defined in: [src/ast/nodes.ts:372](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L372)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [src/ast/nodes.ts:370](https://github.com/dice-roller/rpg-dice-rolle
 
 > `readonly` **type**: `"modifier"`
 
-Defined in: [src/ast/nodes.ts:369](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L369)
+Defined in: [src/ast/nodes.ts:371](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L371)

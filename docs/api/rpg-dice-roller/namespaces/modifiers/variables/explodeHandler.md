@@ -4,7 +4,7 @@
 
 > `const` **explodeHandler**: [`ModifierHandler`](../interfaces/ModifierHandler.md)\<[`ExplodeNode`](../../ast/interfaces/ExplodeNode.md)\>
 
-Defined in: [src/modifiers/handlers/explode.ts:30](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/explode.ts#L30)
+Defined in: [src/modifiers/handlers/explode.ts:48](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/explode.ts#L48)
 
 `!`, `!!`, `!p`, `!!p`: rolls another die whenever a roll matches the compare point (the die's max
 by default), up to the modifier limit or `ctx.limits.maxIterations` times per initial die (default
@@ -13,6 +13,12 @@ At the per-die generation limit the last extra roll is retained even if it match
 per-pool generated-roll budget is spent, pending branches stop and only dice that actually
 generated children are flagged as triggers.
 
+With `#size` or bare `#`, only complete sets of included, equal-valued dice explode.
+Each set generates all its children in a single budgeted batch, or is skipped.
+Children from all successful sets form the next generation, and the limit bounds
+additional generations across the pool. Draws visit sets in input order within a
+generation, while results list each root and its descendants in depth-first order.
+
 - compound (`!!`): adds the extra rolls to the original roll (flags `explode` and `compound`)
 - penetrate (`p`): subtracts 1 from each extra roll (flag `penetrate`); whether it explodes
   again is checked before subtracting
@@ -20,5 +26,5 @@ generated children are flagged as triggers.
 
 ## Throws
 
-the pool die or `rollDie` is missing, or the die can only roll one value,
-  even if no roll matches
+the pool die or required draw callback (`rollDie` or, with matching,
+  `rollBatch`) is missing, or a non-empty pool's die can only roll one value

@@ -4,7 +4,7 @@
 
 > **sort**(`direction?`): [`SortNode`](../interfaces/SortNode.md)
 
-Defined in: [src/ast/builders.ts:470](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L470)
+Defined in: [src/ast/builders.ts:474](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L474)
 
 Sort ascending (`a`, the default) or descending (`d`).
 
