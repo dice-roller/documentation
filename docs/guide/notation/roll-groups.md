@@ -252,7 +252,7 @@ If the d2 rolls `2`, Drop excludes the two sub-rolls with the lowest totals. The
 
 ### Target success / Dice pool
 
-**Notation:** `{cp}[:amount][#size]`
+**Notation:** `{cp}[:amount][#[size]]`
 
 **Order:** :modifier-order target:
 
@@ -299,7 +299,7 @@ Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) do not contribute to the su
 
 ### Target failure / Dice pool
 
-**Notation:** `f{cp}[:amount][#size]`
+**Notation:** `f{cp}[:amount][#[size]]`
 
 **Order:** :modifier-order target:
 
@@ -382,7 +382,7 @@ Write all target conditions together, without other modifiers between them. Sub-
 
 ### Matching targets <Badge text="New in v6" vertical="middle"/>
 
-Use `#size` on a group success or failure condition, with an optional `:amount` before it. Matching compares the current totals of the group's immediate sub-rolls. A group with one sub-roll has only one candidate, even when that sub-roll contains several dice. Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) cannot form sets.
+Use `#size` for fixed-size sets or bare `#` for variable-sized sets on a group success or failure condition. An optional `:amount` goes before the matching suffix. Matching compares the current totals of the group's immediate sub-rolls. A group with one sub-roll has only one candidate, even when that sub-roll contains several dice. Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) cannot form sets.
 
 ```javascript
 {2d6,d12,d10}>=6=10:2#2  // Sub-roll totals of 10, 10 and 7 score 5
@@ -390,6 +390,10 @@ Use `#size` on a group success or failure condition, with an optional `:amount` 
 ```
 
 In the first example, the two sub-rolls totalling `10` contribute two successes each and the `7` contributes one. In the second, the two sub-rolls totalling `2` subtract two points each and the `7` contributes one success.
+
+```javascript
+{10,7,10,2,10}>=6=10:2# // All three 10s form one set, for seven successes including the 7
+```
 
 The [dice-level matching rules](modifiers.md#matching-successes) also apply here. Later conditions claim complete sets first, and any unclaimed sub-roll can still score under an earlier condition.
 
