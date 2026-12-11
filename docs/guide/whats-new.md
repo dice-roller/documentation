@@ -96,6 +96,7 @@ See [Dice notation](notation/dice.md) and [Custom dice](customisation/dice.md).
 * **Repeating modifier limits:** limit explosions, re-rolls or unique retries, for example `d6!3`.
 * **Multiple dice per trigger:** generate several dice on an explosion or re-roll, for example `d6!2:3` or `d6ro:3`.
 * **Matching-batch explosions:** use `2d6!m` to roll another batch whenever all the dice in a batch match.
+* **[Matching-set explosions](notation/modifiers.md#matching-set-explosions):** add `#size` or bare `#` to an explosion. For example, `6d6!>=4#>=4` explodes matching fours, fives and sixes within each generation, then counts successes.
 * **[Map modifier](notation/modifiers.md#map):** transform individual dice or immediate group member totals using expressions, including variables, conditions and nested dice rolls.
 * **Calculated keep/drop counts:** use an expression instead of a fixed number when choosing how many results to keep or drop.
 
