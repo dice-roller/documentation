@@ -138,6 +138,8 @@ const restored = Roll.import(concise);
 
 You can use this with either a legacy or a v6 individual roll.
 
+Full and concise output preserve finished scores, flags and [matching-set explosion](../notation/modifiers.md#matching-set-explosions) memberships, including compound and penetrating results.
+
 ::: warning Concise output
 Concise output is only supported for individual rolls in schema `1`, not entire histories. Some rolls that depend on unavailable application data or custom dice factories cannot be represented in this format.
 :::

@@ -135,7 +135,7 @@ The output marks each die in a batch that triggered another roll with `!m`:
 2d10!m: [4!m, 4!m, 6, 2] = 16
 ```
 
-`!m` applies to dice pools and runs before ordinary [Explode](#explode). The batch size comes from the number of results the modifier receives.
+`!m` applies to dice pools and runs before [Explode](#explode). The batch size comes from the number of results the modifier receives. Use [matching-set explosions](#matching-set-explosions) to explode eligible subsets of a pool.
 
 ::: roller 2d10!m :::
 
@@ -196,7 +196,7 @@ With the same rolls, stopping on double ones and failing on double ones give dif
 
 ## Explode
 
-**Notation:** `!` / `!{limit}:{amount}{cp}`
+**Notation:** `!` / `!{limit}:{amount}{cp}{matching-suffix}`
 
 **Order:** :modifier-order explode:
 
@@ -245,7 +245,7 @@ See [Not equal to](#not-equal-to) for more examples.
 
 ### Limiting explosions <Badge text="New in v6" vertical="middle"/>
 
-Put a number immediately after the modifier to limit how many times it can repeat for each original die. The initial roll does not count towards the limit:
+Put a number immediately after the modifier to cap the additional generations. Without a matching suffix, each original die has its own limit. The initial roll does not count towards the limit:
 
 ```javascript
 d6!1    // Explode at most once
@@ -277,7 +277,7 @@ Add `:amount` to roll several extra dice whenever a result explodes. The amount 
 | `d6!2:3` | Roll three extra dice per explosion, for up to two generations. |
 | `d6!2:3>=5` | The same, exploding on 5 or 6. |
 
-The order is **modifier, limit, amount, compare point**. For example, a single generation of two extra dice could produce:
+Write the modifier, limit, amount, compare point, then any matching suffix. For example, a single generation of two extra dice could produce:
 
 ```javascript
 d6!1:2: [6!, 2, 5] = 13
@@ -285,11 +285,44 @@ d6!1:2: [6!, 2, 5] = 13
 
 Each extra die can also explode, but inherits the remaining generation limit. With `d6!2:3`, the original die can generate three children, and each child can generate three more. This permits up to `13` results per original die, rather than only two extra rolls.
 
-All initial dice are rolled first. The extra dice are then generated one branch at a time: each child's descendants are rolled before moving on to its next sibling, in original-die order.
+All initial dice are rolled first. Without a matching suffix, extra dice are drawn one branch at a time in original-die order. Each child's descendants are drawn before its next sibling.
 
 Use the same amount syntax with `!!`, `!p` and `!!p`. Compounding combines the original die and all its descendants into one result. Penetrating subtracts `1` from every extra die and checks its raw value for further explosions.
 
 ::: roller 2d6!2:2 :::
+
+### Matching-set explosions
+
+Add `#size` or bare `#` after the explosion's compare point to require a set of equal-valued dice. The compare point defaults to the die's highest possible face. Only included dice that meet that condition can join a set.
+
+| Notation | Behaviour |
+| --- | --- |
+| `6d6!#2` | Explode complete pairs of sixes. |
+| `6d6!#3` | Explode complete triples of sixes. |
+| `6d6!#` | Explode all sixes if at least two appear. |
+| `6d6!>=4#` | Explode every four, five or six whose value appears at least twice. |
+| `6d6!2#2` | Explode complete pairs of sixes for up to two extra generations. |
+| `6d6!:2=6#2` | Draw two children per die in each complete pair of sixes. |
+
+A fixed size must be a safe integer of at least `2`. Each complete set of that size can explode, and any leftover dice of the same face stay in the results. Bare `#` makes one set per eligible value with at least two dice.
+
+All children drawn in one generation form the next matching pool, even when they came from different sets. A set can only contain dice from the same generation. The numeric limit counts additional generations across the whole pool, subject to `maxIterations`. Eligible dice in the last generation are kept without triggering another explosion.
+
+The amount applies to **each matched die**, so a pair with `:2` needs four extra rolls. The entire set must fit the remaining [generated-roll budget](#repeating-modifier-limits). If a set cannot fit, it is skipped without explosion flags or memberships, and smaller sets later in the generation can still explode.
+
+Draws follow the order of each set's first member, then the order of dice in the set and children per die. The displayed results follow each original die with its own descendants, visiting each child's descendants before moving to its next sibling.
+
+The suffix works with [Compound](#compound) (`!!#2`), [Penetrate](#penetrate) (`!p#2`) and both together (`!!p#2`). Each compound result adds only its own descendants and retains their distinct [matching memberships](../usage/working-with-results.md#matching-set-memberships). Penetrating dice match again using their raw faces before the subtraction.
+
+To count successes after matching explosions, use `6d6!>=4#>=4`. The first `>=4` limits explosions to matching fours, fives and sixes. The final `>=4` counts all results of four or higher as successes.
+
+For example, an initial roll of `[6, 4, 6, 3, 4, 2]` has a set of sixes and a set of fours. The sixes draw `[5, 1]` and the fours draw `[3, 5]`. The two fives in that new pool match and draw `[2, 4]`. There are seven successes:
+
+```javascript
+6d6!>=4#>=4: [6!*, 5!*, 2, 4!*, 3, 6!*, 1, 3, 4!*, 5!*, 4*, 2] = 7
+```
+
+::: roller 6d6!>=4#>=4 :::
 
 ### Compound
 
@@ -735,7 +768,7 @@ Results matching no condition contribute `0`. The same rules apply when combinin
 
 Add `#size` after a compare point or after its `:amount` to score only complete sets of identical results. The size must be a safe integer of at least `2`. Each die in a complete set contributes the amount for that condition, which defaults to `1`.
 
-For Hunter: The Reckoning (5th Edition), `4d10>=6=10:2#2` counts each die of `6` or higher as one success and gives each `10` in a complete pair two successes. A pair contributes four successes in total. An unpaired `10` still counts as one success through `>=6`.
+`4d10>=6=10:2#2` counts each die of `6` or higher as one success and gives each `10` in a complete pair two successes. A pair contributes four successes in total. An unpaired `10` still counts as one success through `>=6`.
 
 ```javascript
 4d10>=6=10:2#2: [2, 7*, 10**, 10**] = 5
@@ -993,14 +1026,14 @@ Sorting does not change the total. It runs after the other modifiers by default,
 
 | Setting | Default | Applies to |
 | --- | --- | --- |
-| `maxIterations` | `1,000` | Extra batches per pool for `!m`. Generations per original die and modifier for Explode and Re-roll. Retries per result for Unique. |
+| `maxIterations` | `1,000` | Extra batches per pool for `!m`. Extra generations per pool for matching-set explosions. Generations per original die for ordinary Explode and Re-roll. Retries per result for Unique. |
 | `maxGeneratedRolls` | `1,000,000` | All additional dice rolled by repeating modifiers within one dice pool. |
 
 An explicit notation limit cannot exceed `maxIterations`: the lower value is used. Without a notation limit, `maxIterations` applies. The initial rolls do not count towards either repeating limit.
 
 With the default one-die amount, `d10!>0` produces one initial result and `1,000` extra results. An amount greater than one can generate many more dice within the same number of generations, so `maxGeneratedRolls` also caps the total work.
 
-Repeating modifiers share the generated-roll allowance within the same pool, including discarded re-rolls. Each pool has a separate allowance. When it runs out, modifiers stop drawing dice and keep the results reached so far, even if a condition still matches or a duplicate remains. Explode and Re-roll with `:amount` can produce fewer dice than requested if the allowance runs out part-way through. Matching-batch explosions require enough allowance for a complete batch.
+Repeating modifiers share the generated-roll allowance within the same pool, including discarded re-rolls. Each pool has a separate allowance. When it runs out, modifiers stop drawing dice and keep the results reached so far, even if a condition still matches or a duplicate remains. Ordinary Explode and Re-roll with `:amount` can produce fewer dice than requested if the allowance runs out part-way through. Matching-set explosions require enough allowance for a complete set, and `!m` requires enough for a complete batch.
 
 You can [configure these limits](../usage/index.md#roll-limits) when creating a roll or roller. For example:
 

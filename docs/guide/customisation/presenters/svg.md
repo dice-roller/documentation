@@ -374,6 +374,12 @@ Customise the highlights with CSS variables:
 
 Set both hover opacity variables to `0` to hide region highlights while retaining tooltips. Highlight effects use CSS `:hover` and `:has()` and need an interactive SVG.
 
+### Matching-set highlights
+
+The SVG presenter labels [matching set memberships](../../usage/working-with-results.md#matching-set-memberships) **Set A**, **Set B**, and so on within each pool or group. Hover or focus an item to highlight the members of every set it belongs to. A compound result from a [matching-set explosion](../../notation/modifiers.md#matching-set-explosions) can show several labels when its descendants triggered different sets.
+
+Set `showModifierLabels: false` to hide the visible labels while keeping the matching set details in tooltips. Use `--matching-set-highlight-color` to change the dashed outline colour.
+
 ## Metadata
 
 Each die's enclosing `<g>` includes metadata you can use in CSS or JavaScript:
@@ -390,6 +396,7 @@ Each die's enclosing `<g>` includes metadata you can use in CSS or JavaScript:
 | `data-use-in-total` | The die's own inclusion state. |
 | `data-excluded` | Effective exclusion, including a dropped enclosing group member. |
 | `data-flags` | Space-separated modifier flags. |
+| `data-matching-sets` | Space-separated `modifierIndex:setIndex` pairs for this item's memberships. Scope matching selectors to the owning pool or group. |
 | `data-mapped-value` | Mapped value, when a mapping result is present. |
 
 For example, find the Fudge dice inside your container:
