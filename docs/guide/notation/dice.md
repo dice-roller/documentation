@@ -13,9 +13,11 @@ The `Notation:` labels on this page follow the [notation declaration conventions
 Put a positive whole number or a parenthesised [expression](maths.md#calculating-quantities-and-sides) before the dice notation to specify how many dice to roll. If you leave it out, the quantity defaults to one.
 
 ```javascript
-d6    // Roll one six-sided die
-1d6   // Equivalent to d6
-4d6   // Roll four six-sided dice and add their results together
+d6       // Roll one six-sided die
+1d6      // Equivalent to d6
+4d6      // Roll four six-sided dice and add their results together
+(2+2)d6  // Equivalent to 4d6
+(d4)d6   // Roll a d4 to determine how many six-sided dice to roll
 ```
 
 ::: warning Quantity limits
@@ -33,9 +35,12 @@ Standard dice produce a whole number between `1` and the number of sides, inclus
 You can use familiar dice such as `d6` and `d20`, or choose other numbers of sides to suit your game.
 
 ```javascript
-d6    // Roll one six-sided die: a value from 1 to 6
-d20   // Roll one twenty-sided die: a value from 1 to 20
-4d10  // Roll four ten-sided dice and add their results together
+d6             // Roll one six-sided die: a value from 1 to 6
+d20            // Roll one twenty-sided die: a value from 1 to 20
+4d10           // Roll four ten-sided dice and add their results together
+2d(3+3)        // Equivalent to 2d6
+2d(d6+4)       // Roll a d6 and add 4 to determine the number of sides
+(d4)d(d6+4)    // Calculate both the number of dice and their number of sides
 ```
 
 ::: roller 4d10 :::
