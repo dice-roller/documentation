@@ -6,6 +6,7 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client';
 import AnnouncementBanner from './AnnouncementBanner.vue';
 import SponsorButton from './SponsorButton.vue';
 import ProjectBadges from './ProjectBadges.vue';
+import NotFound from './NotFound.vue';
 import SvgExample from '../../../src/components/SvgExample.vue';
 import '@dice-roller/vitepress-plugin-dice-roller/style.css';
 import '@fontsource-variable/dm-sans';
@@ -22,6 +23,7 @@ export default {
       'layout-top': () => h(AnnouncementBanner, {
         version: theme.value.docsVersion,
       }),
+      'not-found': () => h(NotFound),
       'doc-footer-before': () => h(SponsorButton),
       'home-features-after': () => h(ProjectBadges, {
         branch: theme.value.docsBranch,
