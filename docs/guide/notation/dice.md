@@ -4,14 +4,20 @@ Dice notation tells the library how many dice to roll and which type to use. The
 
 To change how existing dice behave or create your own dice, see [Custom dice](../customisation/dice.md).
 
+The `Notation:` labels on this page follow the [notation declaration conventions](index.md#reading-notation-declarations). Dice-type labels omit the optional quantity, which can be added before any die type as described below.
+
 ## Number of dice
 
-Put a positive whole number before the dice notation to specify how many dice to roll. If you leave it out, the quantity defaults to one.
+**Notation:** `[<count>|(<expression>)]`
+
+Put a positive whole number or a parenthesised [expression](maths.md#calculating-quantities-and-sides) before the dice notation to specify how many dice to roll. If you leave it out, the quantity defaults to one.
 
 ```javascript
-d6    // Roll one six-sided die
-1d6   // Equivalent to d6
-4d6   // Roll four six-sided dice and add their results together
+d6       // Roll one six-sided die
+1d6      // Equivalent to d6
+4d6      // Roll four six-sided dice and add their results together
+(2+2)d6  // Equivalent to 4d6
+(d4)d6   // Roll a d4 to determine how many six-sided dice to roll
 ```
 
 ::: warning Quantity limits
@@ -22,16 +28,19 @@ Writing `0d6` directly is invalid. A [calculated quantity](maths.md#calculating-
 
 ## Standard
 
-**Notation:** `d{n}`
+**Notation:** `d{<sides>|(<expression>)}`
 
-Standard dice produce a whole number between `1` and the number of sides, inclusive. Replace `{n}` with the number of sides you want.
+Standard dice produce a whole number between `1` and the number of sides, inclusive. Replace `<sides>` with a positive whole number, or use a parenthesised [expression](maths.md#calculating-quantities-and-sides) to calculate the number of sides.
 
 You can use familiar dice such as `d6` and `d20`, or choose other numbers of sides to suit your game.
 
 ```javascript
-d6    // Roll one six-sided die: a value from 1 to 6
-d20   // Roll one twenty-sided die: a value from 1 to 20
-4d10  // Roll four ten-sided dice and add their results together
+d6             // Roll one six-sided die: a value from 1 to 6
+d20            // Roll one twenty-sided die: a value from 1 to 20
+4d10           // Roll four ten-sided dice and add their results together
+2d(3+3)        // Equivalent to 2d6
+2d(d6+4)       // Roll a d6 and add 4 to determine the number of sides
+(d4)d(d6+4)    // Calculate both the number of dice and their number of sides
 ```
 
 ::: roller 4d10 :::
@@ -53,7 +62,7 @@ Both roll four values from `1` to `100` and add them together.
 
 ## Fudge / Fate dice
 
-**Notation:** `dF` / `dF.2` / `dF.1`
+**Notation:** `dF[.{1|2}]`
 
 Fudge dice, also used in Fate, are six-sided dice marked with plus (`+`), minus (`−`) and blank faces. These represent the values `+1`, `−1` and `0`.
 
@@ -79,7 +88,7 @@ dF.1  // Roll one Fudge die with four blank faces
 
 ## Range dice <Badge text="New in v6" vertical="middle"/>
 
-**Notation:** `d{start...end}` / `d{start:end}` / `d{start:step:end}`
+**Notation:** `d"{"<start>{"..."|:|:<step>:}<end>"}"`
 
 Range dice let you choose the lowest and highest values, instead of starting at `1`. Put the range inside curly braces after `d`:
 
@@ -127,7 +136,7 @@ Ascending ranges with whole-number bounds within JavaScript's safe integer range
 
 ## Face dice <Badge text="New in v6" vertical="middle"/>
 
-**Notation:** `d{value,value,...}`
+**Notation:** `d"{"<value>[,<value>]..."}"`
 
 Face dice let you list the exact numeric values a die can roll. Separate the faces with commas inside curly braces:
 

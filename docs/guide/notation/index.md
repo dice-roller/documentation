@@ -34,6 +34,40 @@ Try rolling it below. You can also edit the notation to experiment with differen
 
 For more room to experiment, open the [dice playground](tools:playground) to try your own notation, combine modifiers and explore the results.
 
+## Reading notation declarations
+
+The `Notation:` labels in the dice and modifier references describe their syntax. They use these conventions to show which characters to enter and which parts can be omitted or replaced:
+
+* `<name>` — Replace the placeholder with a value, without the angle brackets.
+* `[x]` — An optional part. Nested brackets represent optional parts within optional parts.
+* `x|y` — Alternatives; choose only one.
+* `{x|y}` — A required choice.
+* `[x|y]` — An optional choice.
+* `...` — The preceding element or bracketed group can be repeated. A repeated optional group, such as `[,<value>]...`, can occur zero or more times.
+* `"x"` — Literal characters that would otherwise have a special meaning in a declaration, such as `"{"`, `"}"` and `"..."`. Enter the characters inside the quotes, not the quotes themselves.
+* All other characters are literal, including parentheses. Enter them exactly as shown.
+
+For example, the [Keep modifier](modifiers.md#keep) has the following declaration:
+
+**Notation:** :modifier-notation keep:
+
+The `k` is required, `h` or `l` is optional, and you must supply either a count or an expression in parentheses. Valid examples include `k2`, `kh2`, `kl1` and `k(d4)`.
+
+The placeholders used in notation labels include:
+
+* `<number>` — A number, which may be negative or fractional where supported.
+* `<count>` — A positive whole number written without leading zeros.
+* `<sides>` — A positive whole number of die sides, written without leading zeros.
+* `<start>`, `<end>`, `<step>` — The bounds and increment of a range die.
+* `<value>` — A numeric face value.
+* `<limit>` — A limit on repetitions or generations.
+* `<amount>` — A number of extra or replacement dice, or the weight of a target condition.
+* `<size>` — A matching-set size (a safe integer of at least 2).
+* `<cp>` — A [compare point](modifiers.md#compare-point), such as `>=5`.
+* `<expression>` — A valid dice notation expression.
+
+See each dice type or modifier for its argument limits and defaults. Unquoted brackets, braces, pipes, angle brackets and repetition ellipses used as syntax markers are documentation conventions only. Quoted literal characters are part of the actual dice notation.
+
 ## Notation reference
 
 The following pages explain the different parts of the notation and how to combine them:

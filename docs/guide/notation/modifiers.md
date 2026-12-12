@@ -20,7 +20,7 @@ All modifiers on this page work with individual dice pools, but not all can be a
 Each modifier below indicates whether it supports groups. Supported modifiers link to their group-specific behaviour, which may differ from how they work with individual dice.
 :::
 
-Throughout this page, `{n}` represents a number and `{cp}` represents a [compare point](#compare-point). Replace the placeholders without including the braces. Where shown in repeating modifier syntax, `{limit}`, `:{amount}` and `{cp}` are optional. Omit the colon when leaving out the amount.
+The `Notation:` labels on this page use the [notation declaration conventions](index.md#reading-notation-declarations) to show required and optional parts. The examples use actual dice notation.
 
 ::: warning Modifier order
 Modifiers run in a specific execution order, regardless of where you place them in the notation.
@@ -43,7 +43,7 @@ If your game uses a modifier that is not supported, [let us know](https://github
 
 ## Min
 
-**Notation:** `min{n}`
+**Notation:** :modifier-notation min:
 
 **Order:** :modifier-order min:
 
@@ -83,7 +83,7 @@ With `d6min3`, an original roll of `1`, `2` or `3` produces a result of `3`, giv
 
 ## Max
 
-**Notation:** `max{n}`
+**Notation:** :modifier-notation max:
 
 **Order:** :modifier-order max:
 
@@ -121,7 +121,7 @@ With `d6max3`, an original roll of `3`, `4`, `5` or `6` produces a result of `3`
 
 ## Matching-batch explode <Badge text="New in v6" vertical="middle"/>
 
-**Notation:** `!m` / `!m{limit}{cp}f{failure-cp}`
+**Notation:** :modifier-notation explode-matching-batch:
 
 **Order:** :modifier-order explode-matching-batch:
 
@@ -196,7 +196,7 @@ With the same rolls, stopping on double ones and failing on double ones give dif
 
 ## Explode
 
-**Notation:** `!` / `!{limit}:{amount}{cp}{matching-suffix}`
+**Notation:** :modifier-notation explode:
 
 **Order:** :modifier-order explode:
 
@@ -326,7 +326,7 @@ For example, an initial roll of `[6, 4, 6, 3, 4, 2]` has a set of sixes and a se
 
 ### Compound
 
-**Notation:** `!!` / `!!{limit}:{amount}{cp}`
+**Notation:** :modifier-notation compound:
 
 **Order:** :modifier-order explode:
 
@@ -360,7 +360,7 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 
 ### Penetrate
 
-**Notation:** `!p` / `!!p` / `!p{limit}:{amount}{cp}` / `!!p{limit}:{amount}{cp}`
+**Notation:** :modifier-notation penetrate:
 
 **Order:** :modifier-order explode:
 
@@ -403,7 +403,7 @@ Use a [compare point](#compare-point) to change which values trigger another rol
 
 ## Re-roll
 
-**Notation:** `r` / `ro` / `r{limit}:{amount}{cp}` / `ro:{amount}{cp}`
+**Notation:** :modifier-notation re-roll:
 
 **Order:** :modifier-order re-roll:
 
@@ -477,7 +477,7 @@ Each replacement inherits the remaining generation limit. All initial dice are r
 
 ## Unique
 
-**Notation:** `u` / `uo` / `u{limit}{cp}` / `uo{cp}`
+**Notation:** :modifier-notation unique:
 
 **Order:** :modifier-order unique:
 
@@ -532,7 +532,7 @@ Some expressions cannot produce entirely unique results. For example, `5d3u` req
 
 ## Map <Badge text="New in v6" vertical="middle"/>
 
-**Notation:** `map(expression)`
+**Notation:** :modifier-notation map:
 
 **Order:** :modifier-order map:
 
@@ -575,7 +575,7 @@ Map also works on [roll groups](roll-groups.md#map), where it transforms immedia
 
 ## Keep
 
-**Notation:** `k{n}` / `kh{n}` / `kl{n}` or `k(expression)` / `kh(expression)` / `kl(expression)`
+**Notation:** :modifier-notation keep:
 
 **Order:** :modifier-order keep:
 
@@ -642,7 +642,7 @@ The count is evaluated once, when the modifier runs. Dice rolled to work out the
 
 ## Drop
 
-**Notation:** `d{n}` / `dh{n}` / `dl{n}` or `d(expression)` / `dh(expression)` / `dl(expression)`
+**Notation:** :modifier-notation drop:
 
 **Order:** :modifier-order drop:
 
@@ -700,7 +700,7 @@ If the d3 rolls `2`, the modifier drops the two lowest d6 results. The d3 only d
 
 ## Target success / Dice pool
 
-**Notation:** `{cp}[:amount][#[size]]`
+**Notation:** :modifier-notation target-success:
 
 **Order:** :modifier-order target:
 
@@ -794,6 +794,10 @@ Matching uses each die's current value when Target runs. Dice excluded by [Keep]
 
 ### Writing target conditions
 
+**Notation:** :modifier-notation target:
+
+Here, `<success>` and `<failure>` stand for the complete [success](#target-success-dice-pool) and [failure](#target-failure-dice-pool) conditions defined on this page. A target block must start with a success condition, followed by zero or more success or failure conditions.
+
 ::: tip Keep target conditions together
 Write all success and failure conditions together, without other modifiers between them:
 
@@ -839,7 +843,7 @@ This changes how the notation is interpreted, not the execution order. Explode s
 
 ## Target failure / Dice pool
 
-**Notation:** `f{cp}[:amount][#[size]]`
+**Notation:** :modifier-notation target-failure:
 
 **Order:** :modifier-order target:
 
@@ -904,7 +908,7 @@ With bare `#`, the three `1`s form one set and subtract two points each.
 
 ## Critical success
 
-**Notation:** `cs[{cp}][#[size]]`
+**Notation:** :modifier-notation critical-success:
 
 **Order:** :modifier-order critical-success:
 
@@ -957,7 +961,7 @@ The first two `10`s in this example each score two successes and receive a criti
 
 ## Critical failure
 
-**Notation:** `cf[{cp}][#[size]]`
+**Notation:** :modifier-notation critical-failure:
 
 **Order:** :modifier-order critical-failure:
 
@@ -999,7 +1003,7 @@ Use an explicit compare point to allow other faces. For example, `6d10cf<=2#3` f
 
 ## Sort
 
-**Notation:** `s` / `sa` / `sd`
+**Notation:** :modifier-notation sort:
 
 **Order:** :modifier-order sort:
 
