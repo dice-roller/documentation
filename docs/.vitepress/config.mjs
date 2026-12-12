@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
 import { diceRollerPlugin } from '@dice-roller/vitepress-plugin-dice-roller';
 import { modifierOrderPlugin } from './plugins/modifier-order.mjs';
+import { modifierListPlugin } from './plugins/modifier-list.mjs';
 import { modifierNotationPlugin } from './plugins/modifier-notation.mjs';
 import apiConfig from '../api/typedoc-sidebar.json' with { type: 'json' };
 
@@ -108,6 +109,7 @@ export default defineConfig({
       });
       md.use(tabsMarkdownPlugin);
       md.use(modifierOrderPlugin);
+      md.use(modifierListPlugin);
       md.use(modifierNotationPlugin);
 
       // Resolve *: links before VitePress renders and checks Markdown links.
