@@ -34,6 +34,36 @@ Try rolling it below. You can also edit the notation to experiment with differen
 
 For more room to experiment, open the [dice playground](tools:playground) to try your own notation, combine modifiers and explore the results.
 
+## Reading modifier notation
+
+The `Notation:` labels in the modifier reference describe the syntax of a modifier. They use these conventions to show which characters to enter and which parts can be omitted or replaced:
+
+* `<name>` — Replace the placeholder with a value, without the angle brackets.
+* `[x]` — An optional part. Nested brackets represent optional parts within optional parts.
+* `x|y` — Alternatives; choose only one.
+* `{x|y}` — A required choice.
+* `[x|y]` — An optional choice.
+* `...` — The preceding part can be repeated.
+* All other characters are literal, including parentheses. Enter them exactly as shown.
+
+For example, the [Keep modifier](modifiers.md#keep) has the following declaration:
+
+**Notation:** :modifier-notation keep:
+
+The `k` is required, `h` or `l` is optional, and you must supply either a count or an expression in parentheses. Valid examples include `k2`, `kh2`, `kl1` and `k(d4)`.
+
+The placeholders used in modifier labels include:
+
+* `<number>` — A number, which may be negative or fractional where supported.
+* `<count>` — A positive whole number written without leading zeros.
+* `<limit>` — A limit on repetitions or generations.
+* `<amount>` — A number of extra or replacement dice, or the weight of a target condition.
+* `<size>` — A matching-set size (a safe integer of at least 2).
+* `<cp>` — A [compare point](modifiers.md#compare-point), such as `>=5`.
+* `<expression>` — A valid dice notation expression.
+
+See each modifier for its argument limits and defaults. The brackets, braces, pipes and angle brackets in these declarations are documentation conventions only, not characters to copy into a roll.
+
 ## Notation reference
 
 The following pages explain the different parts of the notation and how to combine them:

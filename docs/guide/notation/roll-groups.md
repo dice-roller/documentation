@@ -66,6 +66,8 @@ Groups support [Map](#map), [Keep](#keep), [Drop](#drop), [Target Success](#targ
 
 Their notation matches the corresponding [dice modifiers](modifiers.md), but their behaviour depends on whether they are applied to individual dice or a group.
 
+See [reading modifier notation](index.md#reading-modifier-notation) for the conventions used in the `Notation:` labels below.
+
 Modifiers inside the braces apply to the dice or groups they follow. Modifiers after the closing brace apply to the outer group:
 
 ```javascript
@@ -84,7 +86,7 @@ Their position in the notation does not change this order.
 
 ### Map <Badge text="New in v6" vertical="middle"/>
 
-**Notation:** `map(expression)`
+**Notation:** :modifier-notation map:
 
 **Order:** :modifier-order map:
 
@@ -112,7 +114,7 @@ For groups with multiple sub-rolls, Keep and Drop compare the mapped member tota
 
 ### Keep
 
-**Notation:** `k{n}` / `kh{n}` / `kl{n}`
+**Notation:** :modifier-notation keep:
 
 **Order:** :modifier-order keep:
 
@@ -187,7 +189,7 @@ If the d4 rolls `2`, Keep selects the two highest individual dice across the d6s
 
 ### Drop
 
-**Notation:** `d{n}` / `dh{n}` / `dl{n}`
+**Notation:** :modifier-notation drop:
 
 **Order:** :modifier-order drop:
 
@@ -252,7 +254,7 @@ If the d2 rolls `2`, Drop excludes the two sub-rolls with the lowest totals. The
 
 ### Target success / Dice pool
 
-**Notation:** `{cp}[:amount][#[size]]`
+**Notation:** :modifier-notation target-success:
 
 **Order:** :modifier-order target:
 
@@ -299,7 +301,7 @@ Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) do not contribute to the su
 
 ### Target failure / Dice pool
 
-**Notation:** `f{cp}[:amount][#[size]]`
+**Notation:** :modifier-notation target-failure:
 
 **Order:** :modifier-order target:
 
@@ -399,7 +401,7 @@ The [dice-level matching rules](modifiers.md#matching-successes) also apply here
 
 ### Sort
 
-**Notation:** `s` / `sa` / `sd`
+**Notation:** :modifier-notation sort:
 
 **Order:** :modifier-order sort:
 

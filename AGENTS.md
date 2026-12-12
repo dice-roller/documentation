@@ -3,6 +3,10 @@
 - Always use the `javascript` language identifier for fenced code blocks containing dice notation, so syntax highlighting is consistent.
 - Use a space before roll descriptions by default. Whitespace is optional; when demonstrating both forms, show the spaced form first.
 
+## JavaScript guidelines
+
+- Use template literals for strings containing variable interpolation instead of concatenating strings with `+`.
+
 ## Modifier notation declarations
 
 Use the following command-line-style syntax conventions for every `**Notation:**` label documenting a modifier, including on roll group pages. These conventions describe the syntax; they are not dice notation themselves. Do not apply them to actual roll examples, playground inputs, or other notation in the documentation.
