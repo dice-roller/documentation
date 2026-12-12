@@ -32,7 +32,17 @@ Defined in: [src/ast/nodes.ts:339](https://github.com/dice-roller/rpg-dice-rolle
 
 Defined in: [src/ast/nodes.ts:341](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L341)
 
-Maximum additional re-rolls per die; omitted limits use the context cap.
+Maximum additional generations per die, or across the pool with matching.
+
+***
+
+### matchSize?
+
+> `readonly` `optional` **matchSize?**: [`MatchSize`](../type-aliases/MatchSize.md)
+
+Defined in: [src/ast/nodes.ts:345](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L345)
+
+Require complete equal-valued sets in each generation. Bare `#` uses "any".
 
 ***
 

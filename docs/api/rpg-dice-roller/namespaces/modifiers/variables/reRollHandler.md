@@ -4,7 +4,7 @@
 
 > `const` **reRollHandler**: [`ModifierHandler`](../interfaces/ModifierHandler.md)\<[`ReRollNode`](../../ast/interfaces/ReRollNode.md)\>
 
-Defined in: [src/modifiers/handlers/re-roll.ts:27](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/re-roll.ts#L27)
+Defined in: [src/modifiers/handlers/re-roll.ts:35](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/re-roll.ts#L35)
 
 `r`, `ro` and numeric limits: re-roll rolls that match the compare point (the die's min by
 default). `:amount` replaces each match with that many children, visited depth-first.
@@ -16,7 +16,10 @@ at the per-die limit. `ro` re-rolls once (flag `re-roll-once`). When the per-poo
 budget is spent, a match with no replacement remains terminal; partially generated branches keep
 their terminal descendants and omit unrolled siblings.
 
+With `#size` or `#`, replace complete sets atomically using `rollBatch`. Only new
+children participate in the next generation. Each inherits the triggering membership.
+
 ## Throws
 
-the pool die or `rollDie` is missing, or the die can only roll one value,
-  even if no roll matches
+the pool die or required draw callback is missing, or a
+  non-empty pool's die can only roll one value
