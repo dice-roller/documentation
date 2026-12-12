@@ -68,7 +68,7 @@ jobs:
       - name: Build documentation
         run: |
           npm ci
-          npm run test:playground-links
+          npm test
           npm run docs:build
 
       - uses: actions/upload-artifact@v4
