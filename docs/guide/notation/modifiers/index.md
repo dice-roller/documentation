@@ -120,7 +120,7 @@ With the default one-die amount, `d10!>0` produces one initial result and `1,000
 
 Repeating modifiers share the generated-roll allowance within the same pool, including discarded re-rolls. Each pool has a separate allowance. When it runs out, modifiers stop drawing dice and keep the results reached so far, even if a condition still matches or a duplicate remains. Ordinary Explode and Re-roll with `:amount` can produce fewer dice than requested if the allowance runs out part-way through. Matching-set explosions require enough allowance for a complete set, and `!m` requires enough for a complete batch.
 
-You can [configure these limits](../../usage/index.md#roll-limits) when creating a roll or roller. For example:
+You can [configure these limits](../../usage/roll-options.md#roll-limits) when creating a roll or roller. For example:
 
 ```javascript
 const result = new Roll('4d6!2:3', {
