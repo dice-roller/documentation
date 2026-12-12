@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
 import { diceRollerPlugin } from '@dice-roller/vitepress-plugin-dice-roller';
 import { modifierOrderPlugin } from './plugins/modifier-order.mjs';
+import { modifierListPlugin } from './plugins/modifier-list.mjs';
 import { modifierNotationPlugin } from './plugins/modifier-notation.mjs';
 import apiConfig from '../api/typedoc-sidebar.json' with { type: 'json' };
 
@@ -108,6 +109,7 @@ export default defineConfig({
       });
       md.use(tabsMarkdownPlugin);
       md.use(modifierOrderPlugin);
+      md.use(modifierListPlugin);
       md.use(modifierNotationPlugin);
 
       // Resolve *: links before VitePress renders and checks Markdown links.
@@ -241,7 +243,23 @@ export default defineConfig({
           items: [
             { text: 'What are notations?', link: '/guide/notation/' },
             { text: 'Dice', link: '/guide/notation/dice' },
-            { text: 'Modifiers', link: '/guide/notation/modifiers' },
+            {
+              text: 'Modifiers',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/guide/notation/modifiers/' },
+                { text: 'Min / Max', link: '/guide/notation/modifiers/min-max' },
+                { text: 'Matching-batch explode', link: '/guide/notation/modifiers/matching-batch-explode' },
+                { text: 'Explode', link: '/guide/notation/modifiers/explode' },
+                { text: 'Re-roll', link: '/guide/notation/modifiers/re-roll' },
+                { text: 'Unique', link: '/guide/notation/modifiers/unique' },
+                { text: 'Map', link: '/guide/notation/modifiers/map' },
+                { text: 'Keep / Drop', link: '/guide/notation/modifiers/keep-drop' },
+                { text: 'Target success / failure', link: '/guide/notation/modifiers/target' },
+                { text: 'Critical success / failure', link: '/guide/notation/modifiers/critical' },
+                { text: 'Sort', link: '/guide/notation/modifiers/sort' },
+              ],
+            },
             { text: 'Roll Groups', link: '/guide/notation/roll-groups' },
             { text: 'Roll Descriptions', link: '/guide/notation/roll-descriptions' },
             { text: 'Maths', link: '/guide/notation/maths' },

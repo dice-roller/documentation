@@ -8,7 +8,7 @@ By default, RPG Dice Roller generates each die result using its configured [rand
 
 Unlike a custom random engine, which must return signed 32-bit integers, a `drawDie` callback supplies the **finished face value** for a particular die. It can work synchronously or wait for an asynchronous result.
 
-All the normal notation rules still apply. The library handles [explosions](../notation/modifiers.md#explode), [re-rolls](../notation/modifiers.md#re-roll), [calculated dice](../notation/maths.md) and other modifiers, requesting additional faces whenever evaluation needs them. The callback only needs to supply valid values.
+All the normal notation rules still apply. The library handles [explosions](../notation/modifiers/explode.md), [re-rolls](../notation/modifiers/re-roll.md), [calculated dice](../notation/maths.md) and other modifiers, requesting additional faces whenever evaluation needs them. The callback only needs to supply valid values.
 
 ## Synchronous dice sources
 

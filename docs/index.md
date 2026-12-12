@@ -29,7 +29,7 @@ features:
     width: 48
     height: 48
   details: Keep the highest dice, reroll ones, explode on a maximum roll or count successes. Combine modifiers to express the mechanics your game uses.
-  link: /guide/notation/modifiers
+  link: /guide/notation/modifiers/
 - title: Make the results your own
   icon:
     src: /icons/scroll-quill.svg

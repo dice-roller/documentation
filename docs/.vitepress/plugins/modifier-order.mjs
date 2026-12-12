@@ -1,8 +1,6 @@
-import { modifiers } from '@dice-roller/rpg-dice-roller';
+import { modifierList } from '../modifiers.mjs';
 
 export function modifierOrderPlugin(md) {
-  const orders = new Map(modifiers.builtInModifierHandlers.map(({ name, order }) => [name, order]));
-
   md.inline.ruler.before('text', 'modifier-order', (state, silent) => {
     if (state.src[state.pos] !== ':') {
       return false;
@@ -14,7 +12,7 @@ export function modifierOrderPlugin(md) {
     }
 
     const name = match[1];
-    const order = orders.get(name);
+    const order = modifierList.find((modifier) => modifier.name === name)?.order;
     if (order === undefined) {
       const file = state.env.relativePath || state.env.path;
       throw new Error(`Unable to determine execution order for modifier "${name}"${file ? ` in ${file}` : ''}`);
