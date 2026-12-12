@@ -20,7 +20,7 @@ All modifiers on this page work with individual dice pools, but not all can be a
 Each modifier below indicates whether it supports groups. Supported modifiers link to their group-specific behaviour, which may differ from how they work with individual dice.
 :::
 
-The `Notation:` labels on this page use the [modifier notation conventions](index.md#reading-modifier-notation) to show required and optional parts. The examples use actual dice notation.
+The `Notation:` labels on this page use the [notation declaration conventions](index.md#reading-notation-declarations) to show required and optional parts. The examples use actual dice notation.
 
 ::: warning Modifier order
 Modifiers run in a specific execution order, regardless of where you place them in the notation.

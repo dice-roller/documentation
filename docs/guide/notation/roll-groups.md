@@ -66,7 +66,7 @@ Groups support [Map](#map), [Keep](#keep), [Drop](#drop), [Target Success](#targ
 
 Their notation matches the corresponding [dice modifiers](modifiers.md), but their behaviour depends on whether they are applied to individual dice or a group.
 
-See [reading modifier notation](index.md#reading-modifier-notation) for the conventions used in the `Notation:` labels below.
+See [reading notation declarations](index.md#reading-notation-declarations) for the conventions used in the `Notation:` labels below.
 
 Modifiers inside the braces apply to the dice or groups they follow. Modifiers after the closing brace apply to the outer group:
 
