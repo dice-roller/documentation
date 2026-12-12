@@ -138,7 +138,7 @@ export default defineConfig({
     ...((preview || docsVersion === 'next') ? [['meta', { name: 'robots', content: 'noindex, nofollow' }]] : []),
     ['style', {}, `
     :root {
-      --hero-background-image: url("${assetsUrl('backgrounds/background-04-light.png')}");
+      --hero-background-image: url("${assetsUrl('backgrounds/background-04-light.webp')}");
     }
     
     :root.dark {
