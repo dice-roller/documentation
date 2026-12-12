@@ -297,7 +297,7 @@ const roll = Roll.import({
 console.log(roll.total); // 9
 ```
 
-For a [target success modifier](../notation/modifiers.md#target-success-dice-pool), use `calculationValue` to record how much each die counts towards the total. The die that rolled `5` counts as one success and the die that rolled `2` counts as zero.
+For a [target success modifier](../notation/modifiers/target.md#target-success-dice-pool), use `calculationValue` to record how much each die counts towards the total. The die that rolled `5` counts as one success and the die that rolled `2` counts as zero.
 
 ```javascript
 const roll = Roll.import({

@@ -23,7 +23,7 @@ Enclose your expressions in `{ ... }`:
 
 Here, the three sub-rolls have totals of `14`, `11` and `1`, giving a group total of `26`.
 
-Sub-rolls can include [mathematical expressions](maths.md) and [dice modifiers](modifiers.md):
+Sub-rolls can include [mathematical expressions](maths.md) and [dice modifiers](modifiers/index.md):
 
 ```javascript
 {2d6+3, d20*2, 4d6kh3}
@@ -64,7 +64,7 @@ Add a group modifier after the closing brace:
 
 Groups support [Map](#map), [Keep](#keep), [Drop](#drop), [Target Success](#target-success-dice-pool), [Target Failure](#target-failure-dice-pool) and [Sort](#sort).
 
-Their notation matches the corresponding [dice modifiers](modifiers.md), but their behaviour depends on whether they are applied to individual dice or a group.
+Their notation matches the corresponding [dice modifiers](modifiers/index.md), but their behaviour depends on whether they are applied to individual dice or a group.
 
 See [reading notation declarations](index.md#reading-notation-declarations) for the conventions used in the `Notation:` labels below.
 
@@ -74,7 +74,7 @@ Modifiers inside the braces apply to the dice or groups they follow. Modifiers a
 {4d6kh3, 2d10}k1
 ```
 
-Here, [Keep](modifiers.md#keep) first selects the highest three results from `4d6`. The group-level [Keep](#keep) then compares that sub-roll's total with the total of `2d10`, keeping whichever is higher.
+Here, [Keep](modifiers/keep-drop.md#keep) first selects the highest three results from `4d6`. The group-level [Keep](#keep) then compares that sub-roll's total with the total of `2d10`, keeping whichever is higher.
 
 ::: warning Modifier order
 Each sub-roll is evaluated, including its own modifiers, before the group modifiers are applied.
@@ -90,7 +90,7 @@ Their position in the notation does not change this order.
 
 **Order:** :modifier-order map:
 
-Apply an expression to the total of each immediate sub-roll, even when the group contains only one member. Unlike the [dice-level Map modifier](modifiers.md#map), this does not transform the individual dice inside a sub-roll.
+Apply an expression to the total of each immediate sub-roll, even when the group contains only one member. Unlike the [dice-level Map modifier](modifiers/map.md), this does not transform the individual dice inside a sub-roll.
 
 ```javascript
 4d6map($$value * $$value)   // Square each die individually
@@ -120,7 +120,7 @@ For groups with multiple sub-rolls, Keep and Drop compare the mapped member tota
 
 Keep the specified number of highest or lowest results, excluding the rest from the total.
 
-As with the [dice-level Keep modifier](modifiers.md#keep), `kh` keeps the highest values, `kl` keeps the lowest, and `k` defaults to highest.
+As with the [dice-level Keep modifier](modifiers/keep-drop.md#keep), `kh` keeps the highest values, `kl` keeps the lowest, and `k` defaults to highest.
 
 The results being compared depend on the number of sub-rolls. See the [Map compatibility warning](#map) when combining these modifiers.
 
@@ -165,12 +165,12 @@ Keep and [Drop](#drop) both consider all eligible results, including those alrea
 
 For a single sub-roll, they both select from the individual dice. For multiple sub-rolls, they both select from the whole sub-rolls.
 
-See the [Keep and Drop explanation](modifiers.md#keep) for examples of how this can affect the total.
+See the [Keep and Drop explanation](modifiers/keep-drop.md#keep) for examples of how this can affect the total.
 :::
 
 #### Calculated keep count <Badge text="New in v6" vertical="middle"/>
 
-Use a parenthesised expression after Keep, just as you would for a [dice pool](modifiers.md#calculated-keep-count). The group’s sub-rolls are evaluated first, then the count is evaluated once when the modifier runs.
+Use a parenthesised expression after Keep, just as you would for a [dice pool](modifiers/keep-drop.md#calculated-keep-count). The group’s sub-rolls are evaluated first, then the count is evaluated once when the modifier runs.
 
 ```javascript
 // Roll a d4 for the number of dice to keep across both pools
@@ -195,7 +195,7 @@ If the d4 rolls `2`, Keep selects the two highest individual dice across the d6s
 
 Exclude the specified number of highest or lowest results from the total.
 
-As with the [dice-level Drop modifier](modifiers.md#drop), `dh` drops the highest values, `dl` drops the lowest, and `d` defaults to lowest.
+As with the [dice-level Drop modifier](modifiers/keep-drop.md#drop), `dh` drops the highest values, `dl` drops the lowest, and `d` defaults to lowest.
 
 This is the opposite of [Keep](#keep). See the [Map compatibility warning](#map) when combining these modifiers.
 
@@ -235,7 +235,7 @@ The calculation includes any maths within each sub-roll:
 
 #### Calculated drop count <Badge text="New in v6" vertical="middle"/>
 
-Use a parenthesised expression after Drop to decide how many results to exclude. The count follows the same rules as a [calculated drop count on a dice pool](modifiers.md#calculated-drop-count).
+Use a parenthesised expression after Drop to decide how many results to exclude. The count follows the same rules as a [calculated drop count on a dice pool](modifiers/keep-drop.md#calculated-drop-count).
 
 ```javascript
 // Roll a d2 for the number of sub-rolls to drop by total
@@ -260,7 +260,7 @@ If the d2 rolls `2`, Drop excludes the two sub-rolls with the lowest totals. The
 
 Count sub-rolls whose totals meet a condition, rather than adding their totals together.
 
-Add a [compare point](modifiers.md#compare-point) after the group. Each matching sub-roll contributes `1` success; other sub-rolls contribute `0`.
+Add a [compare point](modifiers/index.md#compare-points) after the group. Each matching sub-roll contributes `1` success; other sub-rolls contribute `0`.
 
 To score only complete sets of equal sub-roll totals, use a [matching target](#matching-targets).
 
@@ -307,7 +307,7 @@ Sub-rolls excluded by [Keep](#keep) or [Drop](#drop) do not contribute to the su
 
 Subtract failures when counting successful sub-rolls.
 
-Start with a [target success condition](#target-success-dice-pool), then add `f` followed by a [compare point](modifiers.md#compare-point). Keep all target conditions together:
+Start with a [target success condition](#target-success-dice-pool), then add `f` followed by a [compare point](modifiers/index.md#compare-points). Keep all target conditions together:
 
 ```javascript
 {3d10+5}>30f<15
@@ -356,7 +356,7 @@ As with [Target Success](#target-success-dice-pool), sub-rolls excluded by [Keep
 
 ### Weighted targets <Badge text="New in v6" vertical="middle"/>
 
-Groups support the same [weighted successes](modifiers.md#weighted-successes) and [weighted failures](modifiers.md#weighted-failures) as individual dice. Add `:amount` after a condition to choose its contribution. The amount must be a whole number from `1` to `10`, and defaults to `1`.
+Groups support the same [weighted successes](modifiers/target.md#weighted-successes) and [weighted failures](modifiers/target.md#weighted-failures) as individual dice. Add `:amount` after a condition to choose its contribution. The amount must be a whole number from `1` to `10`, and defaults to `1`.
 
 Each condition checks a complete sub-roll total, even for a group containing only one sub-roll:
 
@@ -397,7 +397,7 @@ In the first example, the two sub-rolls totalling `10` contribute two successes 
 {10,7,10,2,10}>=6=10:2# // All three 10s form one set, for seven successes including the 7
 ```
 
-The [dice-level matching rules](modifiers.md#matching-successes) also apply here. Later conditions claim complete sets first, and any unclaimed sub-roll can still score under an earlier condition.
+The [dice-level matching rules](modifiers/target.md#matching-successes) also apply here. Later conditions claim complete sets first, and any unclaimed sub-roll can still score under an earlier condition.
 
 ### Sort
 
@@ -407,7 +407,7 @@ The [dice-level matching rules](modifiers.md#matching-successes) also apply here
 
 Sort sub-rolls by their totals and sort the individual results within each set of dice.
 
-As with the [dice-level Sort modifier](modifiers.md#sort), `sa` sorts in ascending order, `sd` sorts in descending order, and `s` defaults to ascending.
+As with the [dice-level Sort modifier](modifiers/sort.md), `sa` sorts in ascending order, `sd` sorts in descending order, and `s` defaults to ascending.
 
 Sorting changes the display order without changing the total.
 

@@ -270,11 +270,11 @@ const expression = ast.pool(2, 6, {
 console.log(ast.nodeToNotation(expression)); // '2d6!>=5'
 ```
 
-For [matching-set explosions](../notation/modifiers.md#matching-set-explosions), use `ast.explode({ matchSize: 2 })` for `!#2` or `ast.explode({ matchSize: 'any' })` for bare `!#`. Combine `matchSize` with `comparePoint`, `limit` or `amount` in the same options object.
+For [matching-set explosions](../notation/modifiers/explode.md#matching-set-explosions), use `ast.explode({ matchSize: 2 })` for `!#2` or `ast.explode({ matchSize: 'any' })` for bare `!#`. Combine `matchSize` with `comparePoint`, `limit` or `amount` in the same options object.
 
 You can supply multiple modifiers in the array. As with notation strings, modifiers run in their configured execution order, which needn't be the order they appear in the array.
 
-The [modifier notation guide](../notation/modifiers.md) explains each modifier's behaviour. See the [AST API reference](../../api/rpg-dice-roller/namespaces/ast/index.md) for the available modifier builders and their arguments.
+The [modifier notation guide](../notation/modifiers/index.md) explains each modifier's behaviour. See the [AST API reference](../../api/rpg-dice-roller/namespaces/ast/index.md) for the available modifier builders and their arguments.
 
 ### Maths and nested expressions
 

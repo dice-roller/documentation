@@ -1,8 +1,8 @@
 # Modifiers
 
-Modifiers change how dice results are handled. For example, you can [keep the highest dice](../notation/modifiers.md#keep), [re-roll](../notation/modifiers.md#re-roll) certain results or [explode](../notation/modifiers.md#explode) a die when it rolls its maximum value.
+Modifiers change how dice results are handled. For example, you can [keep the highest dice](../notation/modifiers/keep-drop.md#keep), [re-roll](../notation/modifiers/re-roll.md) certain results or [explode](../notation/modifiers/explode.md) a die when it rolls its maximum value.
 
-All of the built-in modifiers work automatically when you use them in [dice notation](../notation/modifiers.md):
+All of the built-in modifiers work automatically when you use them in [dice notation](../notation/modifiers/index.md):
 
 ```javascript
 const roll = new Roll('4d6kh3');
@@ -16,21 +16,7 @@ Modifiers run in a defined order, **regardless of the order you write them in**.
 
 Each modifier has a handler with an `order` property. Handlers run from the lowest order to the highest:
 
-| Modifier | Default order |
-| --- | ---: |
-| [Min](../notation/modifiers.md#min) | :modifier-order min: |
-| [Max](../notation/modifiers.md#max) | :modifier-order max: |
-| [Matching-batch explode](../notation/modifiers.md#matching-batch-explode) | :modifier-order explode-matching-batch: |
-| [Explode](../notation/modifiers.md#explode) | :modifier-order explode: |
-| [Re-roll](../notation/modifiers.md#re-roll) | :modifier-order re-roll: |
-| [Unique](../notation/modifiers.md#unique) | :modifier-order unique: |
-| [Map](../notation/modifiers.md#map) | :modifier-order map: |
-| [Keep](../notation/modifiers.md#keep) | :modifier-order keep: |
-| [Drop](../notation/modifiers.md#drop) | :modifier-order drop: |
-| [Target success / failure](../notation/modifiers.md#target-success-dice-pool) | :modifier-order target: |
-| [Critical success](../notation/modifiers.md#critical-success) | :modifier-order critical-success: |
-| [Critical failure](../notation/modifiers.md#critical-failure) | :modifier-order critical-failure: |
-| [Sort](../notation/modifiers.md#sort) | :modifier-order sort: |
+:modifier-list:
 
 For example, `4d6kh3!` and `4d6!kh3` use the same execution order: Explode runs before Keep.
 
@@ -111,7 +97,7 @@ You can replace an existing handler by registering another one with the same nam
 
 ### Adapt an existing handler
 
-Suppose you want the [Sort](../notation/modifiers.md#sort) modifier to put dropped dice at the end, rather than sorting them alongside the included dice.
+Suppose you want the [Sort](../notation/modifiers/sort.md) modifier to put dropped dice at the end, rather than sorting them alongside the included dice.
 
 You can reuse the built-in sorting behaviour and then move excluded results to the end:
 
@@ -214,7 +200,7 @@ A handler supports these properties:
 | `apply(items, input)` | Receives results and returns an updated array, or is a generator that returns an array after requesting extra dice. |
 | `groupHandling` | Optional setting for how to handle dice inside roll groups. |
 
-The `input` argument includes the modifier options (`input.modifier`) and the roll context (`input.ctx`). For a [calculated keep or drop count](../notation/modifiers.md#calculated-keep-count), the evaluator calculates the count before calling the handler. For example, both `4d6kh(1+1)` and `4d6kh2` pass `2` as `input.modifier.qty`. The original expression stays on the AST, and its evaluated result is stored in `modifierArguments` on the pool or group result.
+The `input` argument includes the modifier options (`input.modifier`) and the roll context (`input.ctx`). For a [calculated keep or drop count](../notation/modifiers/keep-drop.md#calculated-keep-count), the evaluator calculates the count before calling the handler. For example, both `4d6kh(1+1)` and `4d6kh2` pass `2` as `input.modifier.qty`. The original expression stays on the AST, and its evaluated result is stored in `modifierArguments` on the pool or group result.
 
 For a dice pool, `input.die` is the pool's die. To request additional dice, implement `*apply(items, input)` as a generator and use `yield* input.rollDie()` for one die or `yield* input.rollBatch(count)` for an entire batch. Both work with synchronous and asynchronous [external dice sources](external-dice.md#custom-modifier-handlers) and draw from the same [per-pool `maxGeneratedRolls` budget](../usage/index.md#roll-limits). When the remaining budget cannot cover a request, the helper returns `undefined` without rolling (or, for batches, without rolling any of the batch). Return the results accumulated so far when the budget stops a repeating modifier.
 

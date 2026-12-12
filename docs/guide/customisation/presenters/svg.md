@@ -297,7 +297,7 @@ Dropped dice or group members are still faded and crossed out. Set `showModifier
 
 ### Mapped results
 
-The [map modifier](../../notation/modifiers.md#map) displays a DNA icon on each mapped die or immediate group member. By default, dice show their mapped values, while group members show their original expressions followed by their mapped values.
+The [map modifier](../../notation/modifiers/map.md) displays a DNA icon on each mapped die or immediate group member. By default, dice show their mapped values, while group members show their original expressions followed by their mapped values.
 
 ```javascript
 const roll = new Roll('2d6map($$value + d8)');
@@ -376,7 +376,7 @@ Set both hover opacity variables to `0` to hide region highlights while retainin
 
 ### Matching-set highlights
 
-The SVG presenter labels [matching set memberships](../../usage/working-with-results.md#matching-set-memberships) **Set A**, **Set B**, and so on within each pool or group. Hover or focus an item to highlight the members of every set it belongs to. A compound result from a [matching-set explosion](../../notation/modifiers.md#matching-set-explosions) can show several labels when its descendants triggered different sets.
+The SVG presenter labels [matching set memberships](../../usage/working-with-results.md#matching-set-memberships) **Set A**, **Set B**, and so on within each pool or group. Hover or focus an item to highlight the members of every set it belongs to. A compound result from a [matching-set explosion](../../notation/modifiers/explode.md#matching-set-explosions) can show several labels when its descendants triggered different sets.
 
 Set `showModifierLabels: false` to hide the visible labels while keeping the matching set details in tooltips. Use `--matching-set-highlight-color` to change the dashed outline colour.
 

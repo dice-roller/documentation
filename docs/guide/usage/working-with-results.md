@@ -116,7 +116,7 @@ These values are normally the same for a die without modifiers, apart from `useI
 
 #### Modified values
 
-A modifier can change the value of a die without losing its original value. For example, with `d6min3`, a roll of `1` is raised to `3` by the [Min modifier](../notation/modifiers.md#min):
+A modifier can change the value of a die without losing its original value. For example, with `d6min3`, a roll of `1` is raised to `3` by the [Min modifier](../notation/modifiers/min-max.md#min):
 
 | Property | Example value |
 | --- | --- |
@@ -142,7 +142,7 @@ Suppose the dice roll `2`, `5` and `6`:
 
 The total is `2`, not `13`. Weighted targets and failures can also produce contributions greater than one or less than zero.
 
-[Keep](../notation/modifiers.md#keep) and [Drop](../notation/modifiers.md#drop) exclude dice using `useInTotal`. Dropped dice remain in the pool's results; their `calculationValue` needn't be zero.
+[Keep](../notation/modifiers/keep-drop.md#keep) and [Drop](../notation/modifiers/keep-drop.md#drop) exclude dice using `useInTotal`. Dropped dice remain in the pool's results; their `calculationValue` needn't be zero.
 
 To retrieve the dice that are included in a pool total:
 
@@ -170,7 +170,7 @@ if (roll.result.type === 'pool') {
 }
 ```
 
-A result can have several flags. Flags alone don't determine its contribution: use `calculationValue` and `useInTotal` for scoring. For a list of built-in modifiers and their behaviour, see [Modifiers](../notation/modifiers.md).
+A result can have several flags. Flags alone don't determine its contribution: use `calculationValue` and `useInTotal` for scoring. For a list of built-in modifiers and their behaviour, see [Modifiers](../notation/modifiers/index.md).
 
 ### Roll groups
 
@@ -194,7 +194,7 @@ Some group modifiers operate on the dice within a member instead (see [Roll grou
 
 ### Matching set memberships
 
-[Matching targets](../notation/modifiers.md#matching-successes), [matching criticals](../notation/modifiers.md#matching-critical-successes) and [matching-set explosions](../notation/modifiers.md#matching-set-explosions) record memberships in `matchingSets` on the matching die or group member. The property is omitted when the item has no memberships. Memberships stay with their items through sorting and are listed in evaluation order.
+[Matching targets](../notation/modifiers/target.md#matching-successes), [matching criticals](../notation/modifiers/critical.md#matching-critical-successes) and [matching-set explosions](../notation/modifiers/explode.md#matching-set-explosions) record memberships in `matchingSets` on the matching die or group member. The property is omitted when the item has no memberships. Memberships stay with their items through sorting and are listed in evaluation order.
 
 | Property | Description |
 | --- | --- |

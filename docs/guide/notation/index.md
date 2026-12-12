@@ -47,7 +47,7 @@ The `Notation:` labels in the dice and modifier references describe their syntax
 * `"x"` — Literal characters that would otherwise have a special meaning in a declaration, such as `"{"`, `"}"` and `"..."`. Enter the characters inside the quotes, not the quotes themselves.
 * All other characters are literal, including parentheses. Enter them exactly as shown.
 
-For example, the [Keep modifier](modifiers.md#keep) has the following declaration:
+For example, the [Keep modifier](modifiers/keep-drop.md#keep) has the following declaration:
 
 **Notation:** :modifier-notation keep:
 
@@ -63,7 +63,7 @@ The placeholders used in notation labels include:
 * `<limit>` — A limit on repetitions or generations.
 * `<amount>` — A number of extra or replacement dice, or the weight of a target condition.
 * `<size>` — A matching-set size (a safe integer of at least 2).
-* `<cp>` — A [compare point](modifiers.md#compare-point), such as `>=5`.
+* `<cp>` — A [compare point](modifiers/index.md#compare-points), such as `>=5`.
 * `<expression>` — A valid dice notation expression.
 
 See each dice type or modifier for its argument limits and defaults. Unquoted brackets, braces, pipes, angle brackets and repetition ellipses used as syntax markers are documentation conventions only. Quoted literal characters are part of the actual dice notation.
@@ -73,7 +73,7 @@ See each dice type or modifier for its argument limits and defaults. Unquoted br
 The following pages explain the different parts of the notation and how to combine them:
 
 * [Dice](dice.md) — Choose which dice to roll, including standard, percentile, Fudge, range and face dice.
-* [Modifiers](modifiers.md) — Change how rolls behave, with rules such as exploding, re-rolling, and keeping or dropping results.
+* [Modifiers](modifiers/index.md) — Change how rolls behave, with rules such as exploding, re-rolling, and keeping or dropping results.
 * [Roll groups](roll-groups.md) — Combine roll expressions into a group and apply modifiers to the group.
 * [Roll descriptions](roll-descriptions.md) — Add labels or descriptions to identify your rolls.
 * [Maths](maths.md) — Combine dice rolls with arithmetic, parentheses and mathematical functions.

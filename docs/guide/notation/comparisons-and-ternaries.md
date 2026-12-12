@@ -34,14 +34,14 @@ To use the result of a comparison in a calculation, group the whole comparison i
 
 ### Comparing dice totals
 
-Put parentheses around the dice on the left of the operator to compare their total. A [target success modifier](modifiers.md#target-success-dice-pool) after a dice pool counts matching results.
+Put parentheses around the dice on the left of the operator to compare their total. A [target success modifier](modifiers/target.md#target-success-dice-pool) after a dice pool counts matching results.
 
 | Notation | What it checks | Result if both dice roll `3` |
 | --- | --- | --- |
 | `2d6>=5` | Whether each die rolls at least `5` | `0` successes |
 | `(2d6)>=5` | Whether the two dice add up to at least `5` | `1`, because `6 >= 5` |
 
-The parentheses also matter with `!=`. For example, `(d6)!=3` checks whether the roll differs from `3`, while `d6!=3` [explodes](modifiers.md#explode) on a roll of `3`.
+The parentheses also matter with `!=`. For example, `(d6)!=3` checks whether the roll differs from `3`, while `d6!=3` [explodes](modifiers/explode.md) on a roll of `3`.
 
 ## Ternary operators
 

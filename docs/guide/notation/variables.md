@@ -83,7 +83,7 @@ If the die rolls `4`, the condition evaluates to `3` and the first branch gives 
 
 ### Map expressions
 
-Inside a [Map modifier](modifiers.md#map), the following built-in variables are available:
+Inside a [Map modifier](modifiers/map.md), the following built-in variables are available:
 
 | Variable | Value |
 | --- | --- |

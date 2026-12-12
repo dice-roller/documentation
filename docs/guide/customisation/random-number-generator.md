@@ -12,7 +12,7 @@ const roll = new Roll('4d6');
 
 **You only need to choose a different random engine if you want to change where the random numbers come from.** For example, you might want repeatable rolls for testing, or a cryptographically secure source of randomness.
 
-An *engine* generates the random numbers used by the library. The same engine is used for the dice and any additional rolls triggered by modifiers, such as [Explode](../notation/modifiers.md#explode) and [Re-roll](../notation/modifiers.md#re-roll).
+An *engine* generates the random numbers used by the library. The same engine is used for the dice and any additional rolls triggered by modifiers, such as [Explode](../notation/modifiers/explode.md) and [Re-roll](../notation/modifiers/re-roll.md).
 
 If you already have the **finished face values** from physical dice, a graphical roller or a remote service, use an [external dice source](external-dice.md) instead. The `drawDie` option accepts synchronous or asynchronous callbacks, without requiring your source to implement a random-number engine.
 

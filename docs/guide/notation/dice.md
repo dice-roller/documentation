@@ -1,6 +1,6 @@
 # Dice
 
-Dice notation tells the library how many dice to roll and which type to use. The results are added together to produce a total, unless you apply [modifiers](modifiers.md) that change how they are counted.
+Dice notation tells the library how many dice to roll and which type to use. The results are added together to produce a total, unless you apply [modifiers](modifiers/index.md) that change how they are counted.
 
 To change how existing dice behave or create your own dice, see [Custom dice](../customisation/dice.md).
 
@@ -160,7 +160,7 @@ Repeat a value to make it more likely. For example, `d{1,1,2}` has three equally
 | `1` | 2 | 2 in 3 |
 | `2` | 1 | 1 in 3 |
 
-This changes the chance of rolling a value, rather than how much it contributes to the total. To make a result count as more than one success, use [weighted targets](modifiers.md#weighted-successes).
+This changes the chance of rolling a value, rather than how much it contributes to the total. To make a result count as more than one success, use [weighted targets](modifiers/target.md#weighted-successes).
 
 ::: roller 4d{1,1,2} :::
 
@@ -172,7 +172,7 @@ Signed numbers, decimals and spaces inside the braces are allowed. Use ordinary 
 
 ### Using modifiers and maths
 
-Range and face dice work with [modifiers](modifiers.md) and [maths](maths.md) just like other dice:
+Range and face dice work with [modifiers](modifiers/index.md) and [maths](maths.md) just like other dice:
 
 ```javascript
 4d{0...2}kh3    // Keep the highest three results

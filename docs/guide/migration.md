@@ -485,7 +485,7 @@ const roller = new Roller({ modifiers: customModifiers });
 :::
 
 The v6 configuration only applies to rolls using that registry.
-Recheck custom order values: v6 introduces Matching-batch explode before Explode and Map before Keep and Drop, changing the default numeric order of later handlers. See the [modifier execution order](notation/modifiers.md) for the current defaults.
+Recheck custom order values: v6 introduces Matching-batch explode before Explode and Map before Keep and Drop, changing the default numeric order of later handlers. See the [modifier execution order](notation/modifiers/index.md) for the current defaults.
 
 To migrate a custom modifier implementation, write a handler rather than extending the v5 `Modifier` or `ComparisonModifier` classes. Built-in modifier AST nodes can be created with builders such as `ast.explode()`, `ast.keep()` and `ast.target()`.
 
@@ -565,7 +565,7 @@ Success and failure rules can also be weighted with `:amount`, where the amount 
 
 Write all target rules together. For example, `4d6>=4f=1kh3` is valid, but `4d6>=4kh3f=1` is not.
 
-See [Target success](notation/modifiers.md#target-success-dice-pool) and [Target failure](notation/modifiers.md#target-failure-dice-pool).
+See [Target success](notation/modifiers/target.md#target-success-dice-pool) and [Target failure](notation/modifiers/target.md#target-failure-dice-pool).
 
 ### Critical success and failure
 
@@ -581,7 +581,7 @@ The configurable `maxIterations` limit caps repeating modifiers, and `maxGenerat
 
 If you've customised repeating behaviour or rely on exact sequences of random draws, test those expressions with the new evaluator.
 
-See [Repeating modifier limits](notation/modifiers.md#repeating-modifier-limits) and [Roll limits](usage/roll-options.md#roll-limits).
+See [Repeating modifier limits](notation/modifiers/index.md#repeating-modifier-limits) and [Roll limits](usage/roll-options.md#roll-limits).
 
 ### Custom faces and ranges
 

@@ -59,7 +59,7 @@ const ability = new Roll('4d6kh3');
 
 Each constructor call creates an independent roll with new results, even if the notation is the same.
 
-Notation supports [dice types](../notation/dice.md), [modifiers](../notation/modifiers.md), [roll groups](../notation/roll-groups.md), [maths](../notation/maths.md), [variables](../notation/variables.md) and more. See the [notation guide](../notation/index.md) to learn what you can roll.
+Notation supports [dice types](../notation/dice.md), [modifiers](../notation/modifiers/index.md), [roll groups](../notation/roll-groups.md), [maths](../notation/maths.md), [variables](../notation/variables.md) and more. See the [notation guide](../notation/index.md) to learn what you can roll.
 
 Use the [dice playground](tools:playground) to try different notation strings and inspect their roll results without changing your application code.
 

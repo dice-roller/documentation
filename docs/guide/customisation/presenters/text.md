@@ -44,7 +44,7 @@ The `qty:` and `sides:` labels distinguish the two parameters. Nested pools keep
 ((d4)d6)d10: (qty: ((qty: ([2]) = 2) -> [3, 4]) = 7) -> [1, 1, 1, 1, 1, 1, 1] = 7
 ```
 
-For [calculated keep and drop counts](../../notation/modifiers.md#calculated-keep-count), the label identifies which modifier used the roll. The count appears before the affected pool or group.
+For [calculated keep and drop counts](../../notation/modifiers/keep-drop.md#calculated-keep-count), the label identifies which modifier used the roll. The count appears before the affected pool or group.
 
 ```javascript
 4d6kh(d3): (keep-high qty: ([2]) = 2) -> [2d, 5, 3d, 6] = 11
