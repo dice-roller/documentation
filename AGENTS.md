@@ -29,7 +29,7 @@ Examples:
 - Face dice: `d"{"<value>[,<value>]..."}"`
 - Min: `min<number>`
 - Explode: `![<limit>][:<amount>][<cp>][#[<size>]]`
-- Re-roll: `r[o|<limit>][:<amount>][<cp>]` (before matching-set re-roll support; include the matching suffix when supported).
+- Re-roll: `r[o|<limit>][:<amount>][<cp>][#[<size>]]`
 - Keep: `k[h|l]{<count>|(<expression>)}`
 - Map: `map(<expression>)`
 - Critical success: `cs[<cp>][#[<size>]]`

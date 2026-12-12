@@ -68,6 +68,55 @@ The amount defaults to `1` and must be a positive safe integer without leading z
 d6r2:3<=2 // Replace each 1 or 2 with three dice, for up to two generations
 ```
 
-Each replacement inherits the remaining generation limit. All initial dice are rolled first, then replacements are generated one branch at a time, in the same order as [multiple dice per explosion](explode.md#multiple-dice-per-explosion).
+Without a matching suffix, each replacement inherits the remaining generation limit. All initial dice are rolled first, then replacements are generated one branch at a time, in the same order as [multiple dice per explosion](explode.md#multiple-dice-per-explosion).
 
 ::: roller 2d8ro:2=8 :::
+
+## Matching-set re-rolls
+
+Add `#size` or bare `#` after the optional compare point to re-roll sets of equal faces. Only included dice that meet the condition can match. **The default is still the lowest face**, so `6d6r#` only re-rolls ones. Use `6d6r>=1#` to include every face of a standard d6.
+
+| Notation | Behaviour |
+| --- | --- |
+| `6d6r#2` | Re-roll complete pairs of ones. A third one stays put. |
+| `6d6r>=4#3` | Re-roll complete triples of fours, fives or sixes. |
+| `6d6ro>=1#` | Re-roll every die showing a repeated face once. |
+| `6d6r2:3>=4#` | Draw three replacements per matching die for up to two generations. |
+
+A fixed size must be a safe integer of at least `2`. Sets never overlap. With five ones, `#2` selects two pairs and leaves one die alone. Bare `#` selects all five as one set. Each eligible face needs at least two occurrences to form a set.
+
+::: roller 6d6r2>=1# :::
+
+### Which dice can match again?
+
+The first generation includes results from earlier modifiers, including extra dice from [Explode](explode.md). After that, only the replacements drawn in the same generation can match each other.
+
+For example, start `6d6r>=1#` with `[1, 2, 1, 3, 2, 4]`.
+
+1. The ones draw `[5, 6]` and the twos draw `[3, 5]`. The original three and four stay in place.
+2. The next generation is `[5, 6, 3, 5]`. The two fives match even though they came from different sets. They draw `[2, 4]`.
+3. The two new dice differ, so rolling stops.
+
+```javascript
+6d6r>=1#: [2r, 3r, 6r, 3, 4r, 4] = 22
+```
+
+**Duplicates can remain.** The final threes and fours each come from different generations. Use [Unique](unique.md) to check later dice against earlier results instead.
+
+Sets draw in order of their first member, then in member order. Each die draws all its children together. The final results follow the original dice in order, with each child's descendants before the next sibling.
+
+### Amounts and limits
+
+The amount applies to each die. In `4d6ro:2#2`, starting with `[1, 3, 1, 2]`, the first one draws `[4, 5]` and the second draws `[2, 6]`. Both ones leave the pool.
+
+```javascript
+4d6ro:2#2: [4ro, 5ro, 3, 2ro, 6ro, 2] = 22
+```
+
+::: roller 6d6ro:2#2 :::
+
+Each replacement inherits its parent's [matching memberships](../../usage/working-with-results.md#matching-set-memberships). You can [highlight these sets in the SVG presenter](../../customisation/presenters/svg.md#matching-set-highlights). A single replacement keeps its parent's initial value. With several replacements, each child starts with its own rolled value.
+
+`ro` allows one replacement generation and `r2` allows two. All sets in one generation share that iteration. The initial roll does not count towards the limit. Without an explicit limit, `r` uses the configured [iteration limit](index.md#repeating-modifier-limits). If a whole set cannot fit in the remaining draw budget, it stays unchanged. A smaller set later in the same generation may still fit.
+
+A comparison after the suffix starts a [target](target.md). For example, `6d6r#2>=4` re-rolls pairs of ones, then counts results of four or more.

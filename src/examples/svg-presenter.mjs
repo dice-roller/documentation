@@ -29,10 +29,17 @@ const calculatedKeep = roll('5d6kh($keep + 1)', { keep: 2 });
 const calculatedDrop = roll('{2d6, 2d8, 2d10}dl(d2)');
 const ternary = roll('((d20) >= 10) ? (2d8 + $$condition) : (d4)');
 
+// Replay the cross-generation example from the re-roll guide.
+const faces = [1, 2, 1, 3, 2, 4, 5, 6, 3, 5, 2, 4].values();
+const matchingReRolls = new Roll('6d6r>=1#', {
+  drawDie: { drawMode: 'sync', callback: () => faces.next().value },
+});
+
 const mapped = roll('2d6map($$value + d8)');
 
 export const svgExamples = Object.fromEntries([
   ['shapes', shapes, { size: 90, noWrap: true, showNotation: false, showTotals: false }],
+  ['matching-rerolls', matchingReRolls, { size: 70, width: 700 }],
   ['hover', hover, { size: 65, width: 760 }],
   ['modifiers-corner', modifiers, { size: 90, width: 700, modifierIconPosition: 'corner' }],
   ['basic', basic, {}],

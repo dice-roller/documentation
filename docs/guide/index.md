@@ -44,7 +44,7 @@ Apply modifiers individually or combine them to build more complex rolls:
 * [Matching-set explosions](notation/modifiers/explode.md#matching-set-explosions) roll extra dice for eligible sets of equal faces within each generation. <Badge text="New in v6" vertical="middle"/>
 * [Matching-batch explode](notation/modifiers/matching-batch-explode.md) rolls another batch when every die in the batch has the same value. <Badge text="New in v6" vertical="middle"/>
 * [Keep](notation/modifiers/keep-drop.md#keep) or [drop](notation/modifiers/keep-drop.md#drop) results.
-* [Re-roll](notation/modifiers/re-roll.md) dice or require [unique results](notation/modifiers/unique.md).
+* [Re-roll](notation/modifiers/re-roll.md) individual dice, replace [matching sets](notation/modifiers/re-roll.md#matching-set-re-rolls) together or check for [duplicates](notation/modifiers/unique.md).
 * Count [successes](notation/modifiers/target.md#target-success-dice-pool) and [failures](notation/modifiers/target.md#target-failure-dice-pool).
 * Set [minimum](notation/modifiers/min-max.md#min) and [maximum](notation/modifiers/min-max.md#max) die results.
 * [Sort results](notation/modifiers/sort.md).
