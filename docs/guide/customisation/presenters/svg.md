@@ -378,6 +378,12 @@ Set both hover opacity variables to `0` to hide region highlights while retainin
 
 The SVG presenter labels [matching set memberships](../../usage/working-with-results.md#matching-set-memberships) **Set A**, **Set B**, and so on within each pool or group. Hover or focus an item to highlight the members of every set it belongs to. A compound result from a [matching-set explosion](../../notation/modifiers/explode.md#matching-set-explosions) can show several labels when its descendants triggered different sets.
 
+For [matching-set re-rolls](../../notation/modifiers/re-roll.md#matching-set-re-rolls), every replacement inherits its parent's labels. If a pair produces two replacements per die, all four dice share a label.
+
+In this example, the ones formed **Set A** and the twos formed **Set B**. Each set rolled a five, so the two fives formed **Set C**. Hover over the first die or use Tab to focus it. The outline shows the dice that share **Set A** or **Set C** with it.
+
+<SvgExample name="matching-rerolls" />
+
 Set `showModifierLabels: false` to hide the visible labels while keeping the matching set details in tooltips. Use `--matching-set-highlight-color` to change the dashed outline colour.
 
 ## Metadata

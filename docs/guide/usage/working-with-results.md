@@ -194,18 +194,20 @@ Some group modifiers operate on the dice within a member instead (see [Roll grou
 
 ### Matching set memberships
 
-[Matching targets](../notation/modifiers/target.md#matching-successes), [matching criticals](../notation/modifiers/critical.md#matching-critical-successes) and [matching-set explosions](../notation/modifiers/explode.md#matching-set-explosions) record memberships in `matchingSets` on the matching die or group member. The property is omitted when the item has no memberships. Memberships stay with their items through sorting and are listed in evaluation order.
+[Matching targets](../notation/modifiers/target.md#matching-successes), [matching criticals](../notation/modifiers/critical.md#matching-critical-successes), [matching-set explosions](../notation/modifiers/explode.md#matching-set-explosions) and [matching-set re-rolls](../notation/modifiers/re-roll.md#matching-set-re-rolls) record memberships in `matchingSets` on the matching die or group member. The property is omitted when the item has no memberships. Memberships stay with their items through sorting and are listed in evaluation order.
 
 | Property | Description |
 | --- | --- |
 | `modifierIndex` | Zero-based index of the modifier in the owning AST node's deduplicated modifier list. |
-| `setIndex` | Zero-based identifier within that modifier's application, unique across its rules or explosion generations. |
+| `setIndex` | Zero-based identifier within that modifier's application, unique across its rules or generations. |
 | `ruleIndex` | Zero-based index of the target rule that formed the set. Optional for modifiers without rules. |
 | `value` | The value the items shared when the set formed. |
 
 Use the owning pool or group, `modifierIndex` and `setIndex` together to identify a set. For a matching target on a roll group, the memberships are on the immediate group members. Use `calculationValue` and `useInTotal` to read the final contribution and inclusion state.
 
 Matching explosions record only sets that actually generated children. Their memberships have no `ruleIndex`. A penetrating child's membership stores the raw face used to match, even when its displayed value is one less. Compound results collect the distinct memberships of their original die and its descendants in draw order. Each stored membership identifies the set once, regardless of how many descendants participated.
+
+Re-rolls remove the original dice. Each replacement inherits earlier memberships and the set that triggered the replacement. In `2d6ro:2#2`, a pair of ones produces four dice that all share `{ modifierIndex: 0, setIndex: 0, value: 1 }`. Counting final dice with that membership would overstate the original set size. A skipped set adds no membership.
 
 ### Calculated dice quantities, sides and modifiers
 

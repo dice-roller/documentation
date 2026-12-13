@@ -111,14 +111,14 @@ d6r<>3 // Equivalent to d6r!=3
 
 | Setting | Default | Applies to |
 | --- | --- | --- |
-| `maxIterations` | `1,000` | Extra batches per pool for `!m`. Extra generations per pool for matching-set explosions. Generations per original die for ordinary Explode and Re-roll. Retries per result for Unique. |
+| `maxIterations` | `1,000` | Extra batches per pool for `!m`. Extra generations per pool for matching-set explosions and re-rolls. Generations per original die for ordinary Explode and Re-roll. Retries per result for Unique. |
 | `maxGeneratedRolls` | `1,000,000` | All additional dice rolled by repeating modifiers within one dice pool. |
 
 An explicit notation limit cannot exceed `maxIterations`: the lower value is used. Without a notation limit, `maxIterations` applies. The initial rolls do not count towards either repeating limit.
 
 With the default one-die amount, `d10!>0` produces one initial result and `1,000` extra results. An amount greater than one can generate many more dice within the same number of generations, so `maxGeneratedRolls` also caps the total work.
 
-Repeating modifiers share the generated-roll allowance within the same pool, including discarded re-rolls. Each pool has a separate allowance. When it runs out, modifiers stop drawing dice and keep the results reached so far, even if a condition still matches or a duplicate remains. Ordinary Explode and Re-roll with `:amount` can produce fewer dice than requested if the allowance runs out part-way through. Matching-set explosions require enough allowance for a complete set, and `!m` requires enough for a complete batch.
+Repeating modifiers share the generated-roll allowance within the same pool, including discarded re-rolls. Each pool has a separate allowance. When it runs out, modifiers stop drawing dice and keep the results reached so far, even if a condition still matches or a duplicate remains. Ordinary Explode and Re-roll with `:amount` can produce fewer dice than requested if the allowance runs out part-way through. Matching-set explosions and re-rolls require enough allowance for a complete set, and `!m` requires enough for a complete batch.
 
 You can [configure these limits](../../usage/roll-options.md#roll-limits) when creating a roll or roller. For example:
 

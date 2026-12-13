@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { modifiers } from '@dice-roller/rpg-dice-roller';
+import { modifiers, Roll } from '@dice-roller/rpg-dice-roller';
+import { SvgPresenter } from '@dice-roller/svg-presenter';
+import { svgExamples } from '../src/examples/svg-presenter.mjs';
 import { createMarkdownRenderer } from 'vitepress';
 import { buildModifierList, modifierList } from '../docs/.vitepress/modifiers.mjs';
 import { modifierListPlugin } from '../docs/.vitepress/plugins/modifier-list.mjs';
 import { modifierOrderPlugin } from '../docs/.vitepress/plugins/modifier-order.mjs';
+import { modifierNotationPlugin } from '../docs/.vitepress/plugins/modifier-notation.mjs';
 
 const handlers = modifiers.builtInModifierHandlers;
 const docs = new URL('../docs/', import.meta.url);
@@ -37,7 +40,7 @@ test('adding or removing a handler identifies the metadata that needs updating',
 const base = '/documentation/versions/next/';
 const md = await createMarkdownRenderer('docs', {
   config(renderer) {
-    renderer.use(modifierOrderPlugin).use(modifierListPlugin);
+    renderer.use(modifierNotationPlugin).use(modifierOrderPlugin).use(modifierListPlugin);
   },
 }, base);
 
@@ -103,4 +106,23 @@ test('modifier pages retain interactive rollers and guide links use the new dire
       assert.doesNotMatch(source, /\]\((?:\.\/)?modifiers\.md\b/, file);
     }
   }
+});
+
+test('the re-roll guide renders the matching suffix and reproduces its worked examples', () => {
+  const source = read(`${directory}re-roll.md`);
+  const declaration = source.match(/^\*\*Notation:\*\* (.+)$/m)[1];
+  assert.equal(md.renderInline(declaration),
+    '<code>r[o|&lt;limit&gt;][:&lt;amount&gt;][&lt;cp&gt;][#[&lt;size&gt;]]</code>');
+  const { target, options } = svgExamples['matching-rerolls'];
+  assert.ok(source.includes(target.toString()), target.toString());
+  const svg = target.present(new SvgPresenter(options));
+  const sets = Array.from(svg.matchAll(/data-matching-sets="([^"]+)"/g), (match) => match[1]);
+  assert.deepEqual(sets, ['0:0 0:2', '0:1', '0:0', '0:1 0:2']);
+
+  const faces = [1, 3, 1, 2, 4, 5, 2, 6];
+  const roll = new Roll('4d6ro:2#2', {
+    drawDie: { drawMode: 'sync', callback: () => faces.shift() },
+  });
+  assert.equal(faces.length, 0);
+  assert.ok(source.includes(roll.toString()), roll.toString());
 });

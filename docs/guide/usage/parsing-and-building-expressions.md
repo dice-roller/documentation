@@ -272,6 +272,15 @@ console.log(ast.nodeToNotation(expression)); // '2d6!>=5'
 
 For [matching-set explosions](../notation/modifiers/explode.md#matching-set-explosions), use `ast.explode({ matchSize: 2 })` for `!#2` or `ast.explode({ matchSize: 'any' })` for bare `!#`. Combine `matchSize` with `comparePoint`, `limit` or `amount` in the same options object.
 
+For [matching-set re-rolls](../notation/modifiers/re-roll.md#matching-set-re-rolls), use `ast.reRoll({ matchSize: 2 })` for pairs of the lowest face. To replace all repeated faces once, supply a comparison and use `'any'`:
+
+```javascript
+const pool = ast.pool(6, 6, {
+  modifiers: [ast.reRoll({ once: true, comparePoint: ast.compare('>=', 1), matchSize: 'any' })],
+});
+console.log(ast.nodeToNotation(pool)); // '6d6ro>=1#'
+```
+
 You can supply multiple modifiers in the array. As with notation strings, modifiers run in their configured execution order, which needn't be the order they appear in the array.
 
 The [modifier notation guide](../notation/modifiers/index.md) explains each modifier's behaviour. See the [AST API reference](../../api/rpg-dice-roller/namespaces/ast/index.md) for the available modifier builders and their arguments.

@@ -266,6 +266,7 @@ Use a number for a die whose original value, final value and contribution to the
 | `calculationValue` | The value used when adding up the pool | `value` |
 | `useInTotal` | Whether to include the die in the pool total | `true` |
 | `flags` | Modifier effects to show when displaying the roll | `[]` |
+| `matchingSets` | [Matching memberships](working-with-results.md#matching-set-memberships), including those inherited by replacement dice | Omitted |
 
 For `3d6kh2 + d8min3 * 2`, the first array belongs to the three d6s and the second belongs to the d8. Set `useInTotal: false` on the dropped d6. For the d8, record both the original face of `1` and the final value of `3`. The notation supplies the addition and multiplication.
 

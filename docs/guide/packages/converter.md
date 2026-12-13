@@ -140,6 +140,10 @@ You can use this with either a legacy or a v6 individual roll.
 
 Full and concise output preserve finished scores, flags and [matching-set explosion](../notation/modifiers/explode.md#matching-set-explosions) memberships, including compound and penetrating results.
 
+For [matching-set re-rolls](../notation/modifiers/re-roll.md#matching-set-re-rolls), both formats preserve each replacement die's initial value, final value and inherited set memberships.
+
+In the [online converter](tools:converter), choose **Load example → Matching re-rolls (v6)** and convert to **Concise**. Both dice started as ones and matched twice. Each has two entries in `matchingSets`, even though one finished on a three and the other on a five.
+
 ::: warning Concise output
 Concise output is only supported for individual rolls in schema `1`, not entire histories. Some rolls that depend on unavailable application data or custom dice factories cannot be represented in this format.
 :::

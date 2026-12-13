@@ -6,7 +6,7 @@
 
 **Group support:** No
 
-Re-roll duplicate results within a set of dice.
+Re-roll duplicate results within a set of dice. To replace every member of a pair or larger set together, use [matching-set re-rolls](re-roll.md#matching-set-re-rolls).
 
 Results are checked in order. The first result is kept, and each later result is compared with those already kept. A duplicate is re-rolled until it has a different value:
 

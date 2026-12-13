@@ -9,7 +9,7 @@ const notations = new Map([
   ['explode', `!${explosionArguments}`],
   ['compound', `!!${explosionArguments}`],
   ['penetrate', `![!]p${explosionArguments}`],
-  ['re-roll', 'r[o|<limit>][:<amount>][<cp>]'],
+  ['re-roll', 'r[o|<limit>][:<amount>][<cp>][#[<size>]]'],
   ['unique', 'u[o|<limit>][<cp>]'],
   ['map', 'map(<expression>)'],
   ['keep', 'k[h|l]{<count>|(<expression>)}'],
