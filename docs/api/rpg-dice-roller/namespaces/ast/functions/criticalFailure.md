@@ -4,7 +4,7 @@
 
 > **criticalFailure**(`comparePoint?`, `matchSize?`): [`CriticalFailureNode`](../interfaces/CriticalFailureNode.md)
 
-Defined in: [src/ast/builders.ts:471](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L471)
+Defined in: [src/ast/builders.ts:469](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L469)
 
 Builds a critical failure modifier with a compare point that defaults to the die's minimum.
 An optional `matchSize` restricts the flag to equal-valued included dice in

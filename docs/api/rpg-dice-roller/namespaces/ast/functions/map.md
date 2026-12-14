@@ -4,7 +4,7 @@
 
 > **map**(`expressionInput`): [`MapNode`](../interfaces/MapNode.md)
 
-Defined in: [src/ast/builders.ts:405](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L405)
+Defined in: [src/ast/builders.ts:403](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L403)
 
 Map each die or group member through an expression.
 

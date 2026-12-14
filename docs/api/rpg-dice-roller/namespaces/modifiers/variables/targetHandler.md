@@ -4,7 +4,7 @@
 
 > `const` **targetHandler**: [`ModifierHandler`](../interfaces/ModifierHandler.md)\<[`TargetNode`](../../ast/interfaces/TargetNode.md)\>
 
-Defined in: [src/modifiers/handlers/target.ts:29](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/target.ts#L29)
+Defined in: [src/modifiers/handlers/target.ts:32](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/modifiers/handlers/target.ts#L32)
 
 Counts weighted successes and failures, e.g. `>=8:2f<=2` or `>=6=10:2#2`.
 

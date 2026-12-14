@@ -4,6 +4,6 @@
 
 > `const` **defaultTextPresenter**: `Readonly`\<[`TextPresenter`](../classes/TextPresenter.md)\>
 
-Defined in: [src/presenters/TextPresenter.ts:327](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L327)
+Defined in: [src/presenters/TextPresenter.ts:330](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L330)
 
 The frozen shared instance used by roll, history, and roller `toString()` methods.

@@ -72,7 +72,7 @@ Defined in: [src/presenters/TextPresenter.ts:109](https://github.com/dice-roller
 
 > `protected` **binary**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:272](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L272)
+Defined in: [src/presenters/TextPresenter.ts:275](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L275)
 
 `[4, 2]+3`
 
@@ -96,7 +96,7 @@ Defined in: [src/presenters/TextPresenter.ts:272](https://github.com/dice-roller
 
 > `protected` **comparison**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:287](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L287)
+Defined in: [src/presenters/TextPresenter.ts:290](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L290)
 
 `[4, 2]>3`
 
@@ -120,7 +120,7 @@ Defined in: [src/presenters/TextPresenter.ts:287](https://github.com/dice-roller
 
 > `protected` **conditional**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:316](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L316)
+Defined in: [src/presenters/TextPresenter.ts:319](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L319)
 
 #### Parameters
 
@@ -142,7 +142,7 @@ Defined in: [src/presenters/TextPresenter.ts:316](https://github.com/dice-roller
 
 > `protected` **die**(`result`, `_pool`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:205](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L205)
+Defined in: [src/presenters/TextPresenter.ts:208](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L208)
 
 `6!`, `1d`
 
@@ -194,7 +194,7 @@ readonly (`"max"` \| `"min"` \| `"explode-matching-batch"` \| `"explode"` \| `"d
 
 > `protected` **fn**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:312](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L312)
+Defined in: [src/presenters/TextPresenter.ts:315](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L315)
 
 `floor([4, 5]/2)`, `max([5],[2])`
 
@@ -218,7 +218,7 @@ Defined in: [src/presenters/TextPresenter.ts:312](https://github.com/dice-roller
 
 > `protected` **formatNumber**(`value`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:138](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L138)
+Defined in: [src/presenters/TextPresenter.ts:141](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L141)
 
 Formats a number with `String(value)`, including non-finite values.
 
@@ -238,7 +238,7 @@ Formats a number with `String(value)`, including non-finite values.
 
 > `protected` **group**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:210](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L210)
+Defined in: [src/presenters/TextPresenter.ts:213](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L213)
 
 `{[3, 5]+2, ([4])d}`
 
@@ -262,7 +262,7 @@ Defined in: [src/presenters/TextPresenter.ts:210](https://github.com/dice-roller
 
 > `protected` **history**(`history`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:143](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L143)
+Defined in: [src/presenters/TextPresenter.ts:146](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L146)
 
 The rolls joined with `separator`; an empty history is an empty string.
 
@@ -310,7 +310,7 @@ Visits the retained map expression for a die or group member, if present.
 
 > `protected` **member**(`member`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:261](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L261)
+Defined in: [src/presenters/TextPresenter.ts:264](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L264)
 
 A group member: `[3, 5]+2`, or `([3, 5]+2)*` with flags.
 
@@ -330,7 +330,7 @@ A group member: `[3, 5]+2`, or `([3, 5]+2)*` with flags.
 
 > `protected` **number**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:152](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L152)
+Defined in: [src/presenters/TextPresenter.ts:155](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L155)
 
 #### Parameters
 
@@ -352,7 +352,7 @@ Defined in: [src/presenters/TextPresenter.ts:152](https://github.com/dice-roller
 
 > `protected` **operand**(`result`, `minPrecedence`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:300](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L300)
+Defined in: [src/presenters/TextPresenter.ts:303](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L303)
 
 #### Parameters
 
@@ -374,7 +374,7 @@ Defined in: [src/presenters/TextPresenter.ts:300](https://github.com/dice-roller
 
 > `protected` **paren**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:307](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L307)
+Defined in: [src/presenters/TextPresenter.ts:310](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L310)
 
 `([4, 2]*2)`
 
@@ -398,7 +398,7 @@ Defined in: [src/presenters/TextPresenter.ts:307](https://github.com/dice-roller
 
 > `protected` **pool**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:157](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L157)
+Defined in: [src/presenters/TextPresenter.ts:160](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L160)
 
 `[3, 5, 2, 6]`
 
@@ -446,7 +446,7 @@ Dispatches a history, roll, or expression result to the corresponding hook.
 
 > `protected` **reference**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:320](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L320)
+Defined in: [src/presenters/TextPresenter.ts:323](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L323)
 
 Presents a resolved reference as its numeric value unless a presenter overrides it.
 
@@ -470,7 +470,7 @@ Presents a resolved reference as its numeric value unless a presenter overrides 
 
 > `protected` **roll**(`roll`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:148](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L148)
+Defined in: [src/presenters/TextPresenter.ts:151](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L151)
 
 `notation: <result> = total`.
 
@@ -494,7 +494,7 @@ Defined in: [src/presenters/TextPresenter.ts:148](https://github.com/dice-roller
 
 > `protected` **unary**(`result`): `string`
 
-Defined in: [src/presenters/TextPresenter.ts:296](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L296)
+Defined in: [src/presenters/TextPresenter.ts:299](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L299)
 
 `-5`
 

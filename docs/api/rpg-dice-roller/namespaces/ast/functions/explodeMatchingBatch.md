@@ -4,7 +4,7 @@
 
 > **explodeMatchingBatch**(`options?`): [`ExplodeMatchingBatchNode`](../interfaces/ExplodeMatchingBatchNode.md)
 
-Defined in: [src/ast/builders.ts:302](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L302)
+Defined in: [src/ast/builders.ts:303](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L303)
 
 Explodes complete pool batches whose dice all match; an optional failure comparison stops `!m`.
 

@@ -4,7 +4,7 @@
 
 > **explode**(`options?`): [`ExplodeNode`](../interfaces/ExplodeNode.md)
 
-Defined in: [src/ast/builders.ts:281](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L281)
+Defined in: [src/ast/builders.ts:282](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/builders.ts#L282)
 
 Explodes rolls meeting the compare point, which defaults to the die's maximum.
 Use `matchSize` to require complete equal-valued sets within each generation.
