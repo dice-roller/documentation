@@ -14,7 +14,7 @@ A target rule that can apply to individual items or complete sets of equal-value
 
 Defined in: [src/ast/nodes.ts:282](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/ast/nodes.ts#L282)
 
-The score magnitude per claimed item, a whole number from 1 to 10. Defaults to 1.
+The score magnitude per claimed item, a positive safe integer. Defaults to 1.
 
 ***
 

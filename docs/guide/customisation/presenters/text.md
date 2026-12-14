@@ -20,7 +20,7 @@ When creating your own instance, you can change these options:
 
 Markers you do not override keep their defaults. The full set is available as `presenters.DEFAULT_FLAG_SYMBOLS`.
 
-Success and failure markers repeat to show the number of successes or failures a result is worth. For example, a result worth two successes shows `**` with the default symbols. Custom success and failure symbols repeat in the same way.
+Success and failure markers repeat to show the number of successes or failures a result is worth, up to ten repetitions. For larger amounts, a single marker is followed by a colon and the amount. For example, a result worth two successes shows `**` and one worth 100 successes shows `*:100` with the default symbols. A failure worth 100 shows `_:100`. Custom success and failure symbols follow the same rules, and an empty symbol still hides the marker entirely.
 
 ## Expanding inline rolls
 

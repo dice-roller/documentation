@@ -40,7 +40,7 @@ Results excluded by [Keep](keep-drop.md#keep) or [Drop](keep-drop.md#drop) do no
 
 ### Weighted successes <Badge text="New in v6" vertical="middle"/>
 
-Add `:amount` after a condition to make each matching result worth more than one success. The amount must be a whole number from `1` to `10`; leaving it out means `1`.
+Add `:amount` after a condition to make each matching result worth more than one success. The amount must be a positive safe integer (from `1` to `9,007,199,254,740,991`, or JavaScript's `Number.MAX_SAFE_INTEGER`); leaving it out means `1`.
 
 For example, count `8` or higher as a success, with each `10` worth two successes:
 
@@ -54,7 +54,9 @@ For example, count `8` or higher as a success, with each `10` worth two successe
 | `8` or `9` | `1` |
 | `10` | `2` |
 
-Each `*` represents one success. The die still shows its rolled value: `10**` contributes `2`, rather than doubling the die's value to `20`.
+The default text presenter repeats `*` for up to ten successes; larger amounts use `*:<amount>`. The die still shows its rolled value: `10**` contributes `2`, rather than doubling the die's value to `20`, and `10*:100` contributes `100`.
+
+As with other calculations, the total is subject to JavaScript's number precision limits.
 
 You can weight every success, or add more conditions:
 
@@ -177,13 +179,13 @@ The total can be negative if failures outweigh successes. If a result matches mo
 
 ### Weighted failures <Badge text="New in v6" vertical="middle"/>
 
-Add `:amount` to a failure condition to subtract more than one success. As with [weighted successes](#weighted-successes), the amount must be a whole number from `1` to `10`, and defaults to `1`.
+Add `:amount` to a failure condition to subtract more than one success. As with [weighted successes](#weighted-successes), the amount must be a positive safe integer, and defaults to `1`.
 
 ```javascript
 4d10>=8=10:2f=1:3: [10**, 8*, 1___, 4] = 0
 ```
 
-Here, `10` contributes `2`, `8` contributes `1`, `1` contributes `-3`, and `4` contributes `0`. Each `_` represents one point subtracted from the total.
+Here, `10` contributes `2`, `8` contributes `1`, `1` contributes `-3`, and `4` contributes `0`. The default text presenter repeats `_` for up to ten failures; larger amounts use `_:<amount>`. For example, `1_:100` contributes `-100`.
 
 You can combine several success and failure conditions. Written order decides the outcome when they overlap:
 
