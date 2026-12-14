@@ -172,7 +172,7 @@ Defined in: [src/presenters/TextPresenter.ts:205](https://github.com/dice-roller
 
 Defined in: [src/presenters/TextPresenter.ts:123](https://github.com/dice-roller/rpg-dice-roller/blob/next/src/presenters/TextPresenter.ts#L123)
 
-The symbols for the flags, e.g. `["explode", "drop"]` -> `!d`.
+Formats flag symbols, using `symbol:count` for target amounts above 10.
 
 #### Parameters
 

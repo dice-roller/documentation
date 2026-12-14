@@ -356,7 +356,7 @@ As with [Target Success](#target-success-dice-pool), sub-rolls excluded by [Keep
 
 ### Weighted targets <Badge text="New in v6" vertical="middle"/>
 
-Groups support the same [weighted successes](modifiers/target.md#weighted-successes) and [weighted failures](modifiers/target.md#weighted-failures) as individual dice. Add `:amount` after a condition to choose its contribution. The amount must be a whole number from `1` to `10`, and defaults to `1`.
+Groups support the same [weighted successes](modifiers/target.md#weighted-successes) and [weighted failures](modifiers/target.md#weighted-failures) as individual dice. Add `:amount` after a condition to choose its contribution. The amount must be a positive safe integer, and defaults to `1`.
 
 Each condition checks a complete sub-roll total, even for a group containing only one sub-roll:
 

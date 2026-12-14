@@ -561,7 +561,7 @@ V5 checks the success condition before the failure condition. V6 allows multiple
 
 For example, with `4d6>=4f=6`, a six counts as a success in v5 but a failure in v6. If you intended the original success to take precedence, use `4d6>=4f=6>=4` instead, or simplify the overlapping conditions.
 
-Success and failure rules can also be weighted with `:amount`, where the amount must be a whole number from 1 to 10 and defaults to 1.
+Success and failure rules can also be weighted with `:amount`, where the amount must be a positive safe integer and defaults to 1.
 
 Write all target rules together. For example, `4d6>=4f=1kh3` is valid, but `4d6>=4kh3f=1` is not.
 
@@ -571,7 +571,7 @@ See [Target success](notation/modifiers/target.md#target-success-dice-pool) and 
 
 The default text presenter uses `cs` and `cf` for critical success and failure, replacing v5's `**` and `__`.
 
-Repeated `*` and `_` markers now represent weighted target successes and failures. Update any tests or integrations that rely on the old text symbols. If you need to retain a particular appearance, configure the [Text presenter](customisation/presenters/text.md).
+Repeated `*` and `_` markers now represent weighted target successes and failures up to an amount of ten. Larger amounts use a single marker and a count, such as `*:100` or `_:100`. Update any tests or integrations that rely on the old text symbols. If you need to retain a particular appearance, configure the [Text presenter](customisation/presenters/text.md).
 
 ### Repeating modifiers
 
