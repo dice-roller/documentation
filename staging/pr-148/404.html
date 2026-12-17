@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content="VuePress 2.0.0-rc.26" />
+    <style>
+      :root {
+        --vp-c-bg: #fff;
+      }
+
+      [data-theme='dark'] {
+        --vp-c-bg: #1b1b1f;
+      }
+
+      html,
+      body {
+        background-color: var(--vp-c-bg);
+      }
+    </style>
+    <script>
+      const useChoice = localStorage.getItem('vuepress-color-scheme')
+      const systemStatus =
+        'matchMedia' in window
+          ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          : false
+
+      if (useChoice === 'light') {
+        document.documentElement.dataset.theme = 'light'
+      } else if (useChoice === 'dark' || systemStatus) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <meta name="docsearch:version" content="main"><link rel="icon" href="/documentation/staging/pr-148/dice-roller-logo.png"><meta name="robots" content="noindex, nofollow"><title>RPG Dice Roller — PR #148 preview</title><meta name="description" content="A JS based dice roller that can roll various types of dice and modifiers, along with mathematical equations.">
+    <link rel="preload" href="/documentation/staging/pr-148/assets/style-CmcX49a2.css" as="style"><link rel="stylesheet" href="/documentation/staging/pr-148/assets/style-CmcX49a2.css">
+    <link rel="modulepreload" href="/documentation/staging/pr-148/assets/app-B8g2ksU4.js"><link rel="modulepreload" href="/documentation/staging/pr-148/assets/404.html-BLpDkJnv.js">
+    <link rel="prefetch" href="/documentation/staging/pr-148/assets/index.html-DYV15j23.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ComparePoint.html-Cc3g2C7i.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/Description.html-CT1S67X_.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/DiceRoll.html-DvOjEon6.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/DiceRoller.html-pIQMWzaw.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/index.html-CDQoqzGl.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/RollGroup.html-BNPXAVTX.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/code-of-conduct.html-CghTcKe2.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/index.html-DzuRufBs.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/cli.html-qVzsgg2h.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/customisation.html-DOIFpmXU.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/getting-started.html-DQWRSNFN.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/index.html-CPm2mhVm.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/usage.html-CxINRztQ.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/FudgeDice.html-D3obIW8u.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/PercentileDice.html-DW5ZCYQu.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/StandardDice.html-FKbEVVV2.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ComparisonModifier.html-B-PEpOye.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/CriticalFailureModifier.html-DH1gd1j0.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/CriticalSuccessModifier.html-BRqq7iPg.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/DropModifier.html-yvylFR3v.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ExplodeModifier.html-DI1mRE_E.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/KeepModifier.html-D6_xLXe8.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/MaxModifier.html-BstKO2dd.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/MinModifier.html-CJg-hAa0.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/Modifier.html-Chi20gQz.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ReRollModifier.html-DRMeimMW.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/SortingModifier.html-Cr5aoNDs.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/TargetModifier.html-bHtoiWlU.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/UniqueModifier.html-DbMQeV3z.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/modifier-flags.html-CIZSlfSN.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/CompareOperatorError.html-BvKQLmbZ.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/DataFormatError.html-BiRsH6oJ.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/DieActionValueError.html-BekAmM-J.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/NotationError.html-Cfr0e17z.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/RequiredArgumentError.html-CawpBC1t.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/Parser.html-DGcwuiuM.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ResultGroup.html-Cczx4tRb.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/RollResult.html-BHQ3QsCe.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/RollResults.html-DogAkKKb.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/HasDescription.html-Btsgixh-.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/ExportFormats.html-DRR_vJdt.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/NumberGenerator.html-BwjMYzRo.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/math.html-DgiaNwQk.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/utils.html-CrIaMWD0.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/dice.html-BCOialBE.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/group-rolls.html-BrC_rq0E.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/maths.html-DwGkr4wn.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/modifiers.html-DTj_h4b-.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/index.html-BTCHPdFZ.js" as="script"><link rel="prefetch" href="/documentation/staging/pr-148/assets/roll-descriptions.html-Bm4YroOL.js" as="script">
+  </head>
+  <body>
+    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-33d3430e><main class="page" data-v-33d3430e><div vp-content data-v-33d3430e><h1 data-v-33d3430e>404</h1><blockquote data-v-33d3430e>There&#39;s nothing here.</blockquote><a class="route-link" href="/documentation/staging/pr-148/" data-v-33d3430e>Take me home</a></div></main></div><!--[--><!----><!--]--><!--]--></div>
+    <script type="module" src="/documentation/staging/pr-148/assets/app-B8g2ksU4.js" defer></script>
+  </body>
+</html>
